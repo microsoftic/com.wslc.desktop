@@ -1,0 +1,13 @@
+<!-- title: Containers, WSL and Kubernetes | desc: Guide to container, image, build, compose, network, registry, WSL and Kubernetes features. -->
+<div class="page-head"><div class="wrap"><h1>Containers, WSL and Kubernetes</h1></div></div>
+<div class="wrap doc">
+  <nav class="side" aria-label="Docs"><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="containers.html" aria-current="page">Containers, WSL, K8s</a><a href="ai.html">AI assistant</a><a href="observability.html">Observability</a><a href="updates.html">Updates</a><a href="api.html">Release API</a></nav>
+  <article>
+    <h2>Containers</h2><p>Open a container for Overview, Stats, Logs, Inspect, Exec (a real terminal) and Files. Prune, delete, start and stop open a docked progress panel with timing and output.</p>
+    <h2>Images, builds and compose</h2><p>Images have Overview, Configuration, Layers, Containers and Security tabs. Each build has its own page with live logs and resource samples. Compose projects open with services, a YAML editor and the resolved file.</p>
+    <h2>Networks</h2><p>WSLC cannot edit a network in place, so Edit recreates it and reconnects containers. Tools run in a short-lived container. Firewall rules need <code>NET_ADMIN</code>.</p>
+    <h2>Security scanning</h2><p>Defender plus Trivy (images) and ClamAV (containers, volumes, distros) run as WSLC containers; exports are deleted after each scan.</p>
+    <h2>Kubernetes</h2><p>Set up Kubernetes downloads kubectl and creates a local k3s cluster in a WSL distribution (WSLC has no privileged mode, so k3s cannot run in a container).</p>
+    <h2>WSL</h2><p>Install, import, clone, snapshot, restore, resize, move, convert, set default user and edit <code>.wslconfig</code>; launch GUI apps through WSLg.</p>
+  </article>
+</div>

@@ -1,0 +1,18 @@
+<!-- title: Release API | desc: Public read-only JSON API for WSL Desktop releases and update information. -->
+<div class="page-head"><div class="wrap"><h1>Release API</h1></div></div>
+<div class="wrap doc">
+  <nav class="side" aria-label="Docs"><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="containers.html">Containers, WSL, K8s</a><a href="ai.html">AI assistant</a><a href="observability.html">Observability</a><a href="updates.html">Updates</a><a href="api.html" aria-current="page">Release API</a></nav>
+  <article>
+    <p>A static, read-only JSON API regenerated at every release and hourly. It exposes only data already public on the release pages and needs no authentication.</p>
+    <table><tr><th>Endpoint</th><th>Returns</th></tr>
+    <tr><td><a href="{{root}}api/v1/releases.json"><code>/api/v1/releases.json</code></a></td><td>All published releases with notes and assets</td></tr>
+    <tr><td><a href="{{root}}api/v1/latest.json"><code>/api/v1/latest.json</code></a></td><td>Latest stable release with SHA-256 per file</td></tr>
+    <tr><td><a href="{{root}}api/v1/update.json"><code>/api/v1/update.json</code></a></td><td>Minimal update descriptor (version, date, installers)</td></tr></table>
+    <h2>Asset fields</h2><pre><code>{ "name": "WSL Desktop Setup 1.2.0-x64.exe", "kind": "installer", "arch": "x64",
+  "size": 91234567, "url": "https://github.com/.../releases/download/v1.2.0/...", "sha256": "…" }</code></pre>
+    <h2>Check for a newer version</h2>
+<pre><code>$u = Invoke-RestMethod https://microsoftic.github.io/com.wslc.desktop/api/v1/update.json
+if ([version]$u.version -gt [version]'1.0.0') { $u.installers | Select name, url, sha256 }</code></pre>
+    <p>The schema is versioned (<code>"schema": 1</code>). Breaking changes will be published under a new path.</p>
+  </article>
+</div>

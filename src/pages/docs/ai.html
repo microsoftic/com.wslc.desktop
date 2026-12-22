@@ -1,0 +1,17 @@
+<!-- title: AI assistant | desc: Providers, privacy, guardrails and chat history of the WSL Desktop AI assistant. -->
+<div class="page-head"><div class="wrap"><h1>AI assistant</h1></div></div>
+<div class="wrap doc">
+  <nav class="side" aria-label="Docs"><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="containers.html">Containers, WSL, K8s</a><a href="ai.html" aria-current="page">AI assistant</a><a href="observability.html">Observability</a><a href="updates.html">Updates</a><a href="api.html">Release API</a></nav>
+  <article>
+    <h2>Providers</h2>
+    <table><tr><th>Provider</th><th>Notes</th></tr>
+    <tr><td>Microsoft Copilot (M365)</td><td>Needs a Microsoft 365 Copilot licence and tenant consent</td></tr>
+    <tr><td>GitHub Copilot</td><td>GitHub Models; sign in with GitHub or auto-connect</td></tr>
+    <tr><td>Azure OpenAI / Foundry</td><td>Deployment URL and key</td></tr>
+    <tr><td>Foundry Local</td><td>On-device, nothing leaves the PC</td></tr></table>
+    <p>Users may also opt in to a custom OpenAI-compatible endpoint.</p>
+    <h2>Privacy</h2><p>With cloud providers a snapshot of your environment (page text, containers, stats, logs when asked) is sent to the provider. Use Foundry Local for sensitive environments. Keys are encrypted with Windows DPAPI.</p>
+    <h2>Safety</h2><p>Suggested <code>wslc</code>, <code>kubectl</code> and <code>wsl</code> commands always need your confirmation. Guardrails support read-only mode, allowed tools, blocked patterns and secret redaction.</p>
+    <h2>Chat history</h2><p>Conversations are saved locally (last 50). Use <b>History</b> to reopen, continue or delete them and <b>New</b> for a fresh chat.</p>
+  </article>
+</div>

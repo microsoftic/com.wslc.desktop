@@ -1,0 +1,17 @@
+<!-- title: Security | desc: How WSL Desktop releases are built, signed, verified and published, and how to report a vulnerability. -->
+<div class="page-head"><div class="wrap"><h1>Security</h1></div></div>
+<section class="band"><div class="wrap narrow">
+  <h2>Supply chain</h2>
+  <ul>
+    <li><b>Source stays private.</b> The application source lives in a private repository. This public repository contains only the website, documentation and release binaries.</li>
+    <li><b>Reproducible pipeline.</b> Stable releases are built by a CI workflow from the <code>main</code> branch with locked dependencies.</li>
+    <li><b>Signed installers.</b> Installers are Authenticode-signed (publisher <b>Microsoftic</b>) and verified in CI. A stable release is only published here when the signature check passes.</li>
+    <li><b>Checksums.</b> Every release includes <code>SHA256SUMS.txt</code>; CI verifies every file against it before publishing.</li>
+    <li><b>Minimal credentials.</b> Cross-repository publishing uses a fine-grained token limited to this repository and kept in a protected environment. No secrets are in the site or the app.</li>
+    <li><b>Public notes only.</b> Release notes are the curated changelog, never raw commit history.</li>
+  </ul>
+  <h2>In the app</h2>
+  <ul><li>The interface runs with context isolation and sandboxing; all system access goes through a typed bridge.</li><li>AI keys are encrypted with Windows DPAPI. Dangerous AI commands need confirmation, and guardrails can block patterns and redact secrets.</li><li>Updates are downloaded over HTTPS from the official release feed and checked against signed metadata.</li></ul>
+  <h2>Report a vulnerability</h2>
+  <p>Please use GitHub's <a href="https://github.com/microsoftic/com.wslc.desktop/security/advisories/new">private vulnerability reporting</a> for this repository. Do not open public issues for security problems.</p>
+</div></section>

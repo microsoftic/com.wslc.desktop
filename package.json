@@ -1,0 +1,12 @@
+{
+  "name": "com.wslc.desktop-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Public website, documentation and release API for WSL Desktop",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

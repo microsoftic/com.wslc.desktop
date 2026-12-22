@@ -1,0 +1,30 @@
+# WSL Desktop: website, docs and releases
+
+Public home of **WSL Desktop**, a Windows app for WSLC containers, WSL distributions and Kubernetes.
+
+- **Website:** https://microsoftic.github.io/com.wslc.desktop/
+- **Downloads:** [Releases](../../releases) (signed installers, `latest.yml`, `SHA256SUMS.txt`)
+- **Release API:** `/api/v1/releases.json`, `/api/v1/latest.json`, `/api/v1/update.json` (see the Docs > Release API page)
+
+## What lives here
+| Path | Purpose |
+| --- | --- |
+| `src/pages/` | Site pages and docs (HTML fragments wrapped by `src/layout.html`) |
+| `src/assets/` | CSS (parallax and layout), JS, images |
+| `scripts/build.mjs` | Zero-dependency static builder, outputs `dist/` |
+| `scripts/build-api.mjs` | Generates the static release API from GitHub Releases |
+| `.github/workflows/pages.yml` | Deploys to GitHub Pages on push, release and hourly |
+
+The application source is **private**. Stable builds are published here automatically by the private repository's release workflow after the signature and checksum checks pass.
+
+## Develop
+```powershell
+npm run serve   # builds into dist/ and serves http://127.0.0.1:8080
+```
+Requires Node 20+. Set `GITHUB_TOKEN` to avoid API rate limits when building the release API locally.
+
+## Hosting
+GitHub Pages now (Settings > Pages > Source: GitHub Actions). Output is static with relative links and a strict CSP, so it deploys unchanged to Azure Static Web Apps later (`app_location: dist`, no build).
+
+## Security
+See [SECURITY.md](SECURITY.md).

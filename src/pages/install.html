@@ -1,0 +1,14 @@
+<!-- title: Install | desc: Install WSL Desktop on Windows, verify the download and complete first-run setup. -->
+<div class="page-head"><div class="wrap"><h1>Installation</h1></div></div>
+<section class="band"><div class="wrap narrow">
+  <h2>1. Download</h2><p>Get the installer for your CPU from the <a href="{{root}}downloads.html">download page</a> (x64 for most PCs, ARM64 for Snapdragon devices).</p>
+  <h2>2. Verify (recommended)</h2>
+  <p>Compare the SHA-256 hash with <code>SHA256SUMS.txt</code> on the release page, and check the digital signature:</p>
+<pre><code>Get-FileHash .\WSL-Desktop-Setup-x64.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\WSL-Desktop-Setup-x64.exe</code></pre>
+  <p>The signature status must be <code>Valid</code> and the publisher <b>Microsoftic</b>. If Windows shows "Unknown publisher", stop and report it via the <a href="{{root}}security.html">security page</a>.</p>
+  <h2>3. Run the installer</h2><p>The installer elevates once to set up. The app itself runs as a normal user and does not require administrator rights.</p>
+  <h2>4. First-run check</h2><p>On first launch the app checks the Windows build, virtualization, memory and disk, WSL, WSLC, kubectl and AI, with one-click fixes. You can re-run it from Settings.</p>
+  <h2>5. Updates</h2><p>The app checks for updates automatically. Choose the channel in <b>About &rarr; Updates</b>. See <a href="{{root}}docs/updates.html">how updates work</a>.</p>
+  <h2>Uninstall</h2><p>Windows Settings &rarr; Apps &rarr; WSL Desktop. Your containers stay in WSLC.</p>
+</div></section>

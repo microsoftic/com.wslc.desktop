@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>{{title}} · WSL Desktop</title>
+  <meta name="description" content="{{desc}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="icon" href="{{root}}favicon.ico">
+  <link rel="stylesheet" href="{{root}}assets/css/site.css">
+  <script src="{{root}}assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="{{root}}index.html"><img src="{{root}}assets/img/logo.png" alt="" width="28" height="28"> WSL Desktop</a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+    <nav id="nav" aria-label="Main">{{nav}}</nav>
+  </header>
+  <main id="main">
+{{content}}
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div><b>WSL Desktop</b><p>Manage WSLC containers, WSL distributions and Kubernetes on Windows.</p></div>
+      <div><b>Product</b><a href="{{root}}features.html">Features</a><a href="{{root}}downloads.html">Download</a><a href="{{root}}install.html">Install</a><a href="{{root}}releases.html">Release notes</a></div>
+      <div><b>Resources</b><a href="{{root}}docs/index.html">Documentation</a><a href="{{root}}docs/api.html">Release API</a><a href="{{root}}security.html">Security</a><a href="{{root}}faq.html">FAQ</a></div>
+    </div>
+    <p class="copy">&copy; Microsoftic. Windows only. Not affiliated with Docker, Inc.</p>
+  </footer>
+</body>
+</html>
