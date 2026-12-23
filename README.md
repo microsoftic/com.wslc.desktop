@@ -42,5 +42,16 @@ Releases, the changelog and version history are read live from this repository's
 ## Hosting
 GitHub Pages now (Settings > Pages > Source: GitHub Actions). Output is static with relative links and a strict CSP, so it deploys unchanged to Azure Static Web Apps later (`app_location: dist`, no build).
 
+## Cache busting and SEO
+- Every local CSS, JS and image reference in the built HTML gets `?v=<content hash>`, so changed files are fetched fresh while unchanged files stay cached. Release and team data are fetched with `no-cache`. (GitHub Pages caches the HTML itself for about 10 minutes, so a new deploy shows within that time.)
+- Each page has a canonical URL, Open Graph and Twitter tags, robots directives, and JSON-LD (WebSite, SoftwareApplication with the current version and download URL, BreadcrumbList, FAQPage on the FAQ). `sitemap.xml` has dates and priorities, `robots.txt` points to it, and `llms.txt` and `site.webmanifest` are generated.
+
+## Your own address
+`https://<name>.github.io/` is the account or organisation name, so a new address needs a new GitHub account or organisation named what you want, with a repository called `<name>.github.io` (or this site deployed from a repository in that account). Free names at the time of writing: `wsldesktop`, `wsl-desktop`, `wslc-desktop`, `wslcdesktop`, `wslc-app`, `wsldock` (`wslc` and `wslhub` are taken). Steps:
+1. Create the organisation (github.com/organizations/plan) and a repository named `<name>.github.io`; push this site's files there and enable Pages with GitHub Actions.
+2. Set repository variables in the site repository: `SITE_URL` = `https://<name>.github.io` and `SITE_BASE` = `/`.
+3. Point the private release workflow at the new repository for the rebuild dispatch (it currently notifies `microsoftic/com.wslc.desktop`), or keep this repository as the release store and let the new site read releases from it (the site reads releases from `microsoftic/com.wslc.desktop` by default).
+For a custom domain such as `wsldesktop.dev`, set the variable `CUSTOM_DOMAIN` (the build writes the `CNAME` file) and add the DNS records GitHub shows under Settings > Pages.
+
 ## Security
 See [SECURITY.md](SECURITY.md).

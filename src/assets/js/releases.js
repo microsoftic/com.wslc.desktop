@@ -20,7 +20,7 @@
   let relP = null;
   const releases = () => relP || (relP = liveRel().catch(staticRel).then((l) => l.filter((r) => !r.prerelease).sort((a, b) => cmp(b.version, a.version))));
   let reqP = null;
-  const requirements = () => reqP || (reqP = fetch(root + 'data/requirements.json').then((r) => r.json()).catch(() => ({ default: {}, versions: {} })));
+  const requirements = () => reqP || (reqP = fetch(root + 'data/requirements.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ default: {}, versions: {} })));
   const reqFor = (req, v) => Object.assign({}, req.default || {}, (req.versions || {})[v] || {});
 
   const REQ_LABELS = [['windows', 'Windows'], ['architecture', 'Architecture'], ['memory', 'Memory'], ['disk', 'Disk'], ['virtualization', 'Virtualization'], ['wsl', 'WSL'], ['wslc', 'WSLC'], ['permissions', 'Permissions']];
@@ -96,7 +96,7 @@
 
   // About page: team from data/team.json
   const team = $('#team');
-  if (team) fetch(root + 'data/team.json').then((r) => r.json()).then((d) => {
+  if (team) fetch(root + 'data/team.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
     const initials = (n) => n.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
     team.innerHTML = (d.intro ? `<p class="sub">${esc(d.intro)}</p>` : '') + '<div class="team-grid">' + (d.members || []).map((m) => `<div class="member tilt"><div class="avatar av-${hue(m.name) % 8}">${esc(initials(m.name))}</div><h3>${esc(m.name)}</h3><p class="role">${esc(m.role || '')}</p><p class="mute">${esc(m.bio || '')}</p><p>${(m.links || []).map((l) => `<a class="chip-link" href="${esc(safeUrl(l.url))}" rel="noopener">${esc(l.label)}</a>`).join(' ')}</p></div>`).join('') + '</div>' +

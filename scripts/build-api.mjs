@@ -47,4 +47,5 @@ export async function buildApi(outDir) {
   fs.writeFileSync(path.join(dir, 'releases.json'), JSON.stringify({ schema: 1, generated, repo: REPO, releases }, null, 2));
   fs.writeFileSync(path.join(dir, 'latest.json'), JSON.stringify({ schema: 1, generated, repo: REPO, latest }, null, 2));
   fs.writeFileSync(path.join(dir, 'update.json'), JSON.stringify({ schema: 1, generated, channel: 'stable', version: latest && latest.version, publishedAt: latest && latest.publishedAt, url: latest && latest.url, installers: latest ? latest.assets.filter((a) => a.kind === 'installer') : [] }, null, 2));
+  return { latest, releases };
 }

@@ -31,6 +31,10 @@ jobs:
       - name: Build site and release API
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional repository variables: SITE_URL (public address), SITE_BASE (path prefix) and CUSTOM_DOMAIN (writes a CNAME file)
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
         run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
