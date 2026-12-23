@@ -1,0 +1,33 @@
+<!-- title: AI assistant | desc: An AI assistant that sees your containers, Kubernetes and WSL, explains problems and proposes commands you confirm. GitHub Copilot, Microsoft Copilot, Azure and Foundry Local. -->
+<section class="prod-hero"><div class="wrap split">
+  <div><span class="eyebrow">AI assistant</span><h1>Ask your environment</h1><p class="sub">The assistant sees the page you are on plus a live snapshot of containers, Kubernetes, builds and WSL. It explains problems, suggests optimisations and proposes commands that only run after you confirm.</p>
+    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download</a><a class="btn" href="{{root}}docs/ai.html">AI documentation</a></div></div>
+  <div class="persp"><figure class="win"><img src="{{root}}assets/img/shots/ai.jpg" alt="AI assistant page" width="1440" height="900" data-lightbox fetchpriority="high"></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><h2>Providers</h2><p class="sub">Sign in once and the models your plan includes load automatically.</p></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>GitHub Copilot</h3><p>Sign in with GitHub using a device code, like VS Code. The models of your Copilot plan appear and the best one is selected.</p></div>
+    <div class="feat tilt reveal"><h3>Microsoft Copilot</h3><p>Microsoft 365 Copilot through Microsoft Graph with your work account (licence and tenant consent required).</p></div>
+    <div class="feat tilt reveal"><h3>Azure OpenAI / Foundry</h3><p>Use your own deployment with an endpoint and key.</p></div>
+    <div class="feat tilt reveal"><h3>Foundry Local</h3><p>Free, private and on-device. Nothing leaves your PC.</p></div>
+    <div class="feat tilt reveal"><h3>Copilot CLI and Gemini</h3><p>Use the Copilot CLI session, Google Gemini or Gemini CLI if you prefer.</p></div>
+    <div class="feat tilt reveal"><h3>Custom endpoint</h3><p>An opt-in OpenAI-compatible endpoint that you provide.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal"><h2>Safe by design</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>Confirm before run</h3><p>Suggested <code>wslc</code>, <code>kubectl</code> and <code>wsl</code> commands show a Run button and always ask first.</p></div>
+    <div class="feat tilt reveal"><h3>Guardrails</h3><p>Read-only mode, allowed tools, blocked command patterns, secret redaction and a context size cap.</p></div>
+    <div class="feat tilt reveal"><h3>Chat history</h3><p>Conversations are saved locally; reopen, continue or delete them.</p></div>
+    <div class="feat tilt reveal"><h3>Silent monitoring</h3><p>Scheduled AI health checks run in the background and raise alerts only when needed.</p></div>
+    <div class="feat tilt reveal"><h3>Explain with AI</h3><p>One click on logs, builds and inspect output.</p></div>
+    <div class="feat tilt reveal"><h3>Encrypted keys</h3><p>Keys are stored with Windows DPAPI and sent only to the configured endpoint.</p></div>
+  </div>
+  <div class="notice reveal"><b>Privacy.</b> With cloud providers a snapshot of your environment is sent to the provider. Choose Foundry Local for sensitive environments.</div>
+</div></section>
+{{> more}}
+{{> cta}}

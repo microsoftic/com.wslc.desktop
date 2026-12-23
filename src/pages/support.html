@@ -1,0 +1,20 @@
+<!-- title: Support | desc: Troubleshooting and support for WSL Desktop: sessions, WSLC and WSL setup, AI sign-in, Kubernetes, updates and where to report problems. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Support</span><h1>Troubleshooting and support</h1><p class="sub">Quick fixes for the most common questions.</p></div></div>
+<section class="band"><div class="wrap narrow">
+  <table>
+    <tr><th>Problem</th><th>What to do</th></tr>
+    <tr><td>The app says WSL or WSLC is missing</td><td>Open the first-run check (Settings &rarr; General) and press the install or repair button, or run <code>wsl --install</code> and <code>wsl --update</code> in an elevated terminal.</td></tr>
+    <tr><td>My containers are not listed</td><td>WSLC has separate user and administrator sessions. Use the session dropdown in the header (shown when the app is elevated) and pick <b>My containers (user)</b>.</td></tr>
+    <tr><td>The AI assistant returns an empty reply</td><td>Open Settings &rarr; AI assistant and use <b>Sign in with GitHub</b>. Some corporate networks block GitHub Models; GitHub Copilot sign-in uses a different service.</td></tr>
+    <tr><td>No models in the model list</td><td>Sign in again. The list shows the models your account and plan can use; if it stays empty, check your Copilot subscription or organisation policy.</td></tr>
+    <tr><td>Kubernetes setup fails</td><td>Install kubectl from the setup page, then choose <b>Set up with WSLC</b>. k3s runs in a WSL distribution called <code>wslc-k8s</code>; remove it with <code>wsl --unregister wslc-k8s</code> to start over.</td></tr>
+    <tr><td>Defender cannot scan a Linux file system</td><td>Defender scans the exported files on Windows. For Linux-side scanning use the Trivy and ClamAV options.</td></tr>
+    <tr><td>Firewall rules are not applied</td><td>Rules need a container started with <code>--cap-add NET_ADMIN</code>. URL blocking edits the container hosts file.</td></tr>
+    <tr><td>Windows says "Unknown publisher"</td><td>Verify the signature and checksum as described in the <a href="{{root}}install.html">install guide</a>.</td></tr>
+    <tr><td>The app does not find an update</td><td>Check About &rarr; Updates for the channel. Stable updates come from the official public release feed; beta and alpha are distributed separately.</td></tr>
+  </table>
+  <h2>Collect details</h2>
+  <p>When reporting a problem include the app version (About), your Windows build, the output of <code>wsl --version</code> and <code>wslc --version</code>, and what you expected to happen. Remove any secrets from logs.</p>
+  <div class="btns"><a class="btn primary" href="https://github.com/microsoftic/com.wslc.desktop/issues/new">Open an issue</a><a class="btn" href="{{root}}docs/index.html">Read the docs</a><a class="btn" href="{{root}}faq.html">FAQ</a></div>
+  <div class="notice">Security problem? Do not open a public issue. Use <a href="https://github.com/microsoftic/com.wslc.desktop/security/advisories/new">private vulnerability reporting</a>.</div>
+</div></section>

@@ -9,8 +9,9 @@ Public home of **WSL Desktop**, a Windows app for WSLC containers, WSL distribut
 ## What lives here
 | Path | Purpose |
 | --- | --- |
-| `src/pages/` | Site pages and docs (HTML fragments wrapped by `src/layout.html`) |
-| `src/assets/` | CSS (parallax and layout), JS, images |
+| `src/pages/` | Site pages (home, features/*, gallery, downloads, install, releases, docs/*, support, roadmap, about, privacy, FAQ), HTML fragments wrapped by `src/layout.html` |
+| `src/partials/` | Reusable blocks included with `{{> name}}` |
+| `src/assets/` | CSS (`site.css`, `fx.css` for 3D and motion), JS (`site.js` release data, `fx.js` 3D scene, tilt, scroll showcase, coverflow), images and real app screenshots in `img/shots/` |
 | `scripts/build.mjs` | Zero-dependency static builder, outputs `dist/` |
 | `scripts/build-api.mjs` | Generates the static release API from GitHub Releases |
 | `.github/workflows/pages.yml` | Deploys to GitHub Pages on push, release and hourly |

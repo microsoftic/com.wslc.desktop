@@ -1,0 +1,21 @@
+<!-- title: Security scanning | desc: Scan images, containers, volumes and WSL distributions with Microsoft Defender, Trivy and ClamAV, and get alerts for critical findings. -->
+<section class="prod-hero"><div class="wrap split">
+  <div><span class="eyebrow">Security scanning</span><h1>Find vulnerabilities, secrets and malware</h1><p class="sub">Microsoft Defender status and scans, Trivy for image vulnerabilities and secrets, and ClamAV for containers, volumes and WSL distributions. Scanners run as WSLC containers, so nothing to install.</p>
+    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download</a><a class="btn" href="{{root}}security.html">How we secure releases</a></div></div>
+  <div class="persp"><figure class="win"><img src="{{root}}assets/img/shots/security.jpg" alt="Security page" width="1440" height="900" data-lightbox fetchpriority="high"></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><h2>What gets scanned</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>Images</h3><p>Trivy vulnerabilities and secrets, plus a Defender scan of the exported file and built-in checks.</p></div>
+    <div class="feat tilt reveal"><h3>Containers</h3><p>Defender and ClamAV on the container filesystem.</p></div>
+    <div class="feat tilt reveal"><h3>Volumes and distributions</h3><p>ClamAV, installed inside the distribution if missing.</p></div>
+    <div class="feat tilt reveal"><h3>Folders</h3><p>Scan any Windows folder with Microsoft Defender.</p></div>
+    <div class="feat tilt reveal"><h3>Config checks</h3><p>Flags runs-as-root, secrets in environment variables, risky ports, missing healthchecks, age and size.</p></div>
+    <div class="feat tilt reveal"><h3>Alerts and history</h3><p>Scan history, optional scan after pull and alerts for critical findings.</p></div>
+  </div>
+  <div class="notice reveal">Exports go to a temporary folder that is deleted after each scan. Caches live in the <code>wslc-trivy-cache</code> and <code>wslc-clamav-db</code> volumes.</div>
+</div></section>
+{{> more}}
+{{> cta}}

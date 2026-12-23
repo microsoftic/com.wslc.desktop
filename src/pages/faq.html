@@ -1,10 +1,16 @@
-<!-- title: FAQ | desc: Frequently asked questions about WSL Desktop. -->
-<div class="page-head"><div class="wrap"><h1>FAQ</h1></div></div>
-<section class="band"><div class="wrap narrow">
-  <h3>Is it free?</h3><p class="mute">All features are currently available. Plan gating exists in the code but is not enforced.</p>
-  <h3>Does it work on macOS or Linux?</h3><p class="mute">No. WSL and WSLC exist only on Windows.</p>
-  <h3>Do I need administrator rights?</h3><p class="mute">Only the installer. The app runs as a normal user and uses your user WSLC session.</p>
-  <h3>Which AI providers are supported?</h3><p class="mute">Microsoft Copilot (Microsoft 365), GitHub Copilot, Azure OpenAI / Foundry and Foundry Local; opt-in custom endpoints. See <a href="{{root}}docs/ai.html">AI docs</a>.</p>
-  <h3>Windows shows "Unknown publisher".</h3><p class="mute">Only validly signed installers show <b>Microsoftic</b>. Verify the download as described in the <a href="{{root}}install.html">install guide</a> and report it if it fails.</p>
-  <h3>How do I get beta builds?</h3><p class="mute">Switch the channel in About &rarr; Updates. Beta and alpha builds are distributed separately to testers.</p>
+<!-- title: FAQ | desc: Frequently asked questions about WSL Desktop: platforms, licensing, privacy, AI, updates and troubleshooting. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">FAQ</span><h1>Frequently asked questions</h1></div></div>
+<section class="band"><div class="wrap narrow qa">
+  <details open><summary>Is it free?</summary><p>All features are currently available. Plan gating exists in the code but is not enforced.</p></details>
+  <details><summary>Does it work on macOS or Linux?</summary><p>No. WSL and WSLC exist only on Windows, so WSL Desktop is Windows-only (x64 and ARM64).</p></details>
+  <details><summary>Do I need administrator rights?</summary><p>Only the installer. The app runs as a normal user and uses your user WSLC session. If you start it elevated, a dropdown lets you switch between your session and the administrator session.</p></details>
+  <details><summary>How is it different from Docker Desktop?</summary><p>WSL Desktop manages WSLC (the WSL container runtime), WSL distributions and Kubernetes. It is a separate product and is not affiliated with Docker, Inc.</p></details>
+  <details><summary>Which AI providers are supported?</summary><p>GitHub Copilot, Microsoft Copilot (Microsoft 365), Azure OpenAI / Foundry and on-device Foundry Local, plus Copilot CLI, Gemini and an opt-in custom endpoint. See the <a href="{{root}}docs/ai.html">AI docs</a>.</p></details>
+  <details><summary>What data leaves my PC?</summary><p>Nothing by default. If you enable a cloud AI provider, a snapshot of your environment is sent to that provider. Observability export sends metrics, logs and traces to the vendor you configure. See <a href="{{root}}privacy.html">Privacy</a>.</p></details>
+  <details><summary>Windows shows "Unknown publisher".</summary><p>Only validly signed installers show <b>Microsoftic</b>. Verify the download as described in the <a href="{{root}}install.html">install guide</a> and report it if the signature check fails.</p></details>
+  <details><summary>How do I get beta builds?</summary><p>Switch the channel in About &rarr; Updates. Beta and alpha builds are distributed separately to testers.</p></details>
+  <details><summary>How do updates work?</summary><p>The app checks the official release feed at start-up and every few hours. You see the release notes and choose when to download. See <a href="{{root}}docs/updates.html">Updates</a>.</p></details>
+  <details><summary>Where is the source code?</summary><p>The application source is private. This public repository hosts the website, documentation and signed release binaries.</p></details>
+  <details><summary>I found a bug or security issue.</summary><p>For bugs, open an issue in the public repository. For vulnerabilities use <a href="https://github.com/microsoftic/com.wslc.desktop/security/advisories/new">private reporting</a>.</p></details>
 </div></section>
+{{> cta}}

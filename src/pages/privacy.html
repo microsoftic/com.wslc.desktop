@@ -1,0 +1,17 @@
+<!-- title: Privacy | desc: What data WSL Desktop stores and what leaves your PC. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Your data stays yours</h1><p class="sub">A plain-language summary of what the app stores and sends.</p></div></div>
+<section class="band"><div class="wrap narrow">
+  <h2>Stored on your PC</h2>
+  <ul class="checks"><li>Settings, theme, background image and alert rules in the app's data folder</li><li>AI settings and keys, encrypted with Windows DPAPI</li><li>Chat history and scan history, locally</li><li>Observability keys, encrypted with Windows DPAPI</li></ul>
+  <h2>Sent off your PC only if you enable it</h2>
+  <table>
+    <tr><th>Feature</th><th>What is sent</th><th>To</th></tr>
+    <tr><td>Cloud AI providers</td><td>Your question plus a snapshot of the page and environment (secrets can be redacted by guardrails)</td><td>The provider you choose</td></tr>
+    <tr><td>Observability export</td><td>Metrics, logs and traces you select</td><td>The vendor you configure</td></tr>
+    <tr><td>Update checks</td><td>A request for the latest release information</td><td>GitHub (official release feed)</td></tr>
+  </table>
+  <div class="notice">Use <b>Foundry Local</b> for on-device AI that never leaves your PC.</div>
+  <h2>No telemetry</h2>
+  <p>The app does not collect usage analytics. This website does not use cookies or trackers; it loads only its own files and, to show release information, a read-only request to the GitHub API.</p>
+  <h2>Questions</h2><p>Open an issue on <a href="https://github.com/microsoftic/com.wslc.desktop/issues/new">GitHub</a>.</p>
+</div></section>

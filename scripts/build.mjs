@@ -1,5 +1,6 @@
-// Zero-dependency static site builder: wraps src/pages/**/*.html in src/layout.html, copies assets, generates the release API.
-// Output goes to dist/ and uses only relative links, so it runs unchanged on GitHub Pages and Azure Static Web Apps.
+// Zero-dependency static site builder: wraps src/pages/**/*.html in src/layout.html, expands {{> partial}} includes,
+// copies assets and generates the release API. Output goes to dist/ and uses only relative links, so it runs unchanged on
+// GitHub Pages and Azure Static Web Apps.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildApi } from './build-api.mjs';
@@ -15,14 +16,25 @@ fs.cpSync(path.join(src, 'assets'), path.join(out, 'assets'), { recursive: true 
 fs.copyFileSync(path.join(src, 'assets', 'favicon.ico'), path.join(out, 'favicon.ico'));
 
 const layout = fs.readFileSync(path.join(src, 'layout.html'), 'utf8');
-const NAV = [
-  ['index.html', 'Home'], ['features.html', 'Features'], ['downloads.html', 'Download'], ['install.html', 'Install'],
-  ['docs/index.html', 'Docs'], ['releases.html', 'Releases'], ['security.html', 'Security']
+const partials = Object.fromEntries(fs.readdirSync(path.join(src, 'partials')).map((f) => [f.replace(/\.html$/, ''), fs.readFileSync(path.join(src, 'partials', f), 'utf8')]));
+
+const PRODUCT = [
+  ['features.html', 'Overview'], ['features/containers.html', 'Containers'], ['features/kubernetes.html', 'Kubernetes'], ['features/wsl.html', 'WSL distributions'],
+  ['features/security-scanning.html', 'Security scanning'], ['features/ai-assistant.html', 'AI assistant'], ['features/observability.html', 'Observability'], ['features/themes.html', 'Themes']
 ];
+const TOP = [['gallery.html', 'Gallery'], ['downloads.html', 'Download'], ['docs/index.html', 'Docs'], ['releases.html', 'Releases'], ['support.html', 'Support']];
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 }
+
+const nav = (rel, r) => {
+  const cur = (href) => (rel === href || (href === 'docs/index.html' && rel.startsWith('docs/')) ? ' aria-current="page"' : '');
+  const inProduct = PRODUCT.some(([h]) => h === rel);
+  return `<a href="${r}index.html"${cur('index.html')}>Home</a>` +
+    `<div class="dd"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false"${inProduct ? ' aria-current="page"' : ''}>Product <span aria-hidden="true">&#9662;</span></button><div class="dd-menu">${PRODUCT.map(([h, l]) => `<a href="${r}${h}"${cur(h)}>${l}</a>`).join('')}</div></div>` +
+    TOP.map(([h, l]) => `<a href="${r}${h}"${cur(h)}>${l}</a>`).join('');
+};
 
 const pages = [];
 for (const file of walk(path.join(src, 'pages'))) {
@@ -30,16 +42,16 @@ for (const file of walk(path.join(src, 'pages'))) {
   const raw = fs.readFileSync(file, 'utf8');
   const meta = /^<!--\s*title:\s*(.*?)\s*\|\s*desc:\s*(.*?)\s*-->/.exec(raw) || [];
   const depth = rel.split('/').length - 1;
-  const root_ = depth ? '../'.repeat(depth) : './';
-  const nav = NAV.map(([href, label]) => `<a href="${root_}${href}"${rel === href || (href === 'docs/index.html' && rel.startsWith('docs/')) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-  const body = raw.replace(/^<!--.*?-->\s*/, '');
+  const r = depth ? '../'.repeat(depth) : './';
+  const expand = (s) => s.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => { if (!(n in partials)) throw new Error(`Unknown partial ${n} in ${rel}`); return partials[n]; });
+  const body = expand(raw.replace(/^<!--.*?-->\s*/, ''));
   const html = layout
     .replaceAll('{{title}}', meta[1] || 'WSL Desktop')
     .replaceAll('{{desc}}', meta[2] || 'A Docker-Desktop-style app for WSL containers, WSL distributions and Kubernetes on Windows.')
-    .replaceAll('{{nav}}', nav)
-    .replaceAll('{{root}}', root_)
+    .replaceAll('{{nav}}', nav(rel, r))
     .replaceAll('{{canonical}}', `${SITE_URL}/${rel}`)
-    .replace('{{content}}', () => body.replaceAll('{{root}}', root_));
+    .replace('{{content}}', () => body)
+    .replaceAll('{{root}}', r);
   const dest = path.join(out, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html);

@@ -1,8 +1,14 @@
 <!-- title: Download | desc: Download the latest stable WSL Desktop installer for Windows x64 or ARM64 with SHA-256 checksums. -->
-<div class="page-head"><div class="wrap"><h1>Download WSL Desktop</h1><p class="mute">Windows 10/11 · x64 and ARM64 · stable channel</p></div></div>
+<div class="page-head"><div class="wrap"><span class="eyebrow">Download</span><h1>Download WSL Desktop</h1><p class="sub">Windows 10/11 · x64 and ARM64 · stable channel</p></div></div>
 <section class="band"><div class="wrap">
   <div id="downloads"><p class="mute">Loading release information…</p></div>
-  <h2 class="gap">Before you install</h2>
-  <ul><li>Windows 11 or Windows 10 22H2+ with virtualization enabled.</li><li>WSL and WSLC; the installer and first-run check can install them for you.</li></ul>
-  <p>Step by step: <a href="{{root}}install.html">installation guide</a>. Pre-release (beta/alpha) builds are for testers and are not listed here.</p>
+  <div class="split gap">
+    <div>
+      <h2>Before you install</h2>
+      <ul class="checks"><li>Windows 11, or Windows 10 22H2 or newer</li><li>Virtualization enabled in BIOS/UEFI</li><li>8 GB RAM recommended</li><li>WSL and WSLC: the installer and the first-run check can install them for you</li></ul>
+      <p>Step by step: <a href="{{root}}install.html">installation guide</a>. Beta and alpha builds are for testers and are not listed here.</p>
+    </div>
+    <div class="notice"><b>Verify your download.</b> Compare the SHA-256 hash shown above with <code>SHA256SUMS.txt</code> on the release page, and check the digital signature with <code>Get-AuthenticodeSignature</code>. See <a href="{{root}}security.html">Security</a>.</div>
+  </div>
 </div></section>
+{{> more}}

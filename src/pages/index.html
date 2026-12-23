@@ -1,80 +1,80 @@
-<!-- title: Containers, WSL and Kubernetes on Windows | desc: WSL Desktop is a Docker-Desktop-style app to manage WSLC containers, WSL distributions and Kubernetes on Windows, with AI assistance. -->
+<!-- title: Containers, WSL and Kubernetes on Windows | desc: WSL Desktop is a Docker-Desktop-style app to manage WSLC containers, WSL distributions and Kubernetes on Windows, with live dashboards, security scanning and an AI assistant. -->
 <section class="hero">
   <div class="aurora"></div><div class="grid-bg"></div>
   <div class="wrap">
     <span class="pill"><i class="dot"></i> Latest stable <b data-latest="version">…</b> · Windows x64 &amp; ARM64</span>
     <h1>The desktop for <span class="grad">containers, WSL and Kubernetes</span> on Windows</h1>
     <p class="lead">Manage WSLC containers, WSL distributions and a local Kubernetes cluster from one beautiful app, with live dashboards, built-in security scanning and an AI assistant.</p>
-    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download for Windows</a><a class="btn" href="{{root}}docs/index.html">Read the docs</a></div>
+    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download for Windows</a><a class="btn" href="{{root}}gallery.html">See it in action</a></div>
     <p class="hero-note">Signed installers · SHA-256 checksums · automatic updates</p>
   </div>
-  <div class="stage">
-    <div class="app" id="tilt">
-      <div class="app-bar"><i></i><i></i><i></i><span>WSL Desktop · Home</span></div>
-      <div class="app-body">
-        <div class="app-side"><b class="on">Home</b><b>Containers</b><b>Images</b><b>Compose</b><b>Volumes</b><b>Networks</b><b>Security</b><b>Kubernetes</b><b>WSL</b></div>
-        <div class="app-main">
-          <div class="kpi"><small>Host CPU</small><strong>18%</strong></div>
-          <div class="kpi"><small>WSL VM memory</small><strong>3.2 GB</strong></div>
-          <div class="kpi"><small>Running</small><strong>7 / 9</strong></div>
-          <div class="chart"><small>CPU and memory · last 5 minutes</small>
-            <svg viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6d8dff" stop-opacity=".6"/><stop offset="1" stop-color="#6d8dff" stop-opacity="0"/></linearGradient><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b968ff" stop-opacity=".5"/><stop offset="1" stop-color="#b968ff" stop-opacity="0"/></linearGradient></defs>
-              <path d="M0 80 C60 60 90 90 150 55 S250 70 300 40 S420 75 470 45 S560 60 600 35 V110 H0Z" fill="url(#g1)"/><path d="M0 80 C60 60 90 90 150 55 S250 70 300 40 S420 75 470 45 S560 60 600 35" fill="none" stroke="#6d8dff" stroke-width="2.5"/>
-              <path d="M0 95 C80 85 120 100 200 80 S330 95 400 70 S520 90 600 65 V110 H0Z" fill="url(#g2)"/><path d="M0 95 C80 85 120 100 200 80 S330 95 400 70 S520 90 600 65" fill="none" stroke="#b968ff" stroke-width="2.5"/></svg></div>
-          <div class="list"><div><span>api-gateway</span><span class="ok">running · 3% CPU</span></div><div><span>postgres</span><span class="ok">healthy · 412 MB</span></div><div><span>k3s node</span><span class="ok">Ready</span></div></div>
-        </div>
-      </div>
+  <div class="stage3d">
+    <div class="scene">
+      <figure class="win w-l"><img src="{{root}}assets/img/shots/stats.jpg" alt="Live resource usage dashboard" width="1440" height="900"></figure>
+      <figure class="win w-r"><img src="{{root}}assets/img/shots/containers.jpg" alt="Containers list with actions" width="1440" height="900"></figure>
+      <figure class="win w-c"><img src="{{root}}assets/img/shots/home.jpg" alt="WSL Desktop home overview" width="1440" height="900" fetchpriority="high"></figure>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="track"><span>WSLC</span><span>WSL 2</span><span>Kubernetes</span><span>k3s</span><span>GitHub Copilot</span><span>Microsoft Copilot</span><span>Azure OpenAI</span><span>Foundry Local</span><span>Trivy</span><span>ClamAV</span><span>Microsoft Defender</span><span>OpenTelemetry</span><span>New Relic</span><span>Dynatrace</span><span>VictoriaMetrics</span><span>WSLC</span><span>WSL 2</span><span>Kubernetes</span><span>k3s</span><span>GitHub Copilot</span><span>Microsoft Copilot</span><span>Azure OpenAI</span><span>Foundry Local</span><span>Trivy</span><span>ClamAV</span><span>Microsoft Defender</span><span>OpenTelemetry</span><span>New Relic</span><span>Dynatrace</span><span>VictoriaMetrics</span></div></div>
 </section>
 
 <section class="band"><div class="wrap">
-  <div class="reveal"><span class="eyebrow">Everything in one place</span><h2>One app. Your whole local cloud.</h2><p class="sub">From a single container to a Kubernetes cluster, see and control everything without leaving the window.</p></div>
-  <div class="bento">
-    <div class="tile w4 reveal"><div class="ico">&#128230;</div><h3>Containers, images, builds and compose</h3><p>Live logs with search, a real terminal, file manager, build pages with resource charts, a YAML compose editor and local or cloud registries.</p></div>
-    <div class="tile w2 reveal"><div class="ico">&#128170;</div><h3>Live dashboards</h3><p>CPU, memory, network and disk I/O for host, VM and every container.</p></div>
-    <div class="tile w2 reveal"><div class="ico">&#9729;</div><h3>Kubernetes in a click</h3><p>Local k3s plus pods, services and live usage graphs.</p></div>
-    <div class="tile w2 reveal"><div class="ico">&#128039;</div><h3>WSL distributions</h3><p>Install, snapshot, clone, resize, move and run GUI apps.</p></div>
-    <div class="tile w2 reveal"><div class="ico">&#128737;</div><h3>Security scanning</h3><p>Defender, Trivy CVEs and ClamAV for images, containers and volumes.</p></div>
-    <div class="tile w3 reveal"><div class="ico">&#128200;</div><h3>Observability export</h3><p>Send metrics, logs and traces to New Relic, Dynatrace, VictoriaMetrics or any OTLP backend.</p></div>
-    <div class="tile w3 reveal"><div class="ico">&#127912;</div><h3>Made to look great</h3><p>iOS Glass, Docker, Material and Windows 11 themes, icon packs and your own background.</p></div>
-  </div>
-</div></section>
-
-<section class="band alt"><div class="wrap split">
-  <div class="reveal"><span class="eyebrow">AI assistant</span><h2>Ask your environment.</h2>
-    <p class="sub">The assistant sees the page you are on plus a live snapshot of containers, Kubernetes and WSL. It explains problems and proposes commands that only run after you confirm.</p>
-    <ul class="checks"><li>Sign in with GitHub Copilot and get the models your plan includes</li><li>Microsoft Copilot, Azure OpenAI / Foundry or on-device Foundry Local</li><li>Guardrails: read-only mode, blocked commands, secret redaction</li><li>Chat history saved per conversation</li></ul>
-    <a class="btn" href="{{root}}docs/ai.html">AI documentation</a></div>
-  <div class="chat-mock reveal" data-speed="-0.04">
-    <div class="bub u">why is sonarqube-local using so much memory?</div>
-    <div class="bub b">It has no memory limit and uses <b>2.1 GB</b> (71% of the VM). Cap it and restart:<br><code>wslc update --memory 1g sonarqube-local</code></div>
-    <div class="bub u">run it</div>
-    <div class="bub b">Confirm to run <code>wslc update --memory 1g sonarqube-local</code></div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
   <div class="reveal center"><span class="eyebrow">By the numbers</span><h2>Built for daily use</h2></div>
   <div class="stats">
-    <div class="stat reveal"><strong data-count="4">4</strong><span>modes: Home, Containers, Kubernetes, WSL</span></div>
-    <div class="stat reveal"><strong data-count="8">8</strong><span>AI providers</span></div>
-    <div class="stat reveal"><strong data-count="4">4</strong><span>themes plus icon packs</span></div>
-    <div class="stat reveal"><strong data-count="2">2</strong><span>CPU architectures: x64 and ARM64</span></div>
+    <div class="stat reveal tilt"><strong data-count="4">4</strong><span>modes: Home, Containers, Kubernetes, WSL</span></div>
+    <div class="stat reveal tilt"><strong data-count="8">8</strong><span>AI providers</span></div>
+    <div class="stat reveal tilt"><strong data-count="8">8</strong><span>themes with icon packs</span></div>
+    <div class="stat reveal tilt"><strong data-count="2">2</strong><span>CPU architectures: x64 and ARM64</span></div>
   </div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <div class="reveal"><span class="eyebrow">Get started</span><h2>Up and running in three steps</h2></div>
-  <div class="steps">
-    <div class="step reveal"><h3>Download</h3><p>Grab the signed installer for x64 or ARM64 and verify the checksum.</p></div>
-    <div class="step reveal"><h3>Run the first-run check</h3><p>The app checks WSL, WSLC and virtualization and fixes what is missing.</p></div>
-    <div class="step reveal"><h3>Stay up to date</h3><p>Updates are delivered automatically from the official release feed.</p></div>
+  <div class="reveal"><span class="eyebrow">See it work</span><h2>Everything you need, one window</h2><p class="sub">Scroll to explore real screens from the application.</p></div>
+  <div class="showcase">
+    <div class="sticky-frame"><div class="stack">
+      <figure class="win"><img src="{{root}}assets/img/shots/stats.jpg" alt="Resource usage" width="1440" height="900" loading="lazy"></figure>
+      <figure class="win"><img src="{{root}}assets/img/shots/containers.jpg" alt="Containers" width="1440" height="900" loading="lazy"></figure>
+      <figure class="win"><img src="{{root}}assets/img/shots/security.jpg" alt="Security" width="1440" height="900" loading="lazy"></figure>
+      <figure class="win"><img src="{{root}}assets/img/shots/ai.jpg" alt="AI assistant" width="1440" height="900" loading="lazy"></figure>
+    </div></div>
+    <div class="steps-col">
+      <div class="sstep"><span class="eyebrow">Live dashboards</span><h3>See CPU, memory, network and disk in real time</h3><p>Host, WSL VM and every container with five minutes of history, a ranked list of what uses your memory and service-level indicators.</p><figure class="win"><img src="{{root}}assets/img/shots/stats.jpg" alt="Resource usage" width="1440" height="900" loading="lazy"></figure></div>
+      <div class="sstep"><span class="eyebrow">Containers</span><h3>Stop, restart, scan and inspect in one click</h3><p>A real terminal, live log search, a file manager, build pages with resource charts and a YAML compose editor.</p><figure class="win"><img src="{{root}}assets/img/shots/containers.jpg" alt="Containers" width="1440" height="900" loading="lazy"></figure></div>
+      <div class="sstep"><span class="eyebrow">Security</span><h3>Defender, Trivy and ClamAV built in</h3><p>Scan images, containers, volumes and WSL distributions. Findings appear as alerts and in a scan history.</p><figure class="win"><img src="{{root}}assets/img/shots/security.jpg" alt="Security" width="1440" height="900" loading="lazy"></figure></div>
+      <div class="sstep"><span class="eyebrow">AI assistant</span><h3>Ask your environment</h3><p>The assistant sees the page you are on and a live snapshot. It proposes commands that only run after you confirm.</p><figure class="win"><img src="{{root}}assets/img/shots/ai.jpg" alt="AI assistant" width="1440" height="900" loading="lazy"></figure></div>
+    </div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap"><div class="cta reveal">
-  <h2>Ready to try WSL Desktop?</h2><p class="lead">Free to download. Windows 10/11, x64 and ARM64.</p>
-  <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download <span data-latest="version"></span></a><a class="btn" href="{{root}}install.html">Installation guide</a><a class="btn" href="{{root}}security.html">Security</a></div>
-</div></div></section>
+<section class="band"><div class="wrap">
+  <div class="reveal"><span class="eyebrow">Everything in one place</span><h2>One app. Your whole local cloud.</h2><p class="sub">From a single container to a Kubernetes cluster, see and control everything without leaving the window.</p></div>
+  <div class="bento">
+    <a class="tile tilt w4 reveal" href="{{root}}features/containers.html"><div class="ico">&#128230;</div><h3>Containers, images, builds and compose</h3><p>Live logs with search, a real terminal, file manager, build pages with resource charts, a YAML compose editor and local or cloud registries.</p></a>
+    <a class="tile tilt w2 reveal" href="{{root}}features/kubernetes.html"><div class="ico">&#9729;</div><h3>Kubernetes in a click</h3><p>Local k3s plus pods, services and live usage graphs.</p></a>
+    <a class="tile tilt w2 reveal" href="{{root}}features/wsl.html"><div class="ico">&#128039;</div><h3>WSL distributions</h3><p>Install, snapshot, clone, resize, move and run GUI apps.</p></a>
+    <a class="tile tilt w2 reveal" href="{{root}}features/security-scanning.html"><div class="ico">&#128737;</div><h3>Security scanning</h3><p>Defender, Trivy CVEs and ClamAV.</p></a>
+    <a class="tile tilt w2 reveal" href="{{root}}features/ai-assistant.html"><div class="ico">&#10024;</div><h3>AI assistant</h3><p>GitHub Copilot, Microsoft Copilot, Azure and local models.</p></a>
+    <a class="tile tilt w2 reveal" href="{{root}}features/observability.html"><div class="ico">&#128200;</div><h3>Observability export</h3><p>OTLP, New Relic, Dynatrace, VictoriaMetrics.</p></a>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal center"><span class="eyebrow">Made to look great</span><h2>Pick your look</h2><p class="sub">iOS Glass, Docker, Material and Windows 11 themes, each with matching icon packs, plus your own background.</p></div>
+  <div class="themes-fan">
+    <figure class="win reveal"><img src="{{root}}assets/img/shots/theme-glass-light.jpg" alt="iOS Glass Light theme" width="1440" height="900" loading="lazy" data-lightbox><figcaption>iOS Glass Light</figcaption></figure>
+    <figure class="win reveal"><img src="{{root}}assets/img/shots/theme-docker-dark.jpg" alt="Docker Dark theme" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Docker Dark</figcaption></figure>
+    <figure class="win reveal"><img src="{{root}}assets/img/shots/theme-material-dark.jpg" alt="Material Dark theme" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Material Dark</figcaption></figure>
+  </div>
+  <p class="center gap"><a class="btn" href="{{root}}features/themes.html">All themes</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><span class="eyebrow">Get started</span><h2>Up and running in three steps</h2></div>
+  <div class="steps">
+    <div class="step reveal tilt"><h3>Download</h3><p>Grab the signed installer and verify the SHA-256 checksum.</p></div>
+    <div class="step reveal tilt"><h3>Run the first-run check</h3><p>The app checks WSL, WSLC and virtualization and fixes what is missing.</p></div>
+    <div class="step reveal tilt"><h3>Stay up to date</h3><p>Updates arrive automatically from the official release feed.</p></div>
+  </div>
+</div></section>
+
+{{> cta}}

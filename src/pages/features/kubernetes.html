@@ -1,0 +1,29 @@
+<!-- title: Kubernetes | desc: Set up a local k3s cluster with one click and manage pods, deployments, services and nodes with live usage graphs. -->
+<section class="prod-hero"><div class="wrap split">
+  <div><span class="eyebrow">Kubernetes</span><h1>A local cluster in one click</h1><p class="sub">WSL Desktop downloads kubectl and builds a lightweight k3s cluster with WSLC. Then manage pods, deployments, services, nodes and namespaces, with live usage graphs that need no metrics-server.</p>
+    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download</a><a class="btn" href="{{root}}docs/containers.html">Read the docs</a></div></div>
+  <div class="persp"><figure class="win"><img src="{{root}}assets/img/shots/kubernetes.jpg" alt="Kubernetes setup page" width="1440" height="900" data-lightbox fetchpriority="high"></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><h2>How the local cluster works</h2><p class="sub">WSLC has no privileged mode, so k3s cannot run inside a container. WSL Desktop uses a reliable route instead.</p></div>
+  <div class="steps">
+    <div class="step tilt reveal"><h3>Pull k3s</h3><p>WSLC pulls the <code>rancher/k3s</code> image.</p></div>
+    <div class="step tilt reveal"><h3>Create a distribution</h3><p>The image filesystem is exported and imported as the WSL distribution <code>wslc-k8s</code>.</p></div>
+    <div class="step tilt reveal"><h3>Run k3s</h3><p>k3s starts in that distribution and its kubeconfig is merged with your own.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal"><h2>Manage the cluster</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>Workloads</h3><p>Pods, deployments, services, nodes, namespaces and contexts with describe, logs and delete.</p></div>
+    <div class="feat tilt reveal"><h3>Pod shell</h3><p>A real terminal into any pod, powered by the same PTY as container Exec.</p></div>
+    <div class="feat tilt reveal"><h3>Usage graphs</h3><p>Cluster, node, namespace and pod CPU, memory and network from the kubelet summary API.</p></div>
+    <div class="feat tilt reveal"><h3>Apply YAML</h3><p>Apply manifests directly from the Pods page.</p></div>
+    <div class="feat tilt reveal"><h3>Bring your own cluster</h3><p>kubectl reads your usual <code>~/.kube/config</code>, so any cluster works.</p></div>
+    <div class="feat tilt reveal"><h3>Alerts and AI</h3><p>Pods in CrashLoopBackOff or ImagePullBackOff raise alerts, and the assistant can explain events.</p></div>
+  </div>
+</div></section>
+{{> more}}
+{{> cta}}

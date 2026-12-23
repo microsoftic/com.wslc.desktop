@@ -1,28 +1,41 @@
-<!-- title: Features | desc: Everything WSL Desktop can do: WSLC containers, WSL distributions, Kubernetes, security, AI and observability. -->
-<div class="page-head"><div class="wrap"><h1>Features</h1><p class="lead left">Everything in one Windows app.</p></div></div>
-<section class="band"><div class="wrap">
-  <h2>Containers (WSLC)</h2>
-  <div class="cards">
-    <div class="card reveal"><h3>Container page</h3><p>Overview, live stats, searchable live logs, inspect, a real terminal (Exec) and a file manager/editor.</p></div>
-    <div class="card reveal"><h3>Images and builds</h3><p>Pull, build, tag, push, save and load. Build pages show live logs, steps, build time and resource use.</p></div>
-    <div class="card reveal"><h3>Compose</h3><p>Deploy docker-compose files, edit YAML, and run up, restart, logs and down.</p></div>
-    <div class="card reveal"><h3>Volumes and networks</h3><p>Browse volume files, inspect networks, run diagnostics and manage firewall rules per container.</p></div>
-    <div class="card reveal"><h3>Registries</h3><p>A local private registry plus Docker Hub, GHCR, ACR, ECR, GCR, Quay or custom.</p></div>
-    <div class="card reveal"><h3>Resource dashboard</h3><p>Live gauges and charts for host, WSL VM and containers.</p></div>
-  </div>
-  <h2 class="gap">Kubernetes and WSL</h2>
-  <div class="cards">
-    <div class="card reveal"><h3>Local Kubernetes</h3><p>Downloads kubectl and builds a local k3s cluster in a WSL distro; usage graphs need no metrics-server.</p></div>
-    <div class="card reveal"><h3>WSL management</h3><p>Install, import, clone, snapshot, restore, resize, convert, move, edit <code>.wslconfig</code>.</p></div>
-    <div class="card reveal"><h3>Terminals and GUI apps</h3><p>Real ConPTY terminals, Windows Terminal launch and WSLg GUI apps.</p></div>
-  </div>
-  <h2 class="gap">Security, AI and operations</h2>
-  <div class="cards">
-    <div class="card reveal"><h3>Security</h3><p>Microsoft Defender status and scans, Trivy CVE and secret scanning, ClamAV, built-in configuration checks.</p></div>
-    <div class="card reveal"><h3>AI assistant</h3><p>Microsoft Copilot, GitHub Copilot, Azure OpenAI / Foundry and Foundry Local with guardrails and saved chat history.</p></div>
-    <div class="card reveal"><h3>Alerts</h3><p>Rule-based alerts with optional AI health analysis.</p></div>
-    <div class="card reveal"><h3>Observability export</h3><p>OTLP, New Relic, Dynatrace and VictoriaMetrics for metrics, logs and traces.</p></div>
-    <div class="card reveal"><h3>Themes</h3><p>iOS Glass, Docker, Material and Windows 11 themes with icon packs and custom backgrounds.</p></div>
-    <div class="card reveal"><h3>Auto-update</h3><p>Stable, beta and alpha channels with in-app updates.</p></div>
+<!-- title: Features | desc: Everything WSL Desktop can do: WSLC containers, WSL distributions, Kubernetes, security scanning, AI assistant, observability and themes. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Features</span><h1>Everything in one Windows app</h1><p class="sub">Real screens from the application, grouped by what you want to do.</p></div></div>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal"><span class="eyebrow">Containers</span><h2>Run, inspect and debug WSLC containers</h2><p class="sub">A container page with overview, live stats, searchable logs, inspect, a real terminal and a file manager. Images, builds, compose, volumes, networks and registries are a click away.</p><p><a class="btn" href="{{root}}features/containers.html">Explore containers</a></p></div>
+  <figure class="win reveal"><img src="{{root}}assets/img/shots/containers.jpg" alt="Containers" width="1440" height="900" loading="lazy" data-lightbox></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap split">
+  <figure class="win reveal"><img src="{{root}}assets/img/shots/stats.jpg" alt="Resource usage" width="1440" height="900" loading="lazy" data-lightbox></figure>
+  <div class="reveal"><span class="eyebrow">Live dashboards</span><h2>Know where your resources go</h2><p class="sub">Gauges and charts for host CPU, memory, network and disk I/O, the WSL VM and every container, with a ranked list of what is using memory.</p><p><a class="btn" href="{{root}}features/containers.html">See all dashboards</a></p></div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal"><span class="eyebrow">Security scanning</span><h2>Find vulnerabilities and malware</h2><p class="sub">Microsoft Defender status and scans, Trivy CVE and secret scanning for images, ClamAV for containers, volumes and distributions. Findings raise alerts.</p><p><a class="btn" href="{{root}}features/security-scanning.html">Explore security</a></p></div>
+  <figure class="win reveal"><img src="{{root}}assets/img/shots/security.jpg" alt="Security" width="1440" height="900" loading="lazy" data-lightbox></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap split">
+  <figure class="win reveal"><img src="{{root}}assets/img/shots/ai.jpg" alt="AI assistant" width="1440" height="900" loading="lazy" data-lightbox></figure>
+  <div class="reveal"><span class="eyebrow">AI assistant</span><h2>Ask your environment</h2><p class="sub">Sign in with GitHub Copilot or use Microsoft Copilot, Azure OpenAI or on-device Foundry Local. The assistant proposes commands that need your confirmation.</p><p><a class="btn" href="{{root}}features/ai-assistant.html">Explore the assistant</a></p></div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal"><span class="eyebrow">Kubernetes</span><h2>A local cluster in one click</h2><p class="sub">Download kubectl and build a k3s cluster with WSLC, then manage pods, deployments, services and nodes with live usage graphs.</p><p><a class="btn" href="{{root}}features/kubernetes.html">Explore Kubernetes</a></p></div>
+  <figure class="win reveal"><img src="{{root}}assets/img/shots/kubernetes.jpg" alt="Kubernetes setup" width="1440" height="900" loading="lazy" data-lightbox></figure>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal"><span class="eyebrow">And more</span><h2>The details that make it feel finished</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt"><h3>Alert centre</h3><p>Rule-based alerts for CPU, memory, disk, unhealthy containers and failing pods, with optional AI health analysis.</p></div>
+    <div class="feat tilt"><h3>Registries</h3><p>A private local registry plus Docker Hub, GHCR, ACR, ECR, GCR, Quay or custom.</p></div>
+    <div class="feat tilt"><h3>First-run check</h3><p>Verifies Windows, virtualization, WSL, WSLC and kubectl with one-click fixes.</p></div>
+    <div class="feat tilt"><h3>Sessions</h3><p>Works with the WSLC user session by default and lets you switch when elevated.</p></div>
+    <div class="feat tilt"><h3>Auto-update</h3><p>Stable, beta and alpha channels with updates from the official feed.</p></div>
+    <div class="feat tilt"><h3>Privacy first</h3><p>Nothing leaves your PC unless you enable AI or observability export.</p></div>
   </div>
 </div></section>
+
+{{> cta}}

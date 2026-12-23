@@ -1,0 +1,30 @@
+<!-- title: Observability | desc: Export WSL Desktop metrics, logs and traces to New Relic, Dynatrace, VictoriaMetrics or any OTLP backend, plus live dashboards and alerts. -->
+<section class="prod-hero"><div class="wrap split">
+  <div><span class="eyebrow">Observability</span><h1>See everything, send it anywhere</h1><p class="sub">Live dashboards inside the app, and optional export of metrics, container logs and build/command traces to New Relic, Dynatrace, VictoriaMetrics or any OTLP/HTTP backend.</p>
+    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download</a><a class="btn" href="{{root}}docs/observability.html">Read the docs</a></div></div>
+  <div class="persp"><figure class="win"><img src="{{root}}assets/img/shots/stats.jpg" alt="Live resource dashboard" width="1440" height="900" data-lightbox fetchpriority="high"></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><h2>Export targets</h2></div>
+  <table>
+    <tr><th>Provider</th><th>Metrics</th><th>Logs</th><th>Traces</th></tr>
+    <tr><td>New Relic</td><td>OTLP</td><td>OTLP</td><td>OTLP</td></tr>
+    <tr><td>Dynatrace</td><td>OTLP</td><td>OTLP</td><td>OTLP</td></tr>
+    <tr><td>VictoriaMetrics</td><td>Prometheus import</td><td>VictoriaLogs (optional)</td><td>VictoriaTraces (optional)</td></tr>
+    <tr><td>Generic OTLP/HTTP</td><td>OTLP</td><td>OTLP</td><td>OTLP</td></tr>
+  </table>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>No vendor SDK</h3><p>Plain HTTPS payloads, with retries, buffering and a connection test.</p></div>
+    <div class="feat tilt reveal"><h3>Encrypted keys</h3><p>API keys are stored with Windows DPAPI.</p></div>
+    <div class="feat tilt reveal"><h3>You choose the data</h3><p>Select containers, add extra attributes and switch each signal on or off.</p></div>
+    <div class="feat tilt reveal"><h3>Grafana and collectors</h3><p>The generic OTLP target works with Grafana, OpenTelemetry Collector and the Datadog agent.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap split">
+  <div class="reveal"><span class="eyebrow">Alert centre</span><h2>Know before users do</h2><p class="sub">Rule-based alerts for host CPU, memory and disk, unhealthy or stopped containers, container memory and failing pods, with an optional AI health analysis and a bell in the header.</p></div>
+  <figure class="win reveal"><img src="{{root}}assets/img/shots/home.jpg" alt="Home overview" width="1440" height="900" loading="lazy" data-lightbox></figure>
+</div></section>
+{{> more}}
+{{> cta}}
