@@ -28,40 +28,57 @@ body.has-cursor .cursor-glow,body.has-cursor .cursor-ring{opacity:1}
 .made .heart{color:#ff4d6d;display:inline-block;animation:beat 1.4s ease-in-out infinite}.made .sep{margin:0 8px;opacity:.5}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
 
-/* Human / Agent toggle: a vertical pill of two cartoon faces; collapsed shows only the active face, hover expands both */
-.mode-toggle{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px;border-radius:30px;background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.28);transition:box-shadow .3s,border-color .3s}
-.mode-toggle:hover,.mode-toggle:focus-within{border-color:rgba(var(--ar),.55);box-shadow:0 18px 50px rgba(var(--ar),.3)}
-.mode-toggle button{display:flex;align-items:center;gap:10px;width:100%;max-height:60px;padding:3px;border:0;border-radius:28px;background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;white-space:nowrap;overflow:hidden;transition:max-height .35s cubic-bezier(.2,.8,.2,1),padding .3s,opacity .25s,background .2s,color .2s}
-.mode-toggle button .face{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--line);transition:box-shadow .3s,transform .3s}
-.mode-toggle button span{max-width:0;opacity:0;overflow:hidden;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s,margin .3s}
-.mode-toggle button[aria-checked="true"]{color:var(--fg)}
-.mode-toggle button[aria-checked="true"] .face{box-shadow:0 0 0 2px var(--a),0 0 18px rgba(var(--ar),.55)}
-.mode-toggle button:hover .face{transform:scale(1.06)}
-.mode-toggle button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+/* Human / Agent toggle: two free-standing animated figures (no circle, no background). Collapsed shows the active figure; hover reveals both. */
+.mode-toggle{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;background:none;border:0}
+.mode-toggle button{display:flex;align-items:center;gap:10px;width:100%;max-height:78px;padding:0;border:0;background:none;color:var(--fg);cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;white-space:nowrap;overflow:visible;transition:max-height .35s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s}
+.mode-toggle button .face{flex:none;width:58px;height:58px;overflow:visible;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent);mask-image:linear-gradient(to bottom,#000 76%,transparent);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));opacity:.62;transform-origin:50% 90%;transition:transform .3s,opacity .3s,filter .3s}
+.mode-toggle button span{max-width:0;opacity:0;overflow:hidden;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.mode-toggle button[aria-checked="true"] .face{opacity:1;filter:drop-shadow(0 0 10px rgba(var(--ar),.75)) drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.mode-toggle button:hover .face{opacity:1;transform:scale(1.1) translateY(-2px)}
+.mode-toggle button:focus-visible{outline:2px solid var(--a);outline-offset:4px;border-radius:12px}
 @media(hover:hover){
-  .mode-toggle button[aria-checked="false"]{max-height:0;padding:0 3px;opacity:0;pointer-events:none}
-  .mode-toggle:hover button,.mode-toggle:focus-within button{max-height:60px;padding:3px 14px 3px 3px;opacity:1;pointer-events:auto}
+  .mode-toggle button[aria-checked="false"]{max-height:0;opacity:0;pointer-events:none;overflow:hidden}
+  .mode-toggle:hover button,.mode-toggle:focus-within button{max-height:78px;opacity:1;pointer-events:auto;overflow:visible}
   .mode-toggle:hover button span,.mode-toggle:focus-within button span{max-width:80px;opacity:1}
-  .mode-toggle:hover button[aria-checked="true"],.mode-toggle:focus-within button[aria-checked="true"]{background:rgba(var(--ar),.16)}
 }
-@media(hover:none){.mode-toggle button span{display:none}.mode-toggle button{padding:3px}}
-@media(max-width:1180px){.mode-toggle{top:auto;bottom:16px;left:12px;transform:none}}
+@media(hover:none){.mode-toggle button span{display:none}}
+@media(max-width:1180px){.mode-toggle{top:auto;bottom:12px;left:8px;transform:none}}
 
-/* Cartoon faces: Human is an original "genius inventor" with a goatee and a glowing chest badge; Agent is an original robot that softens on hover */
-.f-bg{fill:color-mix(in srgb,var(--bg2) 92%,#000)}
-.face-human .f-suit{fill:#8f1d2c}.face-human .f-core{fill:#bdf3ff;stroke:var(--a);stroke-width:1.6;filter:drop-shadow(0 0 3px var(--a))}
+/* Figures: Human is an original "genius inventor" with a goatee and a glowing chest badge; Agent is an original robot that softens on hover */
+.face-human .f-suit{fill:#8f1d2c}.face-human .f-trim{fill:none;stroke:#d4a037;stroke-width:1.2;stroke-linecap:round}
+.face-human .f-core{fill:#c8f6ff;stroke:var(--a);stroke-width:1.6;filter:drop-shadow(0 0 3px var(--a));animation:core 2.4s ease-in-out infinite}
 .face-human .f-skin{fill:#f2c7a1}.face-human .f-hair{fill:#2b1d17}.face-human .f-eye{fill:#241914}
-.face-human .f-brow{fill:none;stroke:#2b1d17;stroke-width:1.6;stroke-linecap:round}.face-human .f-mouth{fill:none;stroke:#b86f58;stroke-width:1.1;stroke-linecap:round}
-.mode-toggle button[data-mode="human"]:hover .f-eye{transform:translateY(-.6px)}
+.face-human .f-brow{fill:none;stroke:#2b1d17;stroke-width:1.6;stroke-linecap:round;transition:transform .3s;transform-box:fill-box}
+.face-human .f-mouth{fill:none;stroke:#b86f58;stroke-width:1.1;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.face-human .h-head{transform-box:view-box;transform-origin:24px 34px;animation:hbob 5s ease-in-out infinite}
+.face-human .h-eyes circle{transform-box:fill-box;transform-origin:center;animation:hblink 4.6s infinite}
+.mode-toggle button[data-mode="human"]:hover .h-brow{transform:translateY(-1.3px)}
+.mode-toggle button[data-mode="human"]:hover .h-mouth{transform:scale(1.25,1.4)}
+.mode-toggle button[data-mode="human"]:hover .h-head{animation:hnod .9s ease-in-out infinite}
 .face-agent .f-metal{fill:#3c4156;transition:fill .35s}.face-agent .f-metal2{fill:#2a2e3f;transition:fill .35s}
+.face-agent .f-trim2{fill:none;stroke:#8c93b0;stroke-width:1.2;stroke-linecap:round}
 .face-agent .f-visor{fill:#12141f}.face-agent .f-ant{fill:none;stroke:#6c7390;stroke-width:1.6;stroke-linecap:round}
-.face-agent .f-grille{fill:none;stroke:#8c93b0;stroke-width:1.3;stroke-linecap:round}
+.face-agent .a-led{fill:#ff4d4d;filter:drop-shadow(0 0 3px #ff3b3b);animation:led 1.6s ease-in-out infinite;transition:fill .35s}
+.face-agent .f-grille{fill:none;stroke:#8c93b0;stroke-width:1.3;stroke-linecap:round;transition:stroke .35s}
 .face-agent .f-aeye{fill:#ff4d4d;filter:drop-shadow(0 0 2.5px #ff3b3b);transition:fill .35s,filter .35s,transform .35s;transform-box:fill-box;transform-origin:center}
+.face-agent .a-eyes{animation:scan 3.6s ease-in-out infinite}
+.face-agent .a-head{transform-box:view-box;transform-origin:24px 36px;animation:abob 4.5s ease-in-out infinite}
 .face-agent .f-gem{fill:#7fe3ff;opacity:0;filter:drop-shadow(0 0 3px #7fe3ff);transition:opacity .35s;transform-box:fill-box;transform-origin:center}
 .mode-toggle button[data-mode="agent"]:hover .f-metal{fill:#2d6f86}.mode-toggle button[data-mode="agent"]:hover .f-metal2{fill:#235a6d}
 .mode-toggle button[data-mode="agent"]:hover .f-aeye{fill:#9fe8ff;filter:drop-shadow(0 0 3px #7fe3ff);transform:scaleY(.8)}
-.mode-toggle button[data-mode="agent"]:hover .f-gem{opacity:1}
+.mode-toggle button[data-mode="agent"]:hover .a-led{fill:#7fe3ff;filter:drop-shadow(0 0 3px #7fe3ff)}
+.mode-toggle button[data-mode="agent"]:hover .f-gem{opacity:1;animation:gem 1.4s ease-in-out infinite}
 .mode-toggle button[data-mode="agent"]:hover .f-grille{stroke:#d7f4ff}
+.mode-toggle button[data-mode="agent"]:hover .a-eyes{animation:none}
+@keyframes hbob{0%,100%{transform:rotate(0)}30%{transform:rotate(2.2deg)}65%{transform:rotate(-2deg)}}
+@keyframes hnod{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(1px)}}
+@keyframes hblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes core{0%,100%{opacity:.85}50%{opacity:1;filter:drop-shadow(0 0 6px var(--a))}}
+@keyframes scan{0%,100%{transform:translateX(-1.4px)}50%{transform:translateX(1.4px)}}
+@keyframes abob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.9px)}}
+@keyframes led{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes gem{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.25);opacity:1}}
+@media(prefers-reduced-motion:reduce){.face *{animation:none!important}}
 /* Agent (plain text) view: uses the active site theme and branding */
 .agent-view{display:none}
 html[data-mode="agent"] .top,html[data-mode="agent"] main,html[data-mode="agent"] .foot,html[data-mode="agent"] .ticker,html[data-mode="agent"] .progress,html[data-mode="agent"] #pip,html[data-mode="agent"] .cursor-glow,html[data-mode="agent"] .cursor-ring{display:none!important}
