@@ -59,12 +59,14 @@
   </header>
 
   <div class="mode-toggle" role="radiogroup" aria-label="Viewing mode">
-    <button type="button" role="radio" aria-checked="true" data-mode="human" title="Designed for people"><i></i><span>Human</span></button>
-    <button type="button" role="radio" aria-checked="false" data-mode="agent" title="Plain text for AI agents and scripts"><i></i><span>Agent</span></button>
+    <button type="button" role="radio" aria-checked="true" data-mode="human" title="Human view: the designed site" aria-label="Human view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg><span>Human</span></button>
+    <button type="button" role="radio" aria-checked="false" data-mode="agent" title="Agent view: plain markdown for AI agents and scripts" aria-label="Agent view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="3.5"/><path d="M12 7.5V4M9.5 4h5"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/><path d="M9.5 16.5h5"/></svg><span>Agent</span></button>
   </div>
   <section id="agent-view" class="agent-view" hidden aria-label="Plain text version for agents">
-    <button type="button" class="agent-copy" aria-label="Copy as markdown" title="Copy">Copy</button>
-    <pre id="agent-text"></pre>
+    <div class="agent-card">
+      <div class="agent-bar"><i></i><i></i><i></i><span class="agent-title"><img src="{{root}}assets/img/logo.png" alt="" width="20" height="20"> WSL Desktop <em>Agent view &middot; markdown</em></span><button type="button" class="agent-copy" aria-label="Copy as markdown" title="Copy as markdown">Copy</button></div>
+      <pre id="agent-text"></pre>
+    </div>
   </section>
 
   <main id="main">

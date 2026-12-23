@@ -29,10 +29,11 @@
     switch (n.tagName) {
       case 'A': { const t = clean(kids()); return t ? `[${t}](${abs(n.getAttribute('href') || '')})` : ''; }
       case 'CODE': return '`' + n.textContent + '`';
-      case 'B': case 'STRONG': return '**' + clean(kids()) + '**';
+      case 'B': case 'STRONG': return '**' + (n.dataset.count || clean(kids())) + '** ';
       case 'EM': case 'I': return kids();
       case 'IMG': return n.alt ? `[Screenshot: ${n.alt}]` : '';
       case 'BR': return ' ';
+      case 'DIV': case 'P': case 'H1': case 'H2': case 'H3': case 'H4': case 'LI': return ' ' + kids() + ' ';
       default: return kids();
     }
   }
@@ -74,8 +75,29 @@
     return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
   };
 
-  let timer = 0, mo = null;
-  const render = () => { pre.textContent = toMarkdown(); };
+  let timer = 0, mo = null, raw = '';
+  const span = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
+  // Light markdown highlighting built from DOM nodes (no innerHTML), coloured by the active theme
+  const highlight = (md) => {
+    const frag = document.createDocumentFragment(); let fence = false;
+    md.split('\n').forEach((line, idx, all) => {
+      const add = (n) => frag.appendChild(typeof n === 'string' ? document.createTextNode(n) : n);
+      if (/^```/.test(line)) { fence = !fence; add(span('md-code', line)); }
+      else if (fence) add(span('md-code', line));
+      else if (/^#\s/.test(line)) add(span('md-h', line));
+      else if (/^#{2,6}\s/.test(line)) add(span('md-h2', line));
+      else if (/^>\s?/.test(line)) add(span('md-q', line));
+      else {
+        let rest = line; const b = /^(\s*(?:-|\d+\.)\s)/.exec(rest); if (b) { add(span('md-b', b[1])); rest = rest.slice(b[1].length); }
+        const re = /\[([^\]]+)\]\(([^)\s]+)\)/g; let last = 0, m;
+        while ((m = re.exec(rest))) { if (m.index > last) add(rest.slice(last, m.index)); add(span('md-lt', '[' + m[1] + ']')); add(span('md-url', '(' + m[2] + ')')); last = re.lastIndex; }
+        if (last < rest.length) add(rest.slice(last));
+      }
+      if (idx < all.length - 1) add('\n');
+    });
+    return frag;
+  };
+  const render = () => { raw = toMarkdown(); pre.textContent = ''; pre.appendChild(highlight(raw)); };
   const set = (mode, persist) => {
     root.setAttribute('data-mode', mode);
     radios.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === mode)));
@@ -89,7 +111,7 @@
   };
   radios.forEach((b) => b.addEventListener('click', () => set(b.dataset.mode, true)));
   const copy = view.querySelector('.agent-copy');
-  if (copy) copy.addEventListener('click', () => { const t = pre.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { copy.textContent = 'Copied'; setTimeout(() => (copy.textContent = 'Copy'), 1500); }).catch(() => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); });
+  if (copy) copy.addEventListener('click', () => { const t = raw || pre.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { copy.textContent = 'Copied'; setTimeout(() => (copy.textContent = 'Copy'), 1500); }).catch(() => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); });
 
   set(detect(), false);
 })();

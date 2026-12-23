@@ -28,24 +28,38 @@ body.has-cursor .cursor-glow,body.has-cursor .cursor-ring{opacity:1}
 .made .heart{color:#ff4d6d;display:inline-block;animation:beat 1.4s ease-in-out infinite}.made .sep{margin:0 8px;opacity:.5}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
 
-/* Human / Agent toggle */
-.mode-toggle{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:6px;padding:12px 8px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 88%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px)}
-.mode-toggle button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 2px}
-.mode-toggle button span{writing-mode:vertical-rl;text-orientation:upright}
-.mode-toggle button i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mute);display:block}
-.mode-toggle button[aria-checked="true"]{color:var(--fg)}.mode-toggle button[aria-checked="true"] i{background:var(--a);border-color:var(--a);box-shadow:0 0 0 4px rgba(var(--ar),.25)}
-@media(max-width:1180px){.mode-toggle{top:auto;bottom:14px;left:14px;transform:none;flex-direction:row;padding:6px 10px;gap:4px}.mode-toggle button{flex-direction:row;padding:4px 8px}.mode-toggle button span{writing-mode:horizontal-tb;text-orientation:mixed;letter-spacing:.12em}}
+/* Human / Agent toggle: a compact icon pill that expands on hover */
+.mode-toggle{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:70;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.28);transition:box-shadow .3s,border-color .3s}
+.mode-toggle:hover,.mode-toggle:focus-within{border-color:rgba(var(--ar),.55);box-shadow:0 18px 50px rgba(var(--ar),.28)}
+.mode-toggle button{display:flex;align-items:center;gap:8px;height:38px;min-width:38px;max-width:140px;padding:0 9px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;transition:max-width .35s cubic-bezier(.2,.8,.2,1),padding .35s,opacity .25s,background .2s,color .2s}
+.mode-toggle button svg{width:20px;height:20px;flex:none}
+.mode-toggle button span{max-width:0;opacity:0;overflow:hidden;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.mode-toggle button[aria-checked="true"]{color:var(--on-a);background:linear-gradient(135deg,var(--a),var(--b))}
+.mode-toggle button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+/* Collapsed state (devices with hover): only the active mode's icon shows; hover or focus reveals both with labels */
+@media(hover:hover){
+  .mode-toggle button[aria-checked="false"]{max-width:0;min-width:0;padding:0;opacity:0;pointer-events:none}
+  .mode-toggle:hover button,.mode-toggle:focus-within button{max-width:140px;min-width:38px;padding:0 12px 0 9px;opacity:1;pointer-events:auto}
+  .mode-toggle:hover button span,.mode-toggle:focus-within button span{max-width:80px;opacity:1}
+}
+/* Touch devices: both icons stay visible (no labels) */
+@media(hover:none){.mode-toggle button span{display:none}}
+@media(max-width:1180px){.mode-toggle{top:auto;bottom:16px;left:14px;transform:none}}
 
-/* Agent (plain text) view */
+/* Agent (plain text) view: uses the active site theme and branding */
 .agent-view{display:none}
-html[data-mode="agent"] body{background:#000;--fg:#d8ff5a}
 html[data-mode="agent"] .top,html[data-mode="agent"] main,html[data-mode="agent"] .foot,html[data-mode="agent"] .ticker,html[data-mode="agent"] .progress,html[data-mode="agent"] #pip,html[data-mode="agent"] .cursor-glow,html[data-mode="agent"] .cursor-ring{display:none!important}
-html[data-mode="agent"] .agent-view{display:block;position:relative;min-height:100vh;background:#000;padding:36px 24px 60px 96px;border-left:1px solid #1f2a07}
-.agent-view pre{margin:0 auto;max-width:980px;background:none;border:0;color:#d8ff5a;font:14px/1.7 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word;padding:0;overflow:visible}
-.agent-copy{position:fixed;top:22px;right:26px;background:#0b1203;color:#d8ff5a;border:1px solid #3b5a0a;border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.85rem}.agent-copy:hover{background:#17240a}
-html[data-mode="agent"] .mode-toggle{background:#0b1203;border-color:#3b5a0a}html[data-mode="agent"] .mode-toggle button{color:#8aa83a}html[data-mode="agent"] .mode-toggle button[aria-checked="true"]{color:#d8ff5a}
-@media(max-width:1180px){html[data-mode="agent"] .agent-view{padding:70px 16px 90px}}
-
+html[data-mode="agent"] .agent-view{display:block;min-height:100vh;padding:34px 24px 90px 84px}
+.agent-card{max-width:1020px;margin:0 auto;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--bg2) 90%,transparent);backdrop-filter:blur(16px);box-shadow:0 40px 110px rgba(0,0,0,.4),0 0 0 1px rgba(var(--ar),.08);overflow:hidden}
+.agent-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.agent-bar>i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.agent-bar>i:nth-child(2){background:#febc2e}.agent-bar>i:nth-child(3){background:#28c840}
+.agent-title{display:flex;align-items:center;gap:8px;margin:0 auto 0 12px;font-weight:700;font-size:.9rem}.agent-title img{border-radius:6px}.agent-title em{font-style:normal;font-weight:400;color:var(--mute)}
+.agent-copy{background:linear-gradient(135deg,var(--a),var(--b));color:var(--on-a);border:0;border-radius:10px;padding:7px 16px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600;transition:transform .2s,box-shadow .2s}.agent-copy:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(var(--ar),.35)}
+.agent-view .agent-card pre{margin:0;max-width:none;background:none;border:0;border-radius:0;color:var(--fg);font:14px/1.75 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word;padding:22px 26px 30px;overflow:visible}
+.agent-view pre .md-h{color:var(--a);font-weight:700}.agent-view pre .md-h2{color:var(--b);font-weight:700}
+.agent-view pre .md-q{color:var(--mute);font-style:italic}.agent-view pre .md-b{color:var(--b)}
+.agent-view pre .md-lt{color:var(--c)}.agent-view pre .md-url{color:var(--mute)}.agent-view pre .md-code{color:var(--c)}
+@media(max-width:1180px){html[data-mode="agent"] .agent-view{padding:16px 12px 90px}.agent-view pre{padding:16px;font-size:12.5px}}
 /* Pip, the Microsoftic guide penguin */
 #pip{position:fixed;right:18px;bottom:18px;z-index:75;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .pip-btn{width:96px;height:112px;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35));transition:transform .25s}.pip-btn:hover{transform:translateY(-4px) scale(1.04)}

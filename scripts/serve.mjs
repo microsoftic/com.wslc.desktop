@@ -10,5 +10,5 @@ http.createServer((req, res) => {
   if (!f.startsWith(dir)) { res.writeHead(403).end(); return; }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) { if (!req.url.split('?')[0].endsWith('/')) { res.writeHead(301, { Location: req.url.split('?')[0] + '/' }).end(); return; } f = path.join(f, 'index.html'); }
   if (!fs.existsSync(f)) { res.writeHead(404, { 'Content-Type': 'text/html' }).end(fs.readFileSync(path.join(dir, '404.html'))); return; }
-  res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }).end(fs.readFileSync(f));
+  res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(fs.readFileSync(f));
 }).listen(process.env.PORT || 8080, '127.0.0.1', () => console.log('http://127.0.0.1:' + (process.env.PORT || 8080)));
