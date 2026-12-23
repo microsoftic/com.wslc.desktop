@@ -7,6 +7,28 @@
   const btn = document.querySelector('.menu'), nav = document.getElementById('nav');
   if (btn && nav) btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
 
+  // Header gets a glass background after scrolling; hero window flattens as you scroll and follows the pointer slightly
+  const top = document.querySelector('.top'), tilt = document.getElementById('tilt');
+  let mx = 0;
+  const onScroll = () => {
+    if (top) top.classList.toggle('stuck', window.scrollY > 8);
+    if (tilt && !reduce && window.innerWidth > 720) tilt.style.transform = `rotateX(${Math.max(0, 8 - window.scrollY / 45).toFixed(2)}deg) rotateY(${mx.toFixed(2)}deg) translateY(${(window.scrollY * -0.04).toFixed(1)}px)`;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (tilt && !reduce) document.addEventListener('mousemove', (e) => { mx = (e.clientX / window.innerWidth - 0.5) * 6; onScroll(); }, { passive: true });
+
+  // Count-up numbers when they scroll into view
+  const counters = document.querySelectorAll('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window && !reduce) {
+    const co = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      const end = parseInt(e.target.dataset.count, 10), t0 = performance.now();
+      const tick = (t) => { const p = Math.min(1, (t - t0) / 900); e.target.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.6 });
+    counters.forEach((c) => { c.textContent = '0'; co.observe(c); });
+  }
+
   // Reveal on scroll
   const rev = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
@@ -39,9 +61,9 @@
   const get = (f) => fetch(root + 'api/v1/' + f, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
   document.querySelectorAll('[data-latest]').forEach((el) => get('latest.json').then((d) => {
-    const l = d.latest; if (!l) { el.textContent = 'coming soon'; return; }
+    const l = d.latest; if (!l) { el.textContent = el.closest('a') ? '' : 'coming soon'; return; }
     el.textContent = el.dataset.latest === 'date' ? date(l.publishedAt) : 'v' + l.version;
-  }).catch(() => { el.textContent = 'coming soon'; }));
+  }).catch(() => { el.textContent = el.closest('a') ? '' : 'coming soon'; }));
 
   const dl = document.getElementById('downloads');
   if (dl) get('latest.json').then((d) => {
