@@ -11,14 +11,20 @@
   const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
 
   const kind = (n) => (/\.exe$/i.test(n) ? 'installer' : /\.blockmap$/i.test(n) ? 'blockmap' : /\.ya?ml$/i.test(n) ? 'updater-manifest' : /SHA256SUMS/i.test(n) ? 'checksums' : 'file');
-  const norm = (r) => ({ version: String(r.tag_name).replace(/^v/, ''), tag: r.tag_name, name: r.name, publishedAt: r.published_at, prerelease: !!r.prerelease, url: r.html_url, notes: r.body || '', assets: (r.assets || []).map((a) => ({ name: a.name, kind: kind(a.name), arch: /arm64/i.test(a.name) ? 'arm64' : /x64/i.test(a.name) ? 'x64' : undefined, size: a.size, url: a.browser_download_url, sha256: (a.digest || '').replace(/^sha256:/, '') || undefined })) });
-  const cmp = (a, b) => { const x = a.split(/[.-]/).map((p) => (/^\d+$/.test(p) ? +p : p)), y = b.split(/[.-]/).map((p) => (/^\d+$/.test(p) ? +p : p)); for (let i = 0; i < Math.max(x.length, y.length); i++) { if (x[i] === y[i]) continue; if (x[i] === undefined) return -1; if (y[i] === undefined) return 1; return x[i] > y[i] ? 1 : -1; } return 0; };
+  const chanOf = (v) => (/-(alpha|beta|gamma)\./.exec(v) || [])[1] || 'stable';
+  const norm = (r) => ({ channel: chanOf(String(r.tag_name)), version: String(r.tag_name).replace(/^v/, ''), tag: r.tag_name, name: r.name, publishedAt: r.published_at, prerelease: !!r.prerelease, url: r.html_url, notes: r.body || '', assets: (r.assets || []).map((a) => ({ name: a.name, kind: kind(a.name), arch: /arm64/i.test(a.name) ? 'arm64' : /x64/i.test(a.name) ? 'x64' : undefined, size: a.size, url: a.browser_download_url, sha256: (a.digest || '').replace(/^sha256:/, '') || undefined })) });
+  const ORDER = { gamma: 3, beta: 2, alpha: 1 };
+  const semcmp = (a, b) => { const [ab, ap = ''] = a.split('-'), [bb, bp = ''] = b.split('-'); const x = ab.split('.').map(Number), y = bb.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? 1 : -1; if (!ap && !bp) return 0; if (!ap) return 1; if (!bp) return -1; const [an, am = '0'] = ap.split('.'), [bn, bm = '0'] = bp.split('.'); if (an !== bn) return (ORDER[an] || 0) > (ORDER[bn] || 0) ? 1 : -1; return Number(am) - Number(bm); };
 
   // Live data straight from GitHub (new releases appear immediately); the static API generated at deploy time is the fallback.
   const staticRel = () => fetch(root + 'api/v1/releases.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => d.releases || []);
   const liveRel = () => fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((l) => l.filter((r) => !r.draft).map(norm));
   let relP = null;
-  const releases = () => relP || (relP = liveRel().catch(staticRel).then((l) => l.filter((r) => !r.prerelease).sort((a, b) => cmp(b.version, a.version))));
+  // Everything published (stable and pre-releases), newest first. Stable and under-development builds are shown separately.
+  const allReleases = () => relP || (relP = liveRel().catch(staticRel).then((l) => l.map((r) => ({ ...r, channel: r.channel || chanOf(r.version) })).sort((a, b) => semcmp(b.version, a.version))));
+  const releases = () => allReleases().then((l) => l.filter((r) => r.channel === 'stable'));
+  const devReleases = () => allReleases().then((l) => l.filter((r) => r.channel !== 'stable'));
+  const CH = { gamma: ['Gamma', 'qa', 'Release candidates under QA. The closest to the next stable release.'], beta: ['Beta', 'dev', 'The newest development builds. Features land here first and may be unstable.'], alpha: ['Alpha', 'test', 'Builds under testing. May contain known issues.'] };
   let reqP = null;
   const requirements = () => reqP || (reqP = fetch(root + 'data/requirements.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ default: {}, versions: {} })));
   const reqFor = (req, v) => Object.assign({}, req.default || {}, (req.versions || {})[v] || {});
@@ -74,24 +80,42 @@
     }
   }).catch(() => { const m = '<p class="mute">Release information is unavailable right now. Please try again shortly.</p>'; if (dlLatest) dlLatest.innerHTML = m; if (dlPick) dlPick.innerHTML = ''; });
 
+  // Downloads page: builds under development (beta, alpha, gamma), kept separate from stable
+  const dlDev = $('#dl-dev');
+  if (dlDev) Promise.all([devReleases(), requirements()]).then(([ds, req]) => {
+    if (!ds.length) { dlDev.innerHTML = '<p class="mute">No pre-release builds are published right now.</p>'; return; }
+    const latestBy = {}; ds.forEach((r) => { if (!latestBy[r.channel]) latestBy[r.channel] = r; });
+    const cards = ['gamma', 'beta', 'alpha'].filter((c) => latestBy[c]).map((c) => { const r = latestBy[c], i = installer(r), info = CH[c]; return `<div class="card tilt dev-card"><span class="tag ch-${c}">${info[0]}</span> <span class="mute">from ${info[1]}</span><h3>v${esc(r.version)}</h3><p>${esc(info[2])}</p><p class="mute">${esc(date(r.publishedAt))}${i ? ' · ' + fmt(i.size) : ''}</p><details class="req"><summary>Requirements</summary>${reqHtml(reqFor(req, r.version))}</details><p class="btns">${dlButtons(r)}</p></div>`; }).join('');
+    const rows = ds.map((r) => { const i = installer(r); return `<tr><td><b>v${esc(r.version)}</b> <span class="tag ch-${esc(r.channel)}">${esc(r.channel)}</span></td><td>${esc(date(r.publishedAt))}</td><td>${i ? fmt(i.size) : '-'}</td><td class="act">${i ? `<a class="btn sm" href="${esc(i.url)}" rel="noopener">Download</a>` : ''} <a class="btn sm" href="${root}changelog/#v${esc(r.version)}">What's new</a></td></tr>`; }).join('');
+    dlDev.innerHTML = `<div class="cards">${cards}</div><details class="req all-dev"><summary>All ${ds.length} pre-release builds</summary><div class="table-wrap"><table><thead><tr><th>Version</th><th>Released</th><th>Size</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+  }).catch(() => { dlDev.innerHTML = '<p class="mute">Pre-release information is unavailable right now.</p>'; });
+
   // Changelog page: one card per release with features, requirements and downloads
   const cl = $('#changelog');
-  if (cl) Promise.all([releases(), requirements()]).then(([rs, req]) => {
-    if (!rs.length) { cl.innerHTML = '<p class="mute">No releases published yet.</p>'; return; }
-    const filter = $('#cl-filter'); if (filter) filter.innerHTML = '<option value="">All versions</option>' + rs.map((r) => `<option value="${esc(r.version)}">v${esc(r.version)} · ${esc(date(r.publishedAt))}</option>`).join('');
+  if (cl) Promise.all([allReleases(), requirements()]).then(([all, req]) => {
+    if (!all.length) { cl.innerHTML = '<p class="mute">No releases published yet.</p>'; return; }
+    let kindSel = 'stable';
+    const list = () => all.filter((r) => (kindSel === 'stable' ? r.channel === 'stable' : r.channel !== 'stable'));
+    const filter = $('#cl-filter'), tabs = $('#cl-tabs');
+    const fillFilter = () => { if (filter) filter.innerHTML = '<option value="">All versions</option>' + list().map((r) => `<option value="${esc(r.version)}">v${esc(r.version)} · ${esc(date(r.publishedAt))}</option>`).join(''); };
     const card = (r, i) => {
-      const feats = featuresOf(r), inst = installer(r), LIM = 9;
+      const feats = featuresOf(r), inst = installer(r), LIM = 9, dev = r.channel !== 'stable';
       const tile = (f) => `<div class="feat-tile"><b>${esc(f.t || 'Improvement')}</b><span>${md(f.d || '')}</span></div>`;
       const more = feats.slice(LIM);
-      return `<article class="rel-card reveal in" id="v${esc(r.version)}" data-version="${esc(r.version)}"><header><div class="vbadge">v${esc(r.version)}</div><div class="rel-title"><h3>WSL Desktop ${esc(r.version)}${i === 0 ? ' <span class="tag">latest</span>' : ''}</h3><span class="mute">${esc(date(r.publishedAt))} · Stable${inst ? ' · ' + fmt(inst.size) : ''}</span></div><div class="btns">${dlButtons(r)}</div></header>` +
+      return `<article class="rel-card reveal in${dev ? ' dev' : ''}" id="v${esc(r.version)}" data-version="${esc(r.version)}"><header><div class="vbadge">v${esc(r.version)}</div><div class="rel-title"><h3>WSL Desktop ${esc(r.version)}${!dev && i === 0 ? ' <span class="tag">latest</span>' : ''}${dev ? ` <span class="tag ch-${esc(r.channel)}">${esc(r.channel)}</span>` : ''}</h3><span class="mute">${esc(date(r.publishedAt))} · ${dev ? 'Under development' : 'Stable'}${inst ? ' · ' + fmt(inst.size) : ''}</span></div><div class="btns">${dlButtons(r)}</div></header>` +
+        (dev ? '<p class="notice dev-note">Pre-release build for testing. Not for production use; it may be unstable.</p>' : '') +
         `<details class="req"><summary>Requirements for this version</summary>${reqHtml(reqFor(req, r.version))}</details>` +
         (feats.length ? `<h4 class="wn">\u2728 What's new <small>${feats.length} features</small></h4><div class="feat-tiles">${feats.slice(0, LIM).map(tile).join('')}</div>` + (more.length ? `<div class="feat-tiles more" hidden>${more.map(tile).join('')}</div><button type="button" class="show-more" data-n="${more.length}">Show ${more.length} more</button>` : '') : '<p class="mute">Maintenance release.</p>') + '</article>';
     };
-    const render = (only) => { cl.innerHTML = rs.filter((r) => !only || r.version === only).map(card).join(''); };
-    render('');
+    const render = (only) => { const l = list(); cl.innerHTML = l.length ? l.filter((r) => !only || r.version === only).map(card).join('') : '<p class="mute">' + (kindSel === 'stable' ? 'No stable releases yet.' : 'No pre-release builds are published right now.') + '</p>'; };
+    if (tabs) {
+      const n = { stable: all.filter((r) => r.channel === 'stable').length, dev: all.filter((r) => r.channel !== 'stable').length };
+      tabs.querySelectorAll('button').forEach((b) => { b.querySelector('small').textContent = n[b.dataset.kind]; b.addEventListener('click', () => { kindSel = b.dataset.kind; tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); fillFilter(); render(''); }); });
+    }
+    fillFilter(); render('');
     cl.addEventListener('click', (e) => { const b = e.target.closest('.show-more'); if (!b) return; const ul = b.previousElementSibling; ul.hidden = !ul.hidden; b.textContent = ul.hidden ? `Show ${b.dataset.n} more` : 'Show less'; });
     if (filter) filter.addEventListener('change', () => render(filter.value));
-    if (location.hash && /^#v[\w.-]+$/.test(location.hash)) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 100); }
+    if (location.hash && /^#v[\w.-]+$/.test(location.hash)) { const v = location.hash.slice(2), r = all.find((x) => x.version === v); if (r && r.channel !== 'stable' && tabs) tabs.querySelector('[data-kind="dev"]').click(); const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 100); }
   }).catch(() => { cl.innerHTML = '<p class="mute">The changelog is unavailable right now. Please try again shortly.</p>'; });
 
   // About page: team from data/team.json

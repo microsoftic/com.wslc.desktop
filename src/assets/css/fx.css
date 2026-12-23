@@ -87,6 +87,15 @@ details.req{margin:12px 0;border:1px dashed var(--line);border-radius:12px;paddi
 .chg ul{list-style:none;margin:0;padding:0}.chg li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.chg li:first-child{border-top:0}.chg li span{color:var(--mute);font-size:.92rem}.chg li b{font-size:.95rem}
 .chg-added{border-left:4px solid var(--ok)}.chg-changed{border-left:4px solid var(--a)}.chg-fixed{border-left:4px solid #f5a524}.chg-removed,.chg-security{border-left:4px solid #f31260}
 .show-more{margin-top:8px;background:none;border:1px solid var(--line);color:var(--a);border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+/* Stable vs under-development */
+.tabs{display:inline-flex;gap:4px;padding:4px;margin-bottom:18px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.tabs button{display:flex;gap:8px;align-items:center;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:8px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button small{display:inline-block;min-width:22px;text-align:center;padding:0 6px;border-radius:999px;background:var(--panel2);font-size:.75rem}
+.tabs button[aria-selected="true"]{color:var(--on-a);background:linear-gradient(135deg,var(--a),var(--b))}.tabs button[aria-selected="true"] small{background:rgba(255,255,255,.25)}
+.tag.ch-beta{background:rgba(245,165,36,.2);color:#f5a524}.tag.ch-alpha{background:rgba(243,18,96,.18);color:#f31260}.tag.ch-gamma{background:rgba(67,209,158,.2);color:#43d19e}
+.rel-card.dev{border-style:dashed}.dev-note{margin:14px 0 0;font-size:.9rem}
+.dev-zone{margin-top:90px;padding:34px 28px;border:1px dashed var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(var(--ar),.06),transparent)}
+.dev-card h3{margin:.5em 0 .2em}.dev-card .req{margin:10px 0}.all-dev{margin-top:18px}
 /* Team */
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:24px}
 .member{text-align:center;padding:28px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}.member h3{margin:.6em 0 0}.member .role{color:var(--a);font-weight:600;margin:.2em 0}

@@ -37,8 +37,9 @@ export async function buildApi(outDir) {
   const releases = [];
   for (const r of list.filter((x) => !x.draft)) {
     const sums = await checksums(r);
+    const channel = (/-(alpha|beta|gamma)\./.exec(String(r.tag_name)) || [])[1] || 'stable';
     releases.push({
-      version: String(r.tag_name).replace(/^v/, ''), tag: r.tag_name, name: r.name, publishedAt: r.published_at, prerelease: !!r.prerelease, url: r.html_url, notes: r.body || '',
+      version: String(r.tag_name).replace(/^v/, ''), tag: r.tag_name, channel, name: r.name, publishedAt: r.published_at, prerelease: !!r.prerelease, url: r.html_url, notes: r.body || '',
       assets: (r.assets || []).map((a) => ({ name: a.name, kind: kindOf(a.name), arch: archOf(a.name), size: a.size, url: a.browser_download_url, sha256: sums[a.name] }))
     });
   }
