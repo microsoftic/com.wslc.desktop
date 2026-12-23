@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   release:
-    types: [published, edited, deleted]
+    types: [created, published, unpublished, edited, deleted, prereleased, released]
   repository_dispatch:
     types: [release-published]
   schedule:

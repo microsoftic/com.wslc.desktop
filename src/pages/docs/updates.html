@@ -1,7 +1,7 @@
 <!-- title: Updates | desc: How WSL Desktop updates itself: channels, the public release feed and verification. -->
 <div class="page-head"><div class="wrap"><h1>Updates</h1></div></div>
 <div class="wrap doc">
-  <nav class="side" aria-label="Docs"><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="containers.html">Containers, WSL, K8s</a><a href="ai.html">AI assistant</a><a href="observability.html">Observability</a><a href="updates.html" aria-current="page">Updates</a><a href="api.html">Release API</a></nav>
+  {{> docsnav}}
   <article>
     <h2>Channels</h2>
     <table><tr><th>Channel</th><th>Source</th><th>For</th></tr>
@@ -10,6 +10,6 @@
     <h2>How it works</h2>
     <ol><li>The app checks the stable feed shortly after start (switchable in About &rarr; Updates).</li><li>If a newer version exists it shows the notes; you choose to download.</li><li>The installer is verified against the release's signed update metadata, then installed on quit or on demand.</li></ol>
     <p>No account or token is needed for stable updates.</p>
-    <h2>Releases</h2><p>Each stable release is a Git tag <code>vX.Y.Z</code> with the installers (x64 and ARM64), blockmaps, the updater manifest <code>latest.yml</code> and <code>SHA256SUMS.txt</code>. See <a href="{{root}}releases.html">release notes</a>.</p>
+    <h2>Releases</h2><p>Each stable release is a Git tag <code>vX.Y.Z</code> with the installers (x64 and ARM64), blockmaps, the updater manifest <code>latest.yml</code> and <code>SHA256SUMS.txt</code>. See <a href="{{root}}changelog.html">changelog</a>.</p>
   </article>
 </div>

@@ -1,0 +1,16 @@
+{
+  "intro": "WSL Desktop is built and maintained by a small team. This page is generated from data/team.json, so adding a person is a one-file change.",
+  "members": [
+    {
+      "name": "Vikash",
+      "role": "Creator and maintainer",
+      "bio": "Designs, builds and releases WSL Desktop.",
+      "links": [{ "label": "GitHub", "url": "https://github.com/vikukumar" }]
+    }
+  ],
+  "openRoles": [
+    { "title": "Design and UX", "text": "Help shape how containers, WSL and Kubernetes feel on Windows." },
+    { "title": "Engineering", "text": "Electron, TypeScript and Windows tooling." },
+    { "title": "Docs and community", "text": "Guides, tutorials and support." }
+  ]
+}

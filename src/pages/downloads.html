@@ -1,14 +1,20 @@
-<!-- title: Download | desc: Download the latest stable WSL Desktop installer for Windows x64 or ARM64 with SHA-256 checksums. -->
-<div class="page-head"><div class="wrap"><span class="eyebrow">Download</span><h1>Download WSL Desktop</h1><p class="sub">Windows 10/11 · x64 and ARM64 · stable channel</p></div></div>
+<!-- title: Download | desc: Download WSL Desktop for Windows x64 and ARM64. Choose the latest stable release or any previous version, with SHA-256 checksums and the requirements for each version. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Download</span><h1>Get WSL Desktop</h1><p class="sub">Windows 10/11 · x64 and ARM64 · signed installer with SHA-256 checksums</p></div></div>
 <section class="band"><div class="wrap">
-  <div id="downloads"><p class="mute">Loading release information…</p></div>
+  <div id="dl-latest"><p class="mute">Loading release information…</p></div>
+
   <div class="split gap">
     <div>
-      <h2>Before you install</h2>
-      <ul class="checks"><li>Windows 11, or Windows 10 22H2 or newer</li><li>Virtualization enabled in BIOS/UEFI</li><li>8 GB RAM recommended</li><li>WSL and WSLC: the installer and the first-run check can install them for you</li></ul>
-      <p>Step by step: <a href="{{root}}install.html">installation guide</a>. Beta and alpha builds are for testers and are not listed here.</p>
+      <h2>Install in three steps</h2>
+      <ul class="checks"><li>Download the installer and verify the SHA-256 hash</li><li>Run it (it elevates once); WSL and WSLC are set up by the first-run check</li><li>Start the app and pull your first image</li></ul>
+      <p><a class="btn" href="{{root}}install.html">Full installation guide</a></p>
     </div>
-    <div class="notice"><b>Verify your download.</b> Compare the SHA-256 hash shown above with <code>SHA256SUMS.txt</code> on the release page, and check the digital signature with <code>Get-AuthenticodeSignature</code>. See <a href="{{root}}security.html">Security</a>.</div>
+    <div class="notice"><b>Verify your download.</b> Compare the SHA-256 hash with <code>SHA256SUMS.txt</code> on the release page and check the signature with <code>Get-AuthenticodeSignature</code>. See <a href="{{root}}security.html">Security</a>.</div>
   </div>
+
+  <h2 class="gap">Older versions</h2>
+  <p class="sub">Need a previous version? Pick it below to see its download, highlights and the requirements for that version.</p>
+  <div id="dl-picker"></div>
+  <p class="mute gap">Beta and alpha builds are distributed separately to testers and are not listed here.</p>
 </div></section>
 {{> more}}

@@ -1,0 +1,17 @@
+{
+  "default": {
+    "windows": "Windows 11, or Windows 10 22H2 or newer",
+    "architecture": "x64 or ARM64 (one installer covers both)",
+    "memory": "8 GB RAM recommended",
+    "disk": "About 2 GB free for the app, plus space for images and volumes",
+    "virtualization": "Enabled in BIOS/UEFI",
+    "wsl": "Windows Subsystem for Linux (the first-run check can install it)",
+    "wslc": "WSLC runtime for container features (the first-run check can install it)",
+    "permissions": "Administrator rights only for the installer; the app runs as a normal user"
+  },
+  "versions": {
+    "1.0.0": {
+      "note": "First public release."
+    }
+  }
+}

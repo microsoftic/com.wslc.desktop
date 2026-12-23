@@ -13,9 +13,12 @@
   <meta property="og:image" content="{{root}}assets/img/shots/home.jpg">
   <link rel="canonical" href="{{canonical}}">
   <link rel="icon" href="{{root}}favicon.ico">
+  <script src="{{root}}assets/js/theme.js"></script>
   <link rel="stylesheet" href="{{root}}assets/css/site.css">
   <link rel="stylesheet" href="{{root}}assets/css/fx.css">
+  <link rel="stylesheet" href="{{root}}assets/css/themes.css">
   <script src="{{root}}assets/js/site.js" defer></script>
+  <script src="{{root}}assets/js/releases.js" defer></script>
   <script src="{{root}}assets/js/fx.js" defer></script>
 </head>
 <body>
@@ -24,7 +27,19 @@
   <header class="top">
     <a class="brand" href="{{root}}index.html"><img src="{{root}}assets/img/logo.png" alt="" width="28" height="28"> WSL Desktop</a>
     <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
-    <nav id="nav" aria-label="Main">{{nav}}<a class="nav-cta" href="{{root}}downloads.html">Get the app</a></nav>
+    <nav id="nav" aria-label="Main">{{nav}}
+      <div class="dd theme-dd"><button type="button" class="dd-btn theme-btn" aria-haspopup="true" aria-expanded="false" aria-label="Change theme" title="Change theme"><span class="sw-cur" aria-hidden="true"></span> <span class="theme-name">Theme</span></button>
+        <div class="dd-menu theme-menu" role="menu" aria-label="Themes">
+          <button type="button" role="menuitem" data-set-theme="glass-dark"><i class="sw sw-glass-dark"></i>iOS Glass Dark</button>
+          <button type="button" role="menuitem" data-set-theme="glass-light"><i class="sw sw-glass-light"></i>iOS Glass Light</button>
+          <button type="button" role="menuitem" data-set-theme="docker-dark"><i class="sw sw-docker-dark"></i>Docker Dark</button>
+          <button type="button" role="menuitem" data-set-theme="docker-light"><i class="sw sw-docker-light"></i>Docker Light</button>
+          <button type="button" role="menuitem" data-set-theme="material-dark"><i class="sw sw-material-dark"></i>Material Dark</button>
+          <button type="button" role="menuitem" data-set-theme="material-light"><i class="sw sw-material-light"></i>Material Light</button>
+          <button type="button" role="menuitem" data-set-theme="fluent-dark"><i class="sw sw-fluent-dark"></i>Windows 11 Dark</button>
+          <button type="button" role="menuitem" data-set-theme="fluent-light"><i class="sw sw-fluent-light"></i>Windows 11 Light</button>
+        </div></div>
+      <a class="nav-cta" href="{{root}}downloads.html">Get the app</a></nav>
   </header>
   <main id="main">
 {{content}}
@@ -32,9 +47,10 @@
   <footer class="foot">
     <div class="wrap foot-grid">
       <div><a class="brand" href="{{root}}index.html"><img src="{{root}}assets/img/logo.png" alt="" width="28" height="28"> WSL Desktop</a><p>Manage WSLC containers, WSL distributions and Kubernetes on Windows. Signed, verifiable releases with automatic updates.</p><p><span class="pill"><i class="dot"></i> <span data-latest="version">…</span> stable</span></p></div>
-      <div><b>Product</b><a href="{{root}}features.html">Features</a><a href="{{root}}gallery.html">Gallery</a><a href="{{root}}downloads.html">Download</a><a href="{{root}}install.html">Install</a><a href="{{root}}roadmap.html">Roadmap</a></div>
-      <div><b>Resources</b><a href="{{root}}docs/index.html">Documentation</a><a href="{{root}}docs/api.html">Release API</a><a href="{{root}}releases.html">Release notes</a><a href="{{root}}support.html">Support</a><a href="{{root}}faq.html">FAQ</a></div>
-      <div><b>Company</b><a href="{{root}}about.html">About</a><a href="{{root}}security.html">Security</a><a href="{{root}}privacy.html">Privacy</a><a href="https://github.com/microsoftic/com.wslc.desktop">GitHub</a></div>
+      <div><b>Features</b><a href="{{root}}features.html">Overview</a><a href="{{root}}gallery.html">Gallery</a><a href="{{root}}features/themes.html">Themes</a><a href="{{root}}roadmap.html">Roadmap</a></div>
+      <div><b>Get it</b><a href="{{root}}downloads.html">Download</a><a href="{{root}}changelog.html">Changelog</a><a href="{{root}}install.html">Install guide</a><a href="{{root}}docs/api.html">Release API</a></div>
+      <div><b>Help</b><a href="{{root}}docs/index.html">Documentation</a><a href="{{root}}support.html">Support</a><a href="{{root}}faq.html">FAQ</a><a href="{{root}}security.html">Security</a></div>
+      <div><b>Company</b><a href="{{root}}about.html">About and team</a><a href="{{root}}privacy.html">Privacy</a><a href="https://github.com/microsoftic/com.wslc.desktop">GitHub</a></div>
     </div>
     <p class="copy">&copy; Microsoftic. Windows only. Not affiliated with Docker, Inc. Screenshots are from the real application.</p>
   </footer>

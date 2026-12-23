@@ -24,6 +24,15 @@ npm run serve   # builds into dist/ and serves http://127.0.0.1:8080
 ```
 Requires Node 20+. Set `GITHUB_TOKEN` to avoid API rate limits when building the release API locally.
 
+## Content you can edit without touching code
+| File | Purpose |
+| --- | --- |
+| `src/data/team.json` | People shown on the About page (name, role, bio, links) and open roles |
+| `src/data/requirements.json` | System requirements: `default` applies to every version, `versions["x.y.z"]` overrides or adds notes for one version |
+| `src/assets/img/shots/` | Real application screenshots (remove personal data before adding new ones) |
+
+Releases, the changelog and version history are read live from this repository's GitHub Releases, so publishing a release updates the site without a code change; the `pages` workflow also rebuilds on every release event and hourly. Addresses are clean (`/changelog/`, no `.html`).
+
 ## Hosting
 GitHub Pages now (Settings > Pages > Source: GitHub Actions). Output is static with relative links and a strict CSP, so it deploys unchanged to Azure Static Web Apps later (`app_location: dist`, no build).
 

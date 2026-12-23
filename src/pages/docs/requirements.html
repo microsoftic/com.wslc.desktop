@@ -1,0 +1,25 @@
+<!-- title: System requirements | desc: System requirements for WSL Desktop, how they apply to each version and how to check your PC. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>System requirements</h1></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p>These are the requirements for the current release. Each version has its own list, shown on the <a href="{{root}}downloads.html">Download</a> and <a href="{{root}}changelog.html">Changelog</a> pages.</p>
+    <table>
+      <tr><th>Requirement</th><th>Details</th></tr>
+      <tr><td>Windows</td><td>Windows 11, or Windows 10 22H2 or newer</td></tr>
+      <tr><td>Architecture</td><td>x64 or ARM64 (one installer covers both)</td></tr>
+      <tr><td>Memory</td><td>8 GB RAM recommended</td></tr>
+      <tr><td>Disk</td><td>About 2 GB free for the app, plus space for images and volumes</td></tr>
+      <tr><td>Virtualization</td><td>Enabled in BIOS/UEFI</td></tr>
+      <tr><td>WSL and WSLC</td><td>Installed by the first-run check if missing</td></tr>
+      <tr><td>Permissions</td><td>Administrator only for the installer; the app runs as a normal user</td></tr>
+    </table>
+    <h2>Check your PC</h2>
+<pre><code>winver                 # Windows version
+wsl --status           # WSL installed and default version
+wslc --version         # WSLC runtime
+systeminfo | findstr /i "Hyper-V"   # virtualization support</code></pre>
+    <h2>Optional components</h2>
+    <ul class="checks"><li><b>kubectl</b> for Kubernetes pages (downloaded by the Kubernetes setup)</li><li><b>Foundry Local</b> for on-device AI (installable from AI settings)</li><li><b>Windows Terminal</b> for the WSL terminal launcher</li></ul>
+  </article>
+</div>
