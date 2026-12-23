@@ -11,7 +11,13 @@ Public home of **WSL Desktop**, a Windows app for WSLC containers, WSL distribut
 | --- | --- |
 | `src/pages/` | Site pages (home, features/*, gallery, downloads, install, releases, docs/*, support, roadmap, about, privacy, FAQ), HTML fragments wrapped by `src/layout.html` |
 | `src/partials/` | Reusable blocks included with `{{> name}}` |
-| `src/assets/` | CSS (`site.css`, `fx.css` for 3D and motion), JS (`site.js` release data, `fx.js` 3D scene, tilt, scroll showcase, coverflow), images and real app screenshots in `img/shots/` |
+| `src/assets/` | CSS (`site.css`, `fx.css` 3D and motion, `themes.css` the eight app themes, `live.css` mouse effects, ticker, Human/Agent view and the Pip mascot), JS (`site.js`, `releases.js` release data, `fx.js` 3D scene, tilt, showcase, coverflow, `live.js` mouse effects and typed headline, `agent.js` Human/Agent mode, `mascot.js` Pip), images and real app screenshots in `img/shots/` |
+
+## Human and Agent modes
+A toggle at the left edge switches between the designed site (Human) and the same page as plain markdown with a copy button (Agent). `?mode=agent` or `?mode=human` forces a mode; otherwise a saved choice wins, then automation and AI user agents are shown Agent mode automatically. `llms.txt` is generated at build time as a product summary for agents.
+
+## Pip, the guide mascot
+Pip is an original penguin SVG (`mascot.js`) with eyes that follow the mouse. Click Pip for a page tour (home), the "how do I use WSL Desktop" steps and shortcuts; Pip also gives a one-time tip per page per session. Tour steps and tips are plain arrays at the top of `mascot.js`.
 | `scripts/build.mjs` | Zero-dependency static builder, outputs `dist/` |
 | `scripts/build-api.mjs` | Generates the static release API from GitHub Releases |
 | `.github/workflows/pages.yml` | Deploys to GitHub Pages on push, release and hourly |

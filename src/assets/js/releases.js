@@ -44,7 +44,9 @@
 
   const installer = (r) => r.assets.find((a) => a.kind === 'installer');
   const sums = (r) => r.assets.find((a) => a.kind === 'checksums');
-  const dlButtons = (r) => { const i = installer(r), c = sums(r); return (i ? `<a class="btn primary" href="${esc(i.url)}" rel="noopener">Download ${i.size ? '<small>' + fmt(i.size) + '</small>' : ''}</a>` : '') + (c ? `<a class="btn" href="${esc(c.url)}" rel="noopener">SHA256SUMS</a>` : '') + `<a class="btn" href="${esc(r.url)}" rel="noopener">GitHub release</a>`; };
+  const dlButtons = (r) => { const i = installer(r), c = sums(r); return (i ? `<a class="btn primary" href="${esc(i.url)}" rel="noopener">Download ${i.size ? '<small>' + fmt(i.size) + '</small>' : ''}</a>` : '') + (c ? `<a class="btn" href="${esc(c.url)}" rel="noopener">Checksums</a>` : ''); };
+  // Only product features are shown to visitors (the "Added" list), never the full internal change history.
+  const featuresOf = (r) => { const gs = parseNotes(r.notes); const g = gs.find((x) => x.name === 'Added') || gs.find((x) => x.name === 'Changed'); return g ? g.items : []; };
 
   const groupHtml = (g, limit) => {
     const shown = g.items.slice(0, limit), more = g.items.slice(limit);
@@ -67,10 +69,10 @@
       dlPick.innerHTML = `<div class="vp"><label for="vsel"><b>Choose a version</b></label><select id="vsel">${rs.map((r) => `<option value="${esc(r.version)}">v${esc(r.version)} · ${esc(date(r.publishedAt))}${r === rs[0] ? ' (latest)' : ''}</option>`).join('')}</select></div><div id="vpanel"></div>` +
         `<h3 class="gap">Version history</h3><div class="table-wrap"><table><thead><tr><th>Version</th><th>Released</th><th>Installer</th><th>Size</th><th></th></tr></thead><tbody>${rs.map((r) => { const i = installer(r); return `<tr><td><b>v${esc(r.version)}</b>${r === rs[0] ? ' <span class="tag">latest</span>' : ''}</td><td>${esc(date(r.publishedAt))}</td><td>${i ? esc(i.name) : '-'}</td><td>${i ? fmt(i.size) : '-'}</td><td class="act">${i ? `<a class="btn sm" href="${esc(i.url)}" rel="noopener">Download</a>` : ''} <a class="btn sm" href="${root}changelog/#v${esc(r.version)}">What's new</a></td></tr>`; }).join('')}</tbody></table></div>`;
       const panel = $('#vpanel'), sel = $('#vsel');
-      const show = (v) => { const r = rs.find((x) => x.version === v) || rs[0]; const hi = parseNotes(r.notes).flatMap((g) => (g.name === 'Added' ? g.items : [])).filter((i) => i.t).slice(0, 5); panel.innerHTML = `<div class="dl-hero"><div><h3>v${esc(r.version)}</h3><p class="mute">Released ${esc(date(r.publishedAt))}</p><div class="btns">${dlButtons(r)}</div>${hi.length ? `<h4>Highlights</h4><ul class="checks">${hi.map((i) => `<li>${esc(i.t)}</li>`).join('')}</ul>` : ''}<p><a href="${root}changelog/#v${esc(r.version)}">Read the full changelog</a></p></div><div><h3>Requirements for v${esc(r.version)}</h3>${reqHtml(reqFor(req, r.version))}</div></div>`; };
+      const show = (v) => { const r = rs.find((x) => x.version === v) || rs[0]; const hi = featuresOf(r).filter((i) => i.t).slice(0, 5); panel.innerHTML = `<div class="dl-hero"><div><h3>v${esc(r.version)}</h3><p class="mute">Released ${esc(date(r.publishedAt))}</p><div class="btns">${dlButtons(r)}</div>${hi.length ? `<h4>Highlights</h4><ul class="checks">${hi.map((i) => `<li>${esc(i.t)}</li>`).join('')}</ul>` : ''}<p><a href="${root}changelog/#v${esc(r.version)}">See what's new in this version</a></p></div><div><h3>Requirements for v${esc(r.version)}</h3>${reqHtml(reqFor(req, r.version))}</div></div>`; };
       sel.addEventListener('change', () => show(sel.value)); show(rs[0].version);
     }
-  }).catch(() => { const m = '<p class="mute">Release information is unavailable right now. See <a href="https://github.com/' + REPO + '/releases">GitHub Releases</a>.</p>'; if (dlLatest) dlLatest.innerHTML = m; if (dlPick) dlPick.innerHTML = ''; });
+  }).catch(() => { const m = '<p class="mute">Release information is unavailable right now. Please try again shortly.</p>'; if (dlLatest) dlLatest.innerHTML = m; if (dlPick) dlPick.innerHTML = ''; });
 
   // Changelog page: one card per release with features, requirements and downloads
   const cl = $('#changelog');
@@ -78,18 +80,19 @@
     if (!rs.length) { cl.innerHTML = '<p class="mute">No releases published yet.</p>'; return; }
     const filter = $('#cl-filter'); if (filter) filter.innerHTML = '<option value="">All versions</option>' + rs.map((r) => `<option value="${esc(r.version)}">v${esc(r.version)} · ${esc(date(r.publishedAt))}</option>`).join('');
     const card = (r, i) => {
-      const gs = parseNotes(r.notes), total = gs.reduce((n, g) => n + g.items.length, 0), inst = installer(r);
+      const feats = featuresOf(r), inst = installer(r), LIM = 9;
+      const tile = (f) => `<div class="feat-tile"><b>${esc(f.t || 'Improvement')}</b><span>${md(f.d || '')}</span></div>`;
+      const more = feats.slice(LIM);
       return `<article class="rel-card reveal in" id="v${esc(r.version)}" data-version="${esc(r.version)}"><header><div class="vbadge">v${esc(r.version)}</div><div class="rel-title"><h3>WSL Desktop ${esc(r.version)}${i === 0 ? ' <span class="tag">latest</span>' : ''}</h3><span class="mute">${esc(date(r.publishedAt))} · Stable${inst ? ' · ' + fmt(inst.size) : ''}</span></div><div class="btns">${dlButtons(r)}</div></header>` +
-        (total ? `<div class="chg-stats">${gs.map((g) => `<span>${ICON[g.name] || '\u2022'} ${g.items.length} ${esc(g.name.toLowerCase())}</span>`).join('')}</div>` : '') +
         `<details class="req"><summary>Requirements for this version</summary>${reqHtml(reqFor(req, r.version))}</details>` +
-        (total ? `<div class="chg-grid">${gs.map((g) => groupHtml(g, 6)).join('')}</div>` : `<p class="mute">${esc(r.notes || 'No notes for this release.').slice(0, 400)}</p>`) + '</article>';
+        (feats.length ? `<h4 class="wn">\u2728 What's new <small>${feats.length} features</small></h4><div class="feat-tiles">${feats.slice(0, LIM).map(tile).join('')}</div>` + (more.length ? `<div class="feat-tiles more" hidden>${more.map(tile).join('')}</div><button type="button" class="show-more" data-n="${more.length}">Show ${more.length} more</button>` : '') : '<p class="mute">Maintenance release.</p>') + '</article>';
     };
     const render = (only) => { cl.innerHTML = rs.filter((r) => !only || r.version === only).map(card).join(''); };
     render('');
     cl.addEventListener('click', (e) => { const b = e.target.closest('.show-more'); if (!b) return; const ul = b.previousElementSibling; ul.hidden = !ul.hidden; b.textContent = ul.hidden ? `Show ${b.dataset.n} more` : 'Show less'; });
     if (filter) filter.addEventListener('change', () => render(filter.value));
     if (location.hash && /^#v[\w.-]+$/.test(location.hash)) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 100); }
-  }).catch(() => { cl.innerHTML = '<p class="mute">The changelog is unavailable right now. See <a href="https://github.com/' + REPO + '/releases">GitHub Releases</a>.</p>'; });
+  }).catch(() => { cl.innerHTML = '<p class="mute">The changelog is unavailable right now. Please try again shortly.</p>'; });
 
   // About page: team from data/team.json
   const team = $('#team');

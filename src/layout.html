@@ -12,18 +12,34 @@
   <meta property="og:description" content="{{desc}}">
   <meta property="og:image" content="{{root}}assets/img/shots/home.jpg">
   <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" type="text/plain" href="{{root}}llms.txt" title="Product summary for AI agents">
   <link rel="icon" href="{{root}}favicon.ico">
   <script src="{{root}}assets/js/theme.js"></script>
   <link rel="stylesheet" href="{{root}}assets/css/site.css">
   <link rel="stylesheet" href="{{root}}assets/css/fx.css">
   <link rel="stylesheet" href="{{root}}assets/css/themes.css">
+  <link rel="stylesheet" href="{{root}}assets/css/live.css">
   <script src="{{root}}assets/js/site.js" defer></script>
   <script src="{{root}}assets/js/releases.js" defer></script>
   <script src="{{root}}assets/js/fx.js" defer></script>
+  <script src="{{root}}assets/js/live.js" defer></script>
+  <script src="{{root}}assets/js/agent.js" defer></script>
+  <script src="{{root}}assets/js/mascot.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+  <div class="ticker" aria-label="Announcements"><div class="ticker-track">
+    <a href="{{root}}downloads.html"><b>NEW</b> WSL Desktop <span data-latest="version">…</span> is here</a><span>//</span>
+    <a href="{{root}}features/ai-assistant.html">Sign in with GitHub Copilot and get your plan's models</a><span>//</span>
+    <a href="{{root}}features/themes.html">Eight themes made for Windows</a><span>//</span>
+    <a href="{{root}}features/security-scanning.html">Defender, Trivy and ClamAV built in</a><span>//</span>
+    <a href="{{root}}downloads.html"><b>NEW</b> WSL Desktop <span data-latest="version">…</span> is here</a><span>//</span>
+    <a href="{{root}}features/ai-assistant.html">Sign in with GitHub Copilot and get your plan's models</a><span>//</span>
+    <a href="{{root}}features/themes.html">Eight themes made for Windows</a><span>//</span>
+    <a href="{{root}}features/security-scanning.html">Defender, Trivy and ClamAV built in</a><span>//</span>
+  </div></div>
   <header class="top">
     <a class="brand" href="{{root}}index.html"><img src="{{root}}assets/img/logo.png" alt="" width="28" height="28"> WSL Desktop</a>
     <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
@@ -41,18 +57,28 @@
         </div></div>
       <a class="nav-cta" href="{{root}}downloads.html">Get the app</a></nav>
   </header>
+
+  <div class="mode-toggle" role="radiogroup" aria-label="Viewing mode">
+    <button type="button" role="radio" aria-checked="true" data-mode="human" title="Designed for people"><i></i><span>Human</span></button>
+    <button type="button" role="radio" aria-checked="false" data-mode="agent" title="Plain text for AI agents and scripts"><i></i><span>Agent</span></button>
+  </div>
+  <section id="agent-view" class="agent-view" hidden aria-label="Plain text version for agents">
+    <button type="button" class="agent-copy" aria-label="Copy as markdown" title="Copy">Copy</button>
+    <pre id="agent-text"></pre>
+  </section>
+
   <main id="main">
 {{content}}
   </main>
   <footer class="foot">
     <div class="wrap foot-grid">
-      <div><a class="brand" href="{{root}}index.html"><img src="{{root}}assets/img/logo.png" alt="" width="28" height="28"> WSL Desktop</a><p>Manage WSLC containers, WSL distributions and Kubernetes on Windows. Signed, verifiable releases with automatic updates.</p><p><span class="pill"><i class="dot"></i> <span data-latest="version">…</span> stable</span></p></div>
+      <div class="foot-brand"><a class="brand" href="{{root}}index.html"><img src="{{root}}assets/img/logo.png" alt="" width="28" height="28"> WSL Desktop</a><p>Manage WSLC containers, WSL distributions and Kubernetes on Windows. Signed, verifiable releases with automatic updates.</p><p><span class="pill"><i class="dot"></i> <span data-latest="version">…</span> stable</span></p></div>
       <div><b>Features</b><a href="{{root}}features.html">Overview</a><a href="{{root}}gallery.html">Gallery</a><a href="{{root}}features/themes.html">Themes</a><a href="{{root}}roadmap.html">Roadmap</a></div>
-      <div><b>Get it</b><a href="{{root}}downloads.html">Download</a><a href="{{root}}changelog.html">Changelog</a><a href="{{root}}install.html">Install guide</a><a href="{{root}}docs/api.html">Release API</a></div>
+      <div><b>Get it</b><a href="{{root}}downloads.html">Download</a><a href="{{root}}changelog.html">Changelog</a><a href="{{root}}install.html">Install guide</a><a href="{{root}}docs/requirements.html">Requirements</a></div>
       <div><b>Help</b><a href="{{root}}docs/index.html">Documentation</a><a href="{{root}}support.html">Support</a><a href="{{root}}faq.html">FAQ</a><a href="{{root}}security.html">Security</a></div>
-      <div><b>Company</b><a href="{{root}}about.html">About and team</a><a href="{{root}}privacy.html">Privacy</a><a href="https://github.com/microsoftic/com.wslc.desktop">GitHub</a></div>
+      <div><b>Company</b><a href="{{root}}about.html">About and team</a><a href="{{root}}privacy.html">Privacy</a></div>
     </div>
-    <p class="copy">&copy; Microsoftic. Windows only. Not affiliated with Docker, Inc. Screenshots are from the real application.</p>
+    <p class="made">Made with <span class="heart" aria-label="love">&#9829;</span> in India <span class="sep">|</span> Vikash</p>
   </footer>
 </body>
 </html>
