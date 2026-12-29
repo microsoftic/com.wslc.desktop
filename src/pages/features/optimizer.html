@@ -1,0 +1,18 @@
+<!-- title: Optimizer | desc: Keep the container VM small: memory limit, recommendations and automatic clean-ups for idle containers, untagged images and WSL memory. -->
+<section class="prod-hero"><div class="wrap split">
+  <div><span class="eyebrow">Optimizer</span><h1>Containers that stay light</h1><p class="sub">See what your containers use, set how much memory and how many CPUs the container VM may take, and let safe clean-ups run on their own.</p>
+    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download</a><a class="btn" href="{{root}}features/containers.html">Containers</a></div></div>
+  <div class="persp"><figure class="win"><img src="{{root}}assets/img/shots/optimizer.jpg" alt="Optimizer with memory limit and recommendations" width="1440" height="900" data-lightbox fetchpriority="high"></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><h2>What it does</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>Memory limit for the VM</h3><p>All containers share one VM that may take half of your PC by default. Set a lower limit, or let it be sized from your busiest moments.</p></div>
+    <div class="feat tilt reveal"><h3>Recommendations</h3><p>Idle containers holding memory, containers without a limit, containers near theirs, untagged images.</p></div>
+    <div class="feat tilt reveal"><h3>Automatic clean-ups</h3><p>Removes untagged images and turns on WSL memory reclaim and a sparse disk. Stopping idle containers is optional.</p></div>
+    <div class="feat tilt reveal"><h3>Idle means idle</h3><p>With no container running the VM is released after about 30 seconds, and the app's background checks never wake it.</p></div>
+  </div>
+</div></section>
+{{> more}}
+{{> cta}}

@@ -1,0 +1,20 @@
+<!-- title: Projects | desc: Add a folder and WSL Desktop builds, deploys and health checks your code automatically from a wslc.config file, without any Docker commands. -->
+<section class="prod-hero"><div class="wrap split">
+  <div><span class="eyebrow">Projects</span><h1>Write code. We handle the containers.</h1><p class="sub">Add your project folder and WSL Desktop detects the technology, writes the Dockerfile, builds the image after you stop editing, deploys it, health checks it and rolls back if the new version is unhealthy.</p>
+    <div class="btns"><a class="btn primary" href="{{root}}downloads.html">Download</a><a class="btn" href="{{root}}docs.html">Read the docs</a></div></div>
+  <div class="persp"><figure class="win"><img src="{{root}}assets/img/shots/projects.jpg" alt="Projects page with a deployed and healthy project" width="1440" height="900" data-lightbox fetchpriority="high"></figure></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><h2>From save to running</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>Detects your stack</h3><p>Node.js, Python, Go, .NET and static sites. A Dockerfile is generated when you have none.</p></div>
+    <div class="feat tilt reveal"><h3>Builds when you pause</h3><p>Changes are watched; after a quiet time (60 seconds by default) the image is built. Saving without changing does nothing.</p></div>
+    <div class="feat tilt reveal"><h3>Deploys automatically</h3><p>Ports, environment, volumes, memory and restart policy come from <code>wslc.config</code>.</p></div>
+    <div class="feat tilt reveal"><h3>Health checks</h3><p>HTTP, TCP or a command, with a live heartbeat, alerts and automatic rollback to the previous version.</p></div>
+    <div class="feat tilt reveal"><h3>Shares the status</h3><p>Health is written to <code>.wslc/health.json</code> and can be posted to a webhook on every change.</p></div>
+    <div class="feat tilt reveal"><h3>Safe failures</h3><p>A failed build keeps the running container untouched and raises an alert.</p></div>
+  </div>
+</div></section>
+{{> more}}
+{{> cta}}

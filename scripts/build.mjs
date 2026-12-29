@@ -33,7 +33,7 @@ const partials = Object.fromEntries(fs.readdirSync(path.join(src, 'partials')).m
 
 const FEATURES = [
   ['features.html', 'Overview'], ['features/containers.html', 'Containers'], ['features/kubernetes.html', 'Kubernetes'], ['features/wsl.html', 'WSL distributions'],
-  ['features/security-scanning.html', 'Security scanning'], ['features/ai-assistant.html', 'AI assistant'], ['features/observability.html', 'Observability'], ['features/themes.html', 'Themes']
+  ['features/security-scanning.html', 'Security scanning'], ['features/projects.html', 'Projects'], ['features/optimizer.html', 'Optimizer'], ['features/ai-assistant.html', 'AI assistant'], ['features/observability.html', 'Observability'], ['features/themes.html', 'Themes']
 ];
 const TOP = [['gallery.html', 'Gallery'], ['downloads.html', 'Download'], ['changelog.html', 'Changelog'], ['docs/index.html', 'Docs'], ['support.html', 'Support']];
 
