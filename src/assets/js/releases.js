@@ -1,7 +1,7 @@
 'use strict';
 (function () {
   const REPO = 'microsoftic/com.wslc.desktop';
-  const root = (document.querySelector('link[rel=icon]').getAttribute('href') || 'favicon.ico').replace('favicon.ico', '');
+  const root = (document.querySelector('link[rel=icon]').getAttribute('href') || 'favicon.ico').split('?')[0].replace('favicon.ico', '');
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB');
@@ -26,8 +26,15 @@
   const devReleases = () => allReleases().then((l) => l.filter((r) => r.channel !== 'stable'));
   const CH = { gamma: ['Gamma', 'qa', 'Release candidates under QA. The closest to the next stable release.'], beta: ['Beta', 'dev', 'The newest development builds. Features land here first and may be unstable.'], alpha: ['Alpha', 'test', 'Builds under testing. May contain known issues.'] };
   let reqP = null;
-  const requirements = () => reqP || (reqP = fetch(root + 'data/requirements.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ default: {}, versions: {} })));
-  const reqFor = (req, v) => Object.assign({}, req.default || {}, (req.versions || {})[v] || {});
+  const requirements = () => reqP || (reqP = fetch(root + 'data/requirements.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({ default: REQ_DEFAULT, versions: {} })));
+  // Built-in defaults, used when data/requirements.json cannot be loaded, and for every version without its own entry.
+  const REQ_DEFAULT = { windows: 'Windows 11, or Windows 10 22H2 or newer', architecture: 'x64 or ARM64 (one installer covers both)', memory: '8 GB RAM recommended (4 GB minimum)', disk: 'About 2 GB free for the app, plus space for images and volumes', virtualization: 'Enabled in BIOS/UEFI', wsl: 'Windows Subsystem for Linux (the installer sets it up when missing)', wslc: 'WSLC runtime for container features (the installer sets it up when missing)', permissions: 'Administrator rights only for the installer; the app runs as a normal user' };
+  // A version uses, in order: its own entry, the entry of its base version (1.1.0-beta.2 -> 1.1.0), or the nearest older entry; all on top of the defaults.
+  const reqFor = (req, v) => {
+    const vers = (req && req.versions) || {}; const base = String(v).split('-')[0]; const keys = Object.keys(vers).sort(semcmp);
+    const own = vers[v] || vers[base] || vers[keys.filter((k) => semcmp(k, base) <= 0).pop()] || {};
+    return Object.assign({}, REQ_DEFAULT, (req && req.default) || {}, own);
+  };
 
   const REQ_LABELS = [['windows', 'Windows'], ['architecture', 'Architecture'], ['memory', 'Memory'], ['disk', 'Disk'], ['virtualization', 'Virtualization'], ['wsl', 'WSL'], ['wslc', 'WSLC'], ['permissions', 'Permissions']];
   const reqHtml = (r) => '<dl class="req-grid">' + REQ_LABELS.filter(([k]) => r[k]).map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(r[k])}</dd></div>`).join('') + '</dl>' + (r.note ? `<p class="mute">${esc(r.note)}</p>` : '');
