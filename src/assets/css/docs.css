@@ -9,7 +9,9 @@ html:has(.doc)::-webkit-scrollbar{display:none}
 .doc-has-js .page-head{display:none}
 
 /* Sidebar */
-.doc .side{position:fixed;left:0;top:var(--st,var(--hh,72px));bottom:0;width:var(--sw);z-index:5;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:0;padding:22px 14px 40px 18px;box-sizing:border-box;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:2px}
+/* align-self:stretch keeps the box between header and window bottom; with "start" a long list is pushed up behind the header */
+.doc .side>*{flex-shrink:0}
+.doc .side{align-self:stretch;position:fixed;left:0;top:var(--st,var(--hh,72px));bottom:0;width:var(--sw);z-index:5;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:0;padding:22px 14px 40px 18px;box-sizing:border-box;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:2px}
 .side-search{width:100%;margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;font-size:.92rem}
 .side-search::placeholder{color:var(--mute);opacity:1}
 .side-search:focus{outline:2px solid var(--a);outline-offset:1px}
