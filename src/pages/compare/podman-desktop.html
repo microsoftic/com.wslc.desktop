@@ -1,0 +1,37 @@
+<!-- title: WSL Desktop vs Podman Desktop | desc: How WSL Desktop differs from Podman Desktop: open source, engine, platforms, Kubernetes, extensions and security scanning. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Compare</span><h1>WSL Desktop vs Podman Desktop</h1><p class="sub">Podman Desktop is open source and cross platform. WSL Desktop focuses on Windows and the runtime built into WSL.</p></div></div>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal"><h2>Choose Podman Desktop if</h2><ul class="ticks">
+    <li>Open source is a requirement.</li>
+    <li>You want daemonless and rootless containers, or work with pods.</li>
+    <li>You need macOS or Linux too.</li>
+    <li>You want a Docker-compatible API or an extension catalogue.</li></ul></div>
+  <div class="reveal"><h2>Choose WSL Desktop if</h2><ul class="ticks">
+    <li>You prefer not to set up a separate container machine: WSLC comes with WSL.</li>
+    <li>You want WSL distributions and snapshots managed in the same app.</li>
+    <li>You want built-in scanning, runtime protection and graded reports.</li>
+    <li>You want your project folder built and deployed automatically.</li></ul></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Side by side</h2>
+  <div class="cmp-scroll"><table>
+    <tr><th></th><th>WSL Desktop</th><th>Podman Desktop</th></tr>
+    <tr><td>Platforms</td><td>Windows (x64 and ARM64)</td><td>Windows, macOS, Linux</td></tr>
+    <tr><td>Runtime</td><td>WSLC</td><td>Podman (daemonless)</td></tr>
+    <tr><td>Licence</td><td>Free download, source not public</td><td>Free and open source (Apache 2.0)</td></tr>
+    <tr><td>Kubernetes</td><td>One-click local k3s</td><td>Kind, Minikube, OpenShift and other providers</td></tr>
+    <tr><td>Compose</td><td>Common settings, translated to WSLC</td><td>Supported through Compose tooling</td></tr>
+    <tr><td>Extensions</td><td>None</td><td>Yes</td></tr>
+    <tr><td>Security scanning</td><td>Built in: Trivy, ClamAV, Microsoft Defender</td><td>Through extensions</td></tr>
+    <tr><td>WSL distribution management</td><td>Yes</td><td>No</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Moving across</h2>
+  <p>Container files and images from registries work in both. For an image you built locally, save it with <code>podman save -o app.tar app:latest</code> and use <b>Images</b>, then <b>Load</b>.</p>
+  <p class="cmp-note">Checked December 2026. Source: <a href="https://podman-desktop.io/docs/intro" rel="noopener">Podman Desktop documentation</a>. Product names belong to their owners; WSL Desktop is not affiliated with them. <a href="{{root}}compare.html">All comparisons</a></p>
+</div></section>
+{{> cta}}

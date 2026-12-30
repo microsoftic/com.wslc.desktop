@@ -1,0 +1,29 @@
+<!-- title: WSL Desktop vs the wslc CLI | desc: What WSL Desktop adds on top of the wslc command line that comes with WSL, and when the CLI alone is enough. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Compare</span><h1>WSL Desktop vs the wslc CLI</h1><p class="sub">They are not rivals: the app drives the same <code>wslc.exe</code>, so you can switch between them at any time.</p></div></div>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal"><h2>The CLI is enough if</h2><ul class="ticks">
+    <li>You work in a terminal and in scripts or CI.</li>
+    <li>You run one or two containers at a time.</li>
+    <li>You want nothing extra installed.</li></ul></div>
+  <div class="reveal"><h2>The app helps when</h2><ul class="ticks">
+    <li>You want to see state, logs, files and resource use at a glance.</li>
+    <li>You deploy Compose files.</li>
+    <li>You want scanning, alerts and clean-ups to happen on their own.</li></ul></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Side by side</h2>
+  <div class="cmp-scroll"><table>
+    <tr><th></th><th>wslc CLI</th><th>WSL Desktop</th></tr>
+    <tr><td>Run, build, pull and push</td><td>Commands</td><td>Forms and buttons</td></tr>
+    <tr><td>Compose files</td><td>Run each service yourself</td><td>Deployed for you</td></tr>
+    <tr><td>Logs and terminal</td><td>One command per container</td><td>Searchable logs and in-page terminal</td></tr>
+    <tr><td>Container files</td><td><code>wslc cp</code></td><td>File browser and editor</td></tr>
+    <tr><td>Dashboards and alerts</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Security scanning</td><td>Run scanners yourself</td><td>Built in, with reports</td></tr>
+    <tr><td>Extra footprint</td><td>None</td><td>A desktop app</td></tr>
+  </table></div>
+  <p class="cmp-note">Checked December 2026. Source: <a href="https://learn.microsoft.com/en-us/windows/wsl/wsl-container" rel="noopener">Microsoft Learn: WSL container</a>. <a href="{{root}}compare.html">All comparisons</a></p>
+</div></section>
+{{> cta}}

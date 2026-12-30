@@ -21,7 +21,15 @@ body.has-cursor .cursor-glow,body.has-cursor .cursor-ring{opacity:1}
 @keyframes caret{50%{opacity:0}}
 
 /* Footer */
-.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:start}
+.foot-grid{grid-template-columns:1.5fr repeat(5,1fr);align-items:start}
+/* Keep the full menu on one line on smaller laptop screens */
+@media(min-width:1061px) and (max-width:1300px){.top{gap:10px;padding-left:14px;padding-right:14px}.top nav>a,.top .dd-btn{padding-left:8px!important;padding-right:8px!important}}
+/* Comparison pages */
+.cmp-scroll{overflow-x:auto}
+.cmp-scroll table{min-width:640px}
+.cmp-scroll td:first-child{font-weight:600}
+.cmp-note{color:var(--mute);font-size:.88rem}
+.band ul.ticks{padding-left:1.2rem;line-height:1.8}
 @media(max-width:1000px){.foot-grid{grid-template-columns:repeat(2,1fr)}.foot-brand{grid-column:1/-1}}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr 1fr}}
 .made{text-align:center;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem}

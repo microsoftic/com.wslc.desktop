@@ -1,0 +1,44 @@
+<!-- title: WSL Desktop vs Docker Desktop | desc: How WSL Desktop differs from Docker Desktop: runtime, licensing, compatibility, security scanning, WSL management, and how to move across. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Compare</span><h1>WSL Desktop vs Docker Desktop</h1><p class="sub">Docker Desktop has the larger ecosystem. WSL Desktop is built around the container runtime that ships with WSL.</p></div></div>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal"><h2>Choose Docker Desktop if</h2><ul class="ticks">
+    <li>You work on macOS or Linux as well as Windows.</li>
+    <li>Your tools need the Docker Engine API, for example test or dev container tooling.</li>
+    <li>You rely on the full Compose specification, extensions or Windows containers.</li>
+    <li>You need enterprise management and vendor support.</li></ul></div>
+  <div class="reveal"><h2>Choose WSL Desktop if</h2><ul class="ticks">
+    <li>You work on Windows and want the runtime that is built into WSL.</li>
+    <li>You want containers, WSL distributions and a local cluster in one window.</li>
+    <li>You want scans with Microsoft Defender, Trivy and ClamAV, with graded reports.</li>
+    <li>You want a free download with no company size conditions.</li></ul></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Side by side</h2>
+  <div class="cmp-scroll"><table>
+    <tr><th></th><th>WSL Desktop</th><th>Docker Desktop</th></tr>
+    <tr><td>Platforms</td><td>Windows (x64 and ARM64)</td><td>Windows, macOS, Linux</td></tr>
+    <tr><td>Runtime</td><td>WSLC (<code>wslc.exe</code>), needs WSL 2.9.3 or newer</td><td>Docker Engine in its own virtual machine</td></tr>
+    <tr><td>Licence</td><td>Free download, source not public</td><td>Free for personal use, education, non-commercial open source, and businesses under 250 employees and under $10 million revenue; otherwise a paid subscription</td></tr>
+    <tr><td>Compose</td><td>Common settings: services, networks, volumes, build, env files, ports, health checks, start order</td><td>Full Docker Compose</td></tr>
+    <tr><td>Kubernetes</td><td>One-click k3s in a separate WSL distribution</td><td>Included</td></tr>
+    <tr><td>Image security</td><td>Trivy, ClamAV, Microsoft Defender, runtime file guard</td><td>Docker Scout</td></tr>
+    <tr><td>AI help</td><td>Microsoft Copilot, GitHub Copilot, Azure OpenAI, Foundry Local and more</td><td>Gordon</td></tr>
+    <tr><td>Automatic build and deploy</td><td>Projects: watches your folder, builds, deploys, health checks, rolls back</td><td>Compose Watch and CI services</td></tr>
+    <tr><td>WSL distribution management</td><td>Yes</td><td>No</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Moving across</h2>
+  <p>Your <code>Dockerfile</code> and most Compose files can be used as they are. Images pulled from registries are pulled again.</p>
+  <div class="cmp-scroll"><table>
+    <tr><th>Task</th><th>Docker</th><th>WSL Desktop</th></tr>
+    <tr><td>Run a container</td><td><code>docker run -d -p 8080:80 nginx</code></td><td><code>wslc run -d -p 8080:80 nginx</code> or <b>Containers</b></td></tr>
+    <tr><td>Start a Compose app</td><td><code>docker compose up</code></td><td><b>Compose</b>, then choose the file</td></tr>
+    <tr><td>Move a local image</td><td><code>docker save -o app.tar app:latest</code></td><td><b>Images</b>, then <b>Load</b></td></tr>
+  </table></div>
+  <p class="cmp-note">Checked December 2026. Sources: <a href="https://docs.docker.com/desktop/" rel="noopener">Docker Desktop documentation</a>, <a href="https://docs.docker.com/subscription/desktop-license/" rel="noopener">Docker Desktop licence</a>. Docker is a trademark of Docker, Inc.; WSL Desktop is not affiliated with or endorsed by Docker. <a href="{{root}}compare.html">All comparisons</a></p>
+</div></section>
+{{> cta}}

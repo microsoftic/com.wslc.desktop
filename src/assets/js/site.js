@@ -13,7 +13,7 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Theme switcher (themes mirror the desktop app)
-  const NAMES = { 'glass-dark': 'Prism Dark', 'glass-light': 'Prism Light', 'docker-dark': 'Tide Dark', 'docker-light': 'Tide Light', 'material-dark': 'Nebula Dark', 'material-light': 'Nebula Light', 'fluent-dark': 'Slate Dark', 'fluent-light': 'Slate Light' };
+  const NAMES = { 'glass-dark': 'Prism Dark', 'glass-light': 'Prism Light', 'tide-dark': 'Tide Dark', 'tide-light': 'Tide Light', 'material-dark': 'Nebula Dark', 'material-light': 'Nebula Light', 'fluent-dark': 'Slate Dark', 'fluent-light': 'Slate Light' };
   const applyTheme = (t) => {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('site-theme', t); } catch (e) { /* storage blocked */ }

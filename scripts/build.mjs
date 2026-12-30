@@ -35,7 +35,7 @@ const FEATURES = [
   ['features.html', 'Overview'], ['features/containers.html', 'Containers'], ['features/kubernetes.html', 'Kubernetes'], ['features/wsl.html', 'WSL distributions'],
   ['features/security-scanning.html', 'Security scanning'], ['features/projects.html', 'Projects'], ['features/optimizer.html', 'Optimizer'], ['features/ai-assistant.html', 'AI assistant'], ['features/observability.html', 'Observability'], ['features/themes.html', 'Themes']
 ];
-const TOP = [['gallery.html', 'Gallery'], ['downloads.html', 'Download'], ['changelog.html', 'Changelog'], ['docs/index.html', 'Docs'], ['support.html', 'Support']];
+const TOP = [['gallery.html', 'Gallery'], ['compare.html', 'Compare'], ['downloads.html', 'Download'], ['changelog.html', 'Changelog'], ['docs/index.html', 'Docs'], ['support.html', 'Support']];
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 const outRel = (rel) => (rel === 'index.html' || rel === '404.html' || rel.endsWith('/index.html') ? rel : rel.replace(/\.html$/, '/index.html'));
@@ -62,7 +62,7 @@ const hashOf = (rel) => {
 const bust = (html) => html.replace(/(href|src)="([^"]*?)((?:assets\/[^"?#]+)|(?:favicon\.ico))"/g, (m, attr, pre, rel) => { const h = hashOf(rel); return h ? `${attr}="${pre}${rel}?v=${h}"` : m; });
 
 const nav = (srcRel) => {
-  const cur = (h) => (srcRel === h || (h === 'docs/index.html' && srcRel.startsWith('docs/')) ? ' aria-current="page"' : '');
+  const cur = (h) => (srcRel === h || (h === 'docs/index.html' && srcRel.startsWith('docs/')) || (h === 'compare.html' && srcRel.startsWith('compare/')) ? ' aria-current="page"' : '');
   const inFeatures = FEATURES.some(([h]) => h === srcRel);
   return `<a href="{{root}}index.html"${cur('index.html')}>Home</a>` +
     `<div class="dd"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false"${inFeatures ? ' aria-current="page"' : ''}>Features <span aria-hidden="true">&#9662;</span></button><div class="dd-menu">${FEATURES.map(([h, l]) => `<a href="{{root}}${h}"${cur(h)}>${l}</a>`).join('')}</div></div>` +
@@ -75,13 +75,13 @@ const ORG = { '@type': 'Organization', name: 'Microsoftic', url: SITE_URL + '/',
 const SHOTS = ['home', 'containers', 'stats', 'images', 'networks', 'security', 'ai', 'kubernetes'].map((n) => `${SITE_URL}/assets/img/shots/${n}.jpg`);
 const app = () => ({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'WSL Desktop', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows 10, Windows 11',
-  description: 'A Docker-Desktop-style app to manage WSLC containers, WSL distributions and Kubernetes on Windows, with live dashboards, security scanning and an AI assistant.',
+  description: 'A Windows app to manage WSLC containers, WSL distributions and Kubernetes, with live dashboards, security scanning and an AI assistant.',
   url: SITE_URL + '/', image: SHOTS[0], screenshot: SHOTS, author: ORG, publisher: ORG, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   featureList: ['WSLC containers, images, builds and compose', 'WSL distribution management', 'Local Kubernetes with k3s', 'Security scanning with Defender, Trivy and ClamAV', 'AI assistant with GitHub Copilot, Microsoft Copilot, Azure OpenAI and Foundry Local', 'Observability export (OTLP)', 'Eight themes'],
   ...(latest ? { softwareVersion: latest.version, datePublished: latest.publishedAt, downloadUrl: (latest.assets.find((a) => a.kind === 'installer') || {}).url || undefined } : {})
 });
 const crumbs = (url, title) => {
-  const segs = url.split('/').filter(Boolean); const names = { features: 'Features', docs: 'Documentation' };
+  const segs = url.split('/').filter(Boolean); const names = { features: 'Features', docs: 'Documentation', compare: 'Compare' };
   const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' }];
   segs.forEach((s, i) => items.push({ '@type': 'ListItem', position: i + 2, name: i === segs.length - 1 ? title : (names[s] || s), item: `${SITE_URL}/${segs.slice(0, i + 1).join('/')}/` }));
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
@@ -109,7 +109,7 @@ for (const file of walk(path.join(src, 'pages'))) {
   if (srcRel === 'faq.html') { const f = faq(body); if (f) data.push(f); }
   let html = layout
     .replaceAll('{{title}}', title)
-    .replaceAll('{{desc}}', meta[2] || 'A Docker-Desktop-style app for WSL containers, WSL distributions and Kubernetes on Windows.')
+    .replaceAll('{{desc}}', meta[2] || 'A Windows app for WSL containers, WSL distributions and Kubernetes.')
     .replaceAll('{{robots}}', srcRel === '404.html' ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1')
     .replaceAll('{{siteurl}}', SITE_URL)
     .replaceAll('{{jsonld}}', data.map(ld).join('\n'))

@@ -1,0 +1,29 @@
+<!-- title: Compare | desc: WSL Desktop compared with Docker Desktop, Podman Desktop, Rancher Desktop and the wslc command line: platforms, licensing, engine, Kubernetes, security and more. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Compare</span><h1>Which container tool fits you?</h1><p class="sub">An honest side by side, including the places where another tool is the better choice.</p></div></div>
+
+<section class="band"><div class="wrap">
+  <div class="cmp-scroll"><table>
+    <tr><th></th><th>WSL Desktop</th><th>Docker Desktop</th><th>Podman Desktop</th><th>Rancher Desktop</th></tr>
+    <tr><td>Runs on</td><td>Windows</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td></tr>
+    <tr><td>Container runtime</td><td>WSLC, built into WSL</td><td>Docker Engine</td><td>Podman</td><td>Moby (dockerd) or containerd</td></tr>
+    <tr><td>Cost</td><td>Free download</td><td>Free for personal use, education, open source and small businesses; paid for larger organisations and government</td><td>Free</td><td>Free</td></tr>
+    <tr><td>Source code</td><td>Private</td><td>Proprietary app built on open-source parts</td><td>Open source (Apache 2.0)</td><td>Open source (Apache 2.0)</td></tr>
+    <tr><td>Kubernetes</td><td>One-click local k3s</td><td>Included</td><td>Through providers such as Kind or Minikube</td><td>Built-in k3s, selectable version</td></tr>
+    <tr><td>Docker Engine API for other tools</td><td>No</td><td>Yes</td><td>Compatible API available</td><td>With the Moby engine</td></tr>
+    <tr><td>Image scanning</td><td>Trivy, ClamAV and Microsoft Defender</td><td>Docker Scout</td><td>Through extensions</td><td>Trivy</td></tr>
+    <tr><td>Manage WSL distributions</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  </table></div>
+  <p class="cmp-note">Checked December 2026 against each vendor's public documentation. Products change often, so confirm anything that matters to you on the vendor's site.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal"><h2>One-to-one comparisons</h2></div>
+  <div class="feat-list">
+    <a class="feat tilt reveal" href="{{root}}compare/docker-desktop.html"><h3>vs Docker Desktop</h3><p>Ecosystem and compatibility against a Windows-native, WSL-first app.</p></a>
+    <a class="feat tilt reveal" href="{{root}}compare/podman-desktop.html"><h3>vs Podman Desktop</h3><p>Open source and daemonless against built-in WSL containers.</p></a>
+    <a class="feat tilt reveal" href="{{root}}compare/rancher-desktop.html"><h3>vs Rancher Desktop</h3><p>Kubernetes first against containers, WSL and security together.</p></a>
+    <a class="feat tilt reveal" href="{{root}}compare/wslc-cli.html"><h3>vs the wslc CLI</h3><p>What the app adds on top of the command line.</p></a>
+  </div>
+  <p class="cmp-note">Docker, Podman, Rancher and other product names are trademarks of their owners. WSL Desktop is an independent product and is not affiliated with or endorsed by them.</p>
+</div></section>
+{{> cta}}

@@ -1,0 +1,36 @@
+<!-- title: WSL Desktop vs Rancher Desktop | desc: How WSL Desktop differs from Rancher Desktop: Kubernetes versions, container engines, platforms, scanning and WSL management. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Compare</span><h1>WSL Desktop vs Rancher Desktop</h1><p class="sub">Rancher Desktop puts Kubernetes first. WSL Desktop puts day-to-day containers, WSL and security together.</p></div></div>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal"><h2>Choose Rancher Desktop if</h2><ul class="ticks">
+    <li>You need to pick and switch Kubernetes versions.</li>
+    <li>You want containerd with nerdctl, or the Moby engine.</li>
+    <li>You need macOS or Linux too.</li>
+    <li>Open source is a requirement.</li></ul></div>
+  <div class="reveal"><h2>Choose WSL Desktop if</h2><ul class="ticks">
+    <li>Containers are your main work and Kubernetes is occasional.</li>
+    <li>You want live dashboards, a file manager and a terminal for containers.</li>
+    <li>You want more than one scanner and protection while containers run.</li>
+    <li>You want WSL distributions managed in the same app.</li></ul></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Side by side</h2>
+  <div class="cmp-scroll"><table>
+    <tr><th></th><th>WSL Desktop</th><th>Rancher Desktop</th></tr>
+    <tr><td>Platforms</td><td>Windows (x64 and ARM64)</td><td>Windows, macOS, Linux</td></tr>
+    <tr><td>Runtime</td><td>WSLC</td><td>Moby (dockerd) or containerd (nerdctl)</td></tr>
+    <tr><td>Licence</td><td>Free download, source not public</td><td>Free and open source (Apache 2.0)</td></tr>
+    <tr><td>Kubernetes</td><td>One-click local k3s</td><td>Built-in k3s with version choice and reset</td></tr>
+    <tr><td>Images</td><td>Pull, push, tag, save, load, build, scan</td><td>Pull, push, build, delete, scan</td></tr>
+    <tr><td>Security scanning</td><td>Trivy, ClamAV, Microsoft Defender, runtime file guard</td><td>Trivy image scan</td></tr>
+    <tr><td>WSL distribution management</td><td>Yes</td><td>No</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Moving across</h2>
+  <p>Kubernetes manifests apply to either cluster with <code>kubectl</code>. Container files work in both, and images in registries are pulled again.</p>
+  <p class="cmp-note">Checked December 2026. Sources: <a href="https://docs.rancherdesktop.io/" rel="noopener">Rancher Desktop documentation</a>, <a href="https://docs.rancherdesktop.io/ui/images/" rel="noopener">images and scanning</a>. Product names belong to their owners; WSL Desktop is not affiliated with them. <a href="{{root}}compare.html">All comparisons</a></p>
+</div></section>
+{{> cta}}
