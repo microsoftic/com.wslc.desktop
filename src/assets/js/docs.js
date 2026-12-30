@@ -13,10 +13,10 @@
     box.innerHTML = (eb ? '<span class="eyebrow">' + eb.textContent + '</span>' : '') + (h1 ? '<h1>' + h1.innerHTML + '</h1>' : '') + (sub ? '<p>' + sub.innerHTML + '</p>' : '');
     art.insertBefore(box, art.firstChild); document.documentElement.classList.add('doc-has-js');
   }
-  // Sticky columns sit right under the site header
-  const top = document.querySelector('.top');
-  const setHh = () => document.documentElement.style.setProperty('--hh', (top ? top.getBoundingClientRect().height : 72) + 'px');
-  setHh(); window.addEventListener('resize', setHh);
+  // Fixed sidebar and contents start where the header ends (the ticker above scrolls away)
+  const top = document.querySelector('.top'), root = document.documentElement.style;
+  const setHh = () => { const r = top ? top.getBoundingClientRect() : { height: 72, bottom: 72 }; root.setProperty('--hh', r.height + 'px'); root.setProperty('--st', Math.max(0, r.bottom) + 'px'); };
+  setHh(); window.addEventListener('resize', setHh); window.addEventListener('scroll', setHh, { passive: true });
 
   // Sidebar: search box that filters the page links
   const links = $$('a', side);
@@ -30,7 +30,12 @@
     $$('.grp', side).forEach((g) => { let n = g.nextElementSibling, any = false; while (n && !n.classList.contains('grp')) { if (n.tagName === 'A' && !n.hidden) any = true; n = n.nextElementSibling; } g.hidden = !!q && !any; });
   });
 
-  // Small screens: the page list sits behind a button\n  const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'side-toggle'; tg.textContent = 'Browse the docs \u25BE'; tg.setAttribute('aria-expanded', 'false');\n  tg.addEventListener('click', () => { const o = side.classList.toggle('open'); tg.setAttribute('aria-expanded', String(o)); });\n  side.insertBefore(tg, side.firstChild);\n\n  // Previous / next page, in sidebar order
+  // Small screens: the page list sits behind a button
+  const tg = document.createElement('button'); tg.type = 'button'; tg.className = 'side-toggle'; tg.textContent = 'Browse the docs \u25BE'; tg.setAttribute('aria-expanded', 'false');
+  tg.addEventListener('click', () => { const o = side.classList.toggle('open'); tg.setAttribute('aria-expanded', String(o)); });
+  side.insertBefore(tg, side.firstChild);
+
+  // Previous / next page, in sidebar order
   const here = links.findIndex((a) => a.hasAttribute('aria-current'));
   if (here >= 0) {
     const mk = (a, cls, label) => a ? `<a class="${cls}" href="${a.getAttribute('href')}"><small>${label}</small>${a.textContent}</a>` : '';

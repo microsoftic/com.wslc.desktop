@@ -4,11 +4,12 @@ html:has(.doc){scrollbar-width:none}
 html:has(.doc)::-webkit-scrollbar{display:none}
 .doc *{scrollbar-width:none}.doc *::-webkit-scrollbar{display:none}
 
-.wrap.doc{max-width:none;width:100%;margin:0;padding:0;display:grid;grid-template-columns:288px minmax(0,1fr) 248px;gap:0;align-items:start;min-height:calc(100vh - var(--hh,72px))}
+:root{--sw:288px}
+.wrap.doc{max-width:none;width:100%;margin:0;padding:0;display:grid;grid-template-columns:var(--sw) minmax(0,1fr) 248px;gap:0;align-items:start;min-height:calc(100vh - var(--hh,72px))}
 .doc-has-js .page-head{display:none}
 
 /* Sidebar */
-.doc .side{position:sticky;top:var(--hh,72px);align-self:start;height:calc(100vh - var(--hh,72px));overflow-y:auto;overflow-x:hidden;margin:0;padding:22px 14px 40px 18px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:2px}
+.doc .side{position:fixed;left:0;top:var(--st,var(--hh,72px));bottom:0;width:var(--sw);z-index:5;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;margin:0;padding:22px 14px 40px 18px;box-sizing:border-box;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:2px}
 .side-search{width:100%;margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;font-size:.92rem}
 .side-search::placeholder{color:var(--mute);opacity:1}
 .side-search:focus{outline:2px solid var(--a);outline-offset:1px}
@@ -17,6 +18,13 @@ html:has(.doc)::-webkit-scrollbar{display:none}
 .doc .side a{display:block;padding:7px 12px;border-radius:10px;color:var(--mute);font-size:.93rem;line-height:1.35;text-decoration:none}
 .doc .side a:hover{background:var(--panel2);color:var(--fg)}
 .doc .side a[aria-current]{background:var(--panel2);color:var(--fg);font-weight:600;box-shadow:inset 3px 0 0 var(--a)}
+
+/* The sidebar is fixed; the footer sits beside it, under the page content only */
+.doc article{grid-column:2}
+.doc .toc{grid-column:3}
+body:has(.doc) .foot{margin-left:var(--sw)}
+/* Human/Agent switch moves to the right so it never covers the sidebar */
+body:has(.doc) .mode-toggle{left:auto;right:112px;bottom:22px}
 
 /* Article */
 .doc article{min-width:0;padding:34px clamp(22px,4vw,56px) 80px;max-width:940px;width:100%;margin:0 auto;line-height:1.72;overflow-wrap:break-word}
@@ -64,7 +72,7 @@ table.ref td:first-child{font-weight:600;min-width:150px}
 .tag-list{display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0}.tag-list span{padding:3px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:.85rem}
 
 /* Right column: on this page */
-.doc .toc{position:sticky;top:var(--hh,72px);align-self:start;height:calc(100vh - var(--hh,72px));overflow-y:auto;padding:34px 22px 40px 8px;font-size:.86rem}
+.doc .toc{position:sticky;top:var(--st,var(--hh,72px));align-self:start;height:calc(100vh - var(--st,var(--hh,72px)));overflow-y:auto;padding:34px 22px 40px 8px;font-size:.86rem}
 .toc b{display:block;margin-bottom:10px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .toc nav{display:flex;flex-direction:column;border-left:1px solid var(--line)}
 .toc a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;line-height:1.4}
@@ -82,10 +90,12 @@ table.ref td:first-child{font-weight:600;min-width:150px}
 
 /* Responsive */
 .side-toggle{display:none}
-@media(max-width:1240px){.wrap.doc{grid-template-columns:272px minmax(0,1fr)}.doc .toc{display:none}}
+@media(max-width:1240px){:root{--sw:272px}.wrap.doc{grid-template-columns:var(--sw) minmax(0,1fr)}.doc .toc{display:none}}
 @media(max-width:900px){
+  :root{--sw:0px}
   .wrap.doc{grid-template-columns:1fr}
-  .doc .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}
+  .doc article{grid-column:1}
+  .doc .side{position:static;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}
   .side-toggle{display:block;width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;font-weight:600;text-align:left;cursor:pointer}
   .doc .side:not(.open)>a,.doc .side:not(.open)>.grp,.doc .side:not(.open)>.side-search{display:none}
   .doc .side.open{max-height:70vh;overflow-y:auto}
