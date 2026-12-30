@@ -1,4 +1,4 @@
-/* Site themes: the same eight themes as the desktop app (iOS Glass, Docker, Material, Windows 11; light and dark). */
+/* Site themes: the same eight themes as the desktop app (Prism, Tide, Nebula, Slate; light and dark). */
 html{--on-a:#fff;--wall:var(--bg);--ar:109,141,255;--br:185,104,255;--cr:47,211,194}
 html[data-theme="glass-dark"]{--bg:#0b0f1f;--bg2:#12162c;--panel:rgba(255,255,255,.07);--panel2:rgba(255,255,255,.12);--line:rgba(255,255,255,.14);--fg:#fff;--mute:#b4b8cc;--a:#0a84ff;--b:#bf5af2;--c:#30d5c8;--ar:10,132,255;--br:191,90,242;--cr:48,213,200;--r:20px;
   --wall:radial-gradient(at 12% 8%,#3a4bd8 0,transparent 45%),radial-gradient(at 88% 18%,#a62fb5 0,transparent 40%),radial-gradient(at 72% 92%,#0f8a8f 0,transparent 46%),radial-gradient(at 6% 90%,#b5482a 0,transparent 40%),#0b0f1f}

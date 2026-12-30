@@ -135,7 +135,7 @@ for (const file of walk(path.join(src, 'pages')).sort()) {
   const srcRel = path.relative(path.join(src, 'pages'), file).replace(/\\/g, '/'); if (srcRel === '404.html') continue;
   const [t, d] = titleOf(file); lines.push(`- [${t}](${SITE_URL}/${clean(outRel(srcRel))}): ${d}`);
 }
-lines.push('', '## Facts', '', '- Platform: Windows 10 22H2+ and Windows 11, x64 and ARM64', '- Installer: one signed NSIS installer with SHA-256 checksums', '- Updates: stable channel updates automatically from the official release feed', '- AI providers: GitHub Copilot, Microsoft Copilot, Azure OpenAI / Foundry, Foundry Local, Gemini and a custom endpoint', '- Themes: iOS Glass, Docker, Material and Windows 11 (light and dark)', '');
+lines.push('', '## Facts', '', '- Platform: Windows 10 22H2+ and Windows 11, x64 and ARM64', '- Installer: one signed NSIS installer with SHA-256 checksums', '- Updates: stable channel updates automatically from the official release feed', '- AI providers: GitHub Copilot, Microsoft Copilot, Azure OpenAI / Foundry, Foundry Local, Gemini and a custom endpoint', '- Themes: Prism, Tide, Nebula and Slate (light and dark)', '');
 fs.writeFileSync(path.join(out, 'llms.txt'), lines.join('\n'));
 
 console.log(`Built ${pages.length} pages (clean URLs, hashed assets, JSON-LD) for ${SITE_URL}/`);

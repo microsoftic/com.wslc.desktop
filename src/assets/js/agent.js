@@ -98,8 +98,12 @@
     return frag;
   };
   const render = () => { raw = toMarkdown(); pre.textContent = ''; pre.appendChild(highlight(raw)); };
+  // The switch is docked in a toolbar (header, or the agent card) so it never floats over page content
+  const toggle = document.querySelector('.mode-toggle'), menu = document.querySelector('.top .menu');
+  const dock = (mode) => { if (mode === 'agent') view.querySelector('.agent-bar').insertBefore(toggle, view.querySelector('.agent-copy')); else if (menu) menu.parentNode.insertBefore(toggle, menu); toggle.classList.add('docked'); };
   const set = (mode, persist) => {
     root.setAttribute('data-mode', mode);
+    dock(mode);
     radios.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === mode)));
     view.hidden = mode !== 'agent';
     if (persist) { try { localStorage.setItem('site-mode', mode); } catch (e) { /* storage blocked */ } try { const u = new URL(location.href); if (mode === 'agent') u.searchParams.set('mode', 'agent'); else u.searchParams.delete('mode'); history.replaceState(null, '', u); } catch (e) { /* ignore */ } }

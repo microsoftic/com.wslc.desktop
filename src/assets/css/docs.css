@@ -25,8 +25,6 @@ html:has(.doc)::-webkit-scrollbar{display:none}
 .doc article{grid-column:2}
 .doc .toc{grid-column:3}
 body:has(.doc) .foot{margin-left:var(--sw)}
-/* Human/Agent switch moves to the right so it never covers the sidebar */
-body:has(.doc) .mode-toggle{left:auto;right:112px;bottom:22px}
 
 /* Article */
 .doc article{min-width:0;padding:34px clamp(22px,4vw,56px) 80px;max-width:940px;width:100%;margin:0 auto;line-height:1.72;overflow-wrap:break-word}
