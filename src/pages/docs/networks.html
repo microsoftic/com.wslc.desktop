@@ -1,0 +1,60 @@
+<!-- title: Networks | desc: Create and inspect container networks, run diagnostics (ping, DNS, port, HTTP, traceroute, internet check) and apply per-container firewall rules in WSL Desktop. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Networks</h1><p class="sub">Create networks, diagnose connections and restrict containers.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">Containers on the same network can reach each other by name. The Networks page lists networks, and each network has a page with its containers, live statistics, diagnostic tools and a firewall.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/networks.jpg" alt="Networks list" width="1440" height="900" data-lightbox><figcaption>The built-in <code>bridge</code>, <code>host</code> and <code>none</code> networks plus any you create.</figcaption></figure>
+
+    <h2>Create a network</h2>
+    <ol class="steps">
+      <li><b>Choose Create network</b><p>Top right of the Networks page.</p></li>
+      <li><b>Name and driver</b><p>Enter a name; the driver is <code>bridge</code> unless you need another.</p></li>
+      <li><b>Addressing (optional)</b><p><b>Subnet</b> and <b>IP range</b> in CIDR form such as <code>172.30.0.0/16</code>, and a <b>Gateway</b>.</p></li>
+      <li><b>Options</b><p><b>Internal</b> blocks access to the outside world; <b>Enable IPv6</b> turns on IPv6.</p></li>
+      <li><b>Create</b></li>
+    </ol>
+    <p>Put containers on it with the <b>Network</b> field of the run dialog, or use <b>Connect</b> / <b>Disconnect</b> on the network row to attach a running container.</p>
+
+    <h2>The network page</h2>
+    <p>Click a network name. Tabs: <b>Overview</b>, <b>Containers</b>, <b>Live stats</b>, <b>Tools</b> and <b>Firewall</b>.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/network-detail.jpg" alt="Network overview" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Network overview: subnet, gateway, driver options and labels.</figcaption></figure>
+    <ul>
+      <li><b>Overview</b>: ID, driver, scope, subnet, gateway, IP range, IPv6, internal flag, driver options and labels. <b>Edit</b> changes the network settings. WSLC cannot edit a network in place, so the app recreates it and reconnects its containers.</li>
+      <li><b>Containers</b>: the containers on it with their addresses and a <b>Disconnect</b> button.</li>
+      <li><b>Live stats</b>: network traffic of the containers on it.</li>
+    </ul>
+
+    <h2>Diagnostic tools</h2>
+    <p>The <b>Tools</b> tab runs checks from inside a short-lived container attached to this network, so you see what containers on it see.</p>
+    <ol class="steps">
+      <li><b>Enter a target</b><p>A host name or IP address, and a port for the port check.</p></li>
+      <li><b>Choose a check</b></li>
+      <li><b>Read the result</b><p>The output opens in a panel.</p></li>
+    </ol>
+    <table class="ref">
+      <tr><th>Tool</th><th>Answers</th></tr>
+      <tr><td>Ping</td><td>Is the host reachable, and how fast</td></tr>
+      <tr><td>DNS lookup</td><td>Does the name resolve with this network's DNS</td></tr>
+      <tr><td>Port check</td><td>Is the TCP port open</td></tr>
+      <tr><td>HTTP check</td><td>Status and headers of a web address</td></tr>
+      <tr><td>Traceroute</td><td>The hops to the target</td></tr>
+      <tr><td>Internet check</td><td>Outbound IP, DNS and HTTPS from this network</td></tr>
+      <tr><td>Ping from a new container</td><td>Can two containers on this network reach each other</td></tr>
+      <tr><td>Speed test</td><td>Download and upload speed of this PC against Cloudflare's public endpoints</td></tr>
+    </table>
+
+    <h2>Firewall</h2>
+    <p>Restrict what one container can reach. Rules are applied inside the container with <code>iptables</code>, or by editing its hosts file for web addresses.</p>
+    <ol class="steps">
+      <li><b>Choose the container</b></li>
+      <li><b>Choose what to block</b><p>An IP address, a URL or host name, or a port.</p></li>
+      <li><b>Block or Unblock</b><p>The rule is applied and the rule list refreshes (<b>Refresh rules</b> reloads it).</p></li>
+      <li><b>Block all outbound</b><p>Isolates the container from everything except itself. <b>Allow outbound again</b> removes the isolation.</p></li>
+    </ol>
+    <div class="callout warn"><b>Needs NET_ADMIN</b><p><code>iptables</code> only works in containers that were started with the <code>NET_ADMIN</code> capability. Rules disappear when the container is recreated.</p></div>
+
+    <h2>Delete and prune</h2>
+    <p>The built-in networks cannot be deleted. <b>Delete</b> and <b>Prune</b> (removes all unused networks) ask for confirmation first.</p>
+  </article>
+</div>

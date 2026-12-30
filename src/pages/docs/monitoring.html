@@ -1,0 +1,36 @@
+<!-- title: Home and resource usage | desc: The Home overview and the Resource usage dashboard of WSL Desktop: gauges, charts, top consumers and what each number means. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Home and resource usage</h1><p class="sub">See what your PC and your containers are doing right now.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">Two pages show live numbers: <b>Home</b> is a one-screen summary of everything; <b>Resource usage</b> is a detailed dashboard with history.</p>
+
+    <h2>Home overview</h2>
+    <figure class="shot"><img src="{{root}}assets/img/docs/home.jpg" alt="Home overview" width="1440" height="900" data-lightbox><figcaption>Home: gauges, counts, container states and top consumers.</figcaption></figure>
+    <table class="ref">
+      <tr><th>Area</th><th>Shows</th></tr>
+      <tr><td>Gauges</td><td><b>Host CPU</b> and <b>Host RAM</b> of the PC, <b>Containers up</b> (running of total) and <b>System disk</b> free space</td></tr>
+      <tr><td>Tiles</td><td>Counts for containers, images (and their size on disk), volumes, networks, compose projects, Kubernetes and WSL distributions. Click a tile to open that page; the Kubernetes tile starts the setup if it is not set up</td></tr>
+      <tr><td>Container states</td><td>A bar of running, unhealthy and stopped containers and how many have passing health checks</td></tr>
+      <tr><td>Top 5</td><td>The five containers using the most memory and the most CPU, with sparklines</td></tr>
+      <tr><td>All containers</td><td>A table with state, health, status, ports and live CPU and memory for each container</td></tr>
+    </table>
+
+    <h2>Resource usage dashboard</h2>
+    <figure class="shot"><img src="{{root}}assets/img/docs/resource-usage.jpg" alt="Resource usage dashboard" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Resource usage: gauges, history charts and where the memory goes.</figcaption></figure>
+    <ul>
+      <li><b>Gauges</b>: host CPU, host RAM, the WSL VM, total container CPU, system disk and containers up. Colours change from blue to amber to red as a value gets high.</li>
+      <li><b>Charts</b>: CPU, memory, network and container disk I/O over the last minutes. Hover a chart for exact values at a moment. The selector at the top right sets the window and how often it refreshes.</li>
+      <li><b>Where the memory goes</b>: a stacked bar of the memory used by containers, the rest of the WSL VM, Windows applications and what is free.</li>
+      <li><b>Ranked consumers</b>: containers, the WSL VM and Windows programs ordered by use, with per-container sparklines.</li>
+      <li><b>Service-level indicators</b>: simple health measures such as how responsive WSLC is.</li>
+    </ul>
+    <div class="callout tip"><b>Read the memory chart correctly</b><p>The WSL VM holds memory for caches and does not give it all back immediately. Containers' own numbers are the better measure of what your workloads need. See the <a href="{{root}}docs/optimizer.html">Optimizer</a> to cap the VM.</p></div>
+
+    <h2>The footer on every page</h2>
+    <p>Host CPU and RAM, the WSL VM memory ("idle" when no containers run) and the number of running containers with their total CPU and RAM.</p>
+
+    <h2>Per-container numbers</h2>
+    <p>For one container use its <b>Stats</b> tab, see <a href="{{root}}docs/containers.html">Containers</a>. For Kubernetes use the <b>Usage</b> page, see <a href="{{root}}docs/kubernetes.html">Kubernetes</a>.</p>
+  </article>
+</div>

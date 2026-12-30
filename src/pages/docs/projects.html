@@ -1,0 +1,151 @@
+<!-- title: Projects and wslc.config | desc: Add a code folder and WSL Desktop builds, deploys and health checks it automatically from a wslc.config file. Full configuration reference with examples. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Projects and wslc.config</h1><p class="sub">Write code. WSL Desktop handles the containers.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">A project is a code folder with a <code>wslc.config</code> file. WSL Desktop watches it, builds an image when you stop editing, deploys the container, health checks it, shares the status and rolls back if the new version is unhealthy. You never type a Docker command.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/projects.jpg" alt="Projects page" width="1440" height="900" data-lightbox><figcaption>Projects: a deployed, healthy project with its build, port and health status.</figcaption></figure>
+
+    <h2>Quick start</h2>
+    <ol class="steps">
+      <li><b>Open Projects</b><p>Containers mode &rarr; <b>Projects</b>.</p></li>
+      <li><b>Add project</b><p>Choose <b>Add project</b> and pick your code folder (or a folder that contains several projects; folders up to three levels deep with a <code>wslc.config</code> are found).</p></li>
+      <li><b>Let it set up</b><p>If the folder has no <code>wslc.config</code>, one is created. The technology is detected and, if you have no Dockerfile, one is generated in <code>.wslc/Dockerfile</code>.</p></li>
+      <li><b>First build</b><p>The first build starts at once. The card shows <b>building</b>, then <b>deploying</b>, then <b>running</b> and <b>healthy</b>.</p></li>
+      <li><b>Keep coding</b><p>Save files as you work. When nothing has changed for the quiet time (60 seconds by default) the image is rebuilt and the container is replaced.</p></li>
+    </ol>
+    <div class="callout tip"><b>Add <code>.wslc/</code> to your <code>.gitignore</code></b><p>It holds the generated Dockerfile and <code>health.json</code>, which do not belong in source control.</p></div>
+
+    <h2>What it detects</h2>
+    <table class="ref">
+      <tr><th>Found in the folder</th><th>Stack</th><th>Default port</th></tr>
+      <tr><td><code>package.json</code></td><td>Node.js (<code>npm start</code>, or <code>main</code>)</td><td>3000</td></tr>
+      <tr><td><code>requirements.txt</code> or <code>pyproject.toml</code></td><td>Python (uvicorn for FastAPI, flask, or <code>python main.py</code>)</td><td>8000</td></tr>
+      <tr><td><code>go.mod</code></td><td>Go (multi-stage build)</td><td>8080</td></tr>
+      <tr><td><code>*.csproj</code></td><td>.NET (multi-stage <code>dotnet publish</code>)</td><td>8080</td></tr>
+      <tr><td><code>index.html</code></td><td>Static website on nginx</td><td>80</td></tr>
+      <tr><td>A <code>Dockerfile</code></td><td>Used as it is, always</td><td>from your config</td></tr>
+    </table>
+    <p>A generated Dockerfile is only a starting point. Add your own <code>Dockerfile</code> any time and it replaces the generated one.</p>
+
+    <h2>The project card</h2>
+    <ul>
+      <li><b>Status chips</b>: <i>ready</i>, <i>waiting for quiet</i>, <i>building</i>, <i>deploying</i>, <i>running</i>, <i>failed</i>, <i>stopped</i> or <i>config error</i>, plus <i>healthy</i> / <i>unhealthy</i> and <i>rolled back</i>.</li>
+      <li><b>Countdown</b>: after a change you see "Building in N s if nothing else changes" with a <b>cancel</b> link.</li>
+      <li><b>Numbers</b>: last build result and time, build duration, the quiet time, the deployed port (a link) and the latest health check time; below them a heartbeat bar with one block per health check (green ok, red failed).</li>
+      <li><b>Build now</b> builds immediately; <b>Redeploy</b> replaces the container with the current image; <b>Stop</b> stops it.</li>
+      <li><b>Build log</b> shows the build output; <b>wslc.config</b> opens an editor that validates before saving; <b>Remove</b> stops watching (files and container are left alone).</li>
+    </ul>
+
+    <h2>wslc.config reference</h2>
+    <p>The file is JSON. Only <code>name</code> is worth setting; everything else has a default. Unknown keys are ignored and mistakes are shown on the project card with the key name.</p>
+<pre><code>{
+  "name": "shop-api",
+  "build": {
+    "context": ".",
+    "dockerfile": "auto",
+    "tag": "shop-api:dev",
+    "args": { "NODE_ENV": "development" },
+    "watch": ["src/**", "package.json"],
+    "ignore": ["coverage", "*.md"],
+    "debounceSeconds": 60,
+    "auto": true,
+    "noCache": false,
+    "target": ""
+  },
+  "deploy": {
+    "auto": true,
+    "name": "shop-api",
+    "ports": ["3000:3000"],
+    "env": { "DB_HOST": "host.wslc.internal" },
+    "envFile": ".env",
+    "volumes": ["./data:/data"],
+    "memory": "512M",
+    "cpus": "1",
+    "restart": "unless-stopped",
+    "network": "",
+    "command": [],
+    "rollback": true
+  },
+  "health": { "url": "http://localhost:3000/health", "interval": 10, "timeout": 3, "retries": 3, "startPeriod": 15 },
+  "share": { "file": true, "webhook": "https://example.com/hooks/wslc" }
+}</code></pre>
+    <h3>build</h3>
+    <table class="ref">
+      <tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+      <tr><td><code>context</code></td><td><code>.</code></td><td>Build context folder, relative to the project and inside it</td></tr>
+      <tr><td><code>dockerfile</code></td><td><code>auto</code></td><td><code>auto</code> uses <code>Dockerfile</code> if present, else generates one; or a path inside the project</td></tr>
+      <tr><td><code>tag</code></td><td><code>name:dev</code></td><td>Image name and tag to build</td></tr>
+      <tr><td><code>args</code></td><td>none</td><td>Build arguments (<code>--build-arg</code>)</td></tr>
+      <tr><td><code>watch</code></td><td>everything</td><td>Only changes under these paths trigger a build (<code>src/**</code>, <code>*.py</code>, <code>package.json</code>)</td></tr>
+      <tr><td><code>ignore</code></td><td>built-in list</td><td>Added to <code>.git</code>, <code>node_modules</code>, <code>dist</code>, <code>out</code>, <code>bin</code>, <code>obj</code>, <code>__pycache__</code>, <code>.venv</code>, <code>target</code>, <code>*.log</code>, <code>*.tmp</code></td></tr>
+      <tr><td><code>debounceSeconds</code></td><td>60</td><td>Quiet time after the last change before a build (5 to 3600)</td></tr>
+      <tr><td><code>auto</code></td><td>true</td><td><code>false</code> builds only when you press <b>Build now</b></td></tr>
+      <tr><td><code>noCache</code>, <code>target</code></td><td>false, empty</td><td>No layer cache; multi-stage target</td></tr>
+    </table>
+    <h3>deploy</h3>
+    <p>Leave out the whole section for a build-only project.</p>
+    <table class="ref">
+      <tr><th>Key</th><th>Meaning</th></tr>
+      <tr><td><code>auto</code></td><td><code>false</code> builds but deploys only when you press <b>Redeploy</b></td></tr>
+      <tr><td><code>name</code></td><td>Container name (defaults to the project name)</td></tr>
+      <tr><td><code>ports</code></td><td>List such as <code>["8080:80"]</code></td></tr>
+      <tr><td><code>env</code>, <code>envFile</code></td><td>Environment variables, and an env file path inside the project</td></tr>
+      <tr><td><code>volumes</code></td><td>Mounts; a relative host path like <code>./data:/data</code> is resolved inside the project</td></tr>
+      <tr><td><code>memory</code>, <code>cpus</code></td><td>Limits, for example <code>"512M"</code> and <code>"1"</code></td></tr>
+      <tr><td><code>restart</code>, <code>network</code>, <code>command</code></td><td>Restart policy, network and command override</td></tr>
+      <tr><td><code>rollback</code></td><td>Go back to the previous image if the new one is unhealthy (default true)</td></tr>
+    </table>
+    <h3>health</h3>
+    <table class="ref">
+      <tr><th>Key</th><th>Meaning</th></tr>
+      <tr><td><code>url</code></td><td>An HTTP address on localhost; a status below 500 is healthy</td></tr>
+      <tr><td><code>tcp</code></td><td>A port on localhost that must accept connections</td></tr>
+      <tr><td><code>cmd</code></td><td>A command run inside the container; exit code 0 is healthy</td></tr>
+      <tr><td><code>interval</code>, <code>timeout</code>, <code>retries</code>, <code>startPeriod</code></td><td>Seconds between checks (10), time allowed (3), failures before unhealthy (3), grace after start (10)</td></tr>
+    </table>
+    <p>Use exactly one of <code>url</code>, <code>tcp</code> or <code>cmd</code>.</p>
+    <h3>share</h3>
+    <table class="ref">
+      <tr><th>Key</th><th>Meaning</th></tr>
+      <tr><td><code>file</code></td><td>Write <code>.wslc/health.json</code> in the project (default true)</td></tr>
+      <tr><td><code>webhook</code></td><td>POST the same JSON to this URL whenever the status changes</td></tr>
+    </table>
+<pre><code>{
+  "project": "shop-api",
+  "container": "shop-api",
+  "image": "shop-api:dev",
+  "status": "healthy",
+  "since": "2026-12-29T06:49:29.850Z",
+  "message": "HTTP 200 in 2 ms",
+  "lastBuild": { "ok": true, "at": "2026-12-29T06:49:20.000Z" },
+  "rolledBack": false,
+  "updated": "2026-12-29T06:50:00.000Z"
+}</code></pre>
+
+    <h2>Examples</h2>
+    <h3>A Node.js API</h3>
+<pre><code>{
+  "name": "shop-api",
+  "deploy": { "ports": ["3000:3000"], "memory": "512M" },
+  "health": { "url": "http://localhost:3000/health" }
+}</code></pre>
+    <h3>A static website, build only on demand</h3>
+<pre><code>{
+  "name": "docs-site",
+  "build": { "auto": false },
+  "deploy": { "ports": ["8080:80"] }
+}</code></pre>
+
+    <h2>How it behaves</h2>
+    <ul>
+      <li><b>No wasted builds</b>: a fingerprint of file paths, sizes and times is compared, so saving without changing does not build.</li>
+      <li><b>One at a time</b>: builds are queued; a failed build keeps the running container untouched and raises an alert.</li>
+      <li><b>Rollback</b>: before each build the current image is kept as <code>name:previous</code>; an unhealthy new version is replaced by it and flagged <i>rolled back</i>.</li>
+      <li><b>Edits are picked up live</b>: changing <code>wslc.config</code> reloads it at once.</li>
+      <li><b>While the app was closed</b>: changes made then are built at the next start.</li>
+      <li><b>Scans</b>: the built image is scanned automatically by the <a href="{{root}}docs/security.html">security engine</a>.</li>
+      <li><b>Memory</b>: a running project keeps the VM running, so give it a <code>memory</code> limit (see <a href="{{root}}docs/optimizer.html">Optimizer</a>).</li>
+    </ul>
+  </article>
+</div>

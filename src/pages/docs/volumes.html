@@ -1,0 +1,38 @@
+<!-- title: Volumes | desc: Create, browse and scan volumes in WSL Desktop: named volumes, the integrated file manager, malware scan and clean-up. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Volumes</h1><p class="sub">Keep container data safe and look inside it.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">Volumes store data outside a container so it survives deleting or recreating it. The Volumes page lists them, lets you browse their files and scan them for malware.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/volumes.jpg" alt="Volumes list" width="1440" height="900" data-lightbox><figcaption>Volumes with driver and mount point.</figcaption></figure>
+
+    <h2>Create a volume</h2>
+    <ol class="steps">
+      <li><b>Choose Create volume</b><p>Top right of the Volumes page.</p></li>
+      <li><b>Name it</b><p>Use a short name such as <code>demo-data</code>.</p></li>
+      <li><b>Pick a driver</b><p><code>guest</code> stores the data in the WSLC VM (default); <code>vhd</code> stores it in a virtual disk.</p></li>
+      <li><b>Label (optional)</b><p>A <code>key=value</code> label.</p></li>
+      <li><b>Create</b></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/create-volume.jpg" alt="Create volume dialog" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Create volume.</figcaption></figure>
+    <p>Use it by adding <code>demo-data:/data</code> to <b>Volumes / bind mounts</b> when you run a container, or in a compose file. Volumes with a long hexadecimal name are anonymous volumes created by images; they are listed too.</p>
+
+    <h2>The volume page</h2>
+    <p>Click a volume name (or <b>Files</b>). The header has <b>&larr; Volumes</b>, <b>Scan for malware</b> and <b>Delete</b>. Three tabs:</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/volume-files.jpg" alt="Volume page" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The volume overview. The Files tab is the file manager.</figcaption></figure>
+    <table class="ref">
+      <tr><th>Tab</th><th>Shows</th></tr>
+      <tr><td>Overview</td><td>Name, driver, scope, mount point, creation time, size, labels, options</td></tr>
+      <tr><td>Files</td><td>The file manager (browse, view and edit text files, upload, download, create, delete), the same as a container's Files tab</td></tr>
+      <tr><td>Containers</td><td>Containers that mount this volume</td></tr>
+    </table>
+    <div class="callout note"><b>How the files are opened</b><p>The file manager starts a small helper container (<code>alpine</code>) with the volume mounted and removes it when you leave the page.</p></div>
+
+    <h2>Scan and clean up</h2>
+    <ul>
+      <li><b>Scan</b> checks the volume with ClamAV and produces a graded report. See <a href="{{root}}docs/security.html">Security scanning</a>.</li>
+      <li><b>Delete</b> asks for confirmation; the data is lost.</li>
+      <li><b>Prune</b> removes every volume no container uses, after a confirmation.</li>
+    </ul>
+  </article>
+</div>

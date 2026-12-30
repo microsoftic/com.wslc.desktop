@@ -1,14 +1,40 @@
-<!-- title: Observability export | desc: Export WSL Desktop metrics, logs and traces to New Relic, Dynatrace, VictoriaMetrics or any OTLP backend. -->
-<div class="page-head"><div class="wrap"><h1>Observability export</h1></div></div>
+<!-- title: Observability export | desc: Send WSL Desktop metrics, container logs and traces to New Relic, Dynatrace, VictoriaMetrics or any OTLP backend. Step-by-step setup. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Observability export</h1><p class="sub">Send metrics, logs and traces to the tool your team already uses.</p></div></div>
 <div class="wrap doc">
   {{> docsnav}}
   <article>
-    <p>Settings &rarr; Observability export sends metrics, container logs and build/command traces over HTTPS. No vendor SDK is used and keys are stored encrypted.</p>
-    <table><tr><th>Provider</th><th>Metrics</th><th>Logs</th><th>Traces</th></tr>
-    <tr><td>New Relic</td><td>OTLP</td><td>OTLP</td><td>OTLP</td></tr>
-    <tr><td>Dynatrace</td><td>OTLP</td><td>OTLP</td><td>OTLP</td></tr>
-    <tr><td>VictoriaMetrics</td><td>Prometheus import</td><td>VictoriaLogs (optional)</td><td>VictoriaTraces (optional)</td></tr>
-    <tr><td>Generic OTLP/HTTP</td><td>OTLP</td><td>OTLP</td><td>OTLP</td></tr></table>
+    <p class="lead">Observability export is optional and off by default. When you turn it on, WSL Desktop sends metrics, container logs and build and command traces over HTTPS. No vendor SDK is used and your key is stored encrypted on this PC.</p>
+
+    <h2>Supported targets</h2>
+    <table class="ref">
+      <tr><th>Provider</th><th>Metrics</th><th>Logs</th><th>Traces</th></tr>
+      <tr><td>New Relic</td><td>OTLP (US or EU region)</td><td>OTLP</td><td>OTLP</td></tr>
+      <tr><td>Dynatrace</td><td>OTLP at <code>https://&lt;env&gt;.live.dynatrace.com/api/v2/otlp</code></td><td>OTLP</td><td>OTLP</td></tr>
+      <tr><td>VictoriaMetrics</td><td>Prometheus import</td><td>VictoriaLogs (optional URL)</td><td>VictoriaTraces (optional URL)</td></tr>
+      <tr><td>Generic OTLP/HTTP</td><td>OTLP</td><td>OTLP</td><td>OTLP</td></tr>
+    </table>
     <p>The generic OTLP target works with Grafana, an OpenTelemetry Collector and the Datadog agent.</p>
+
+    <h2>Set it up</h2>
+    <ol class="steps">
+      <li><b>Open Settings</b><p>Scroll to <b>Observability export</b>.</p></li>
+      <li><b>Turn it on</b><p>Tick <b>Send telemetry to an external tool</b>.</p></li>
+      <li><b>Choose the provider</b><p>The form shows the fields that provider needs: a <b>Region</b> (US or EU) for New Relic, the <b>Header name for the key</b> for generic OTLP, and optional <b>VictoriaLogs URL</b> / <b>VictoriaTraces URL</b> for VictoriaMetrics.</p></li>
+      <li><b>Endpoint and key</b><p>Enter the <b>Endpoint</b> and the API key or token (stored encrypted; leave it blank later to keep the saved one). Add <b>extra attributes</b> such as <code>environment=prod, team=platform</code> to tag everything you send.</p></li>
+      <li><b>Choose what to send</b><p>Tick <b>metrics</b>, <b>logs</b> and/or <b>traces</b>, and set <b>Export every (seconds)</b> (10 to 600).</p></li>
+      <li><b>Choose containers</b><p>Send logs for <b>All containers</b>, or choose <b>Only the names below</b> and list container names separated by commas.</p></li>
+      <li><b>Save and test</b><p>Choose <b>Save</b>, then <b>Test connection</b> to check the endpoint and key. <b>Send now</b> exports immediately instead of waiting for the interval.</p></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/settings-more.jpg" alt="Settings page" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Settings holds the AI, guardrail and observability sections.</figcaption></figure>
+
+    <h2>What is sent</h2>
+    <ul>
+      <li><b>Metrics</b>: host and container CPU, memory, network and disk, container counts and health, sampled by the app.</li>
+      <li><b>Logs</b>: lines from the containers you chose, polled with <code>wslc logs</code>.</li>
+      <li><b>Traces</b>: spans for builds and for commands that change something (reading and polling are not traced). Arguments are shortened.</li>
+    </ul>
+    <div class="callout warn"><b>Check before you send logs</b><p>Container logs can contain personal data or secrets. Choose containers deliberately and use extra attributes to mark the environment.</p></div>
+    <p>There is also an optional <b>Account</b> section on the Settings page: sign in with Microsoft (Entra ID). It shows your plan and is not needed for any feature above.</p>
+    <p>Data leaves your PC only to the endpoint you entered. Turning the switch off stops all exports immediately.</p>
   </article>
 </div>

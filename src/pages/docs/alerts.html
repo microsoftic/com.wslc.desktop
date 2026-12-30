@@ -1,0 +1,43 @@
+<!-- title: Alerts | desc: How WSL Desktop raises alerts for hosts, containers, Kubernetes, WSLC, security and builds, how to read the bell and how to tune thresholds. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Alerts</h1><p class="sub">Be told about problems before they hurt.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">WSL Desktop watches your PC, containers, Kubernetes pods and security scans in the background and raises an alert when something needs attention.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/alerts.jpg" alt="Alert centre" width="1440" height="900" data-lightbox><figcaption>The alert centre opened from the bell in the header.</figcaption></figure>
+
+    <h2>The alert centre</h2>
+    <ol class="steps">
+      <li><b>Look at the bell</b><p>A red number on the bell in the header counts unread alerts. A pop-up warning also appears when a new one arrives (you can turn that off).</p></li>
+      <li><b>Open it</b><p>Click the bell. Alerts are listed newest first with their area, age and a colour: red for critical, amber for warnings.</p></li>
+      <li><b>Act on an alert</b><p><b>Ask AI</b> opens the assistant with the alert as context and asks for the likely cause and the safest fix. <b>Dismiss</b> removes one alert.</p></li>
+      <li><b>Clear or close</b><p><b>Clear all</b> removes every alert; <b>Close</b> hides the list.</p></li>
+    </ol>
+    <p>A problem that persists does not spam you: the same alert within 30 minutes only refreshes its text.</p>
+
+    <h2>What raises an alert</h2>
+    <table class="ref">
+      <tr><th>Area</th><th>Condition</th></tr>
+      <tr><td>Host</td><td>CPU, memory or a disk at or above its threshold (90% by default); memory at 97% or more is critical</td></tr>
+      <tr><td>WSLC</td><td><code>wslc</code> is not responding</td></tr>
+      <tr><td>Containers</td><td>A container reports unhealthy; a container uses 90% or more of its memory limit; a container that was running stopped</td></tr>
+      <tr><td>Kubernetes</td><td>A pod is in CrashLoopBackOff, ImagePullBackOff, ErrImagePull, Error, OOMKilled or CreateContainerConfigError</td></tr>
+      <tr><td>Security</td><td>A scan finds critical vulnerabilities, a Defender or ClamAV threat, or runtime protection finds a threat. See <a href="{{root}}docs/security.html">Security scanning</a></td></tr>
+      <tr><td>Projects</td><td>A build or deploy fails, a health check turns unhealthy or a rollback happens. See <a href="{{root}}docs/projects.html">Projects</a></td></tr>
+      <tr><td>AI</td><td>The optional AI health check finds something worth reporting</td></tr>
+    </table>
+
+    <h2>Tune the alerts</h2>
+    <p>Open <b>Settings &rarr; Alerts &amp; monitoring</b>.</p>
+    <table class="ref">
+      <tr><th>Setting</th><th>Effect</th></tr>
+      <tr><td>Monitor containers, Kubernetes, WSL and host</td><td>Master switch for rule-based alerts</td></tr>
+      <tr><td>Pop up a warning when a new alert appears</td><td>Toasts for warnings and critical alerts</td></tr>
+      <tr><td>Also run AI health analysis</td><td>Uses your AI provider to look for problems the rules miss</td></tr>
+      <tr><td>Check every (seconds)</td><td>How often the rules run (15 to 3600)</td></tr>
+      <tr><td>Host CPU, Host memory, Disk, Container memory warning (%)</td><td>The thresholds, 10 to 100</td></tr>
+    </table>
+    <p>Security alerts have their own switch under <b>Security &rarr; Protection settings</b> (<b>Raise an alert for critical findings and threats</b>).</p>
+    <div class="callout note"><b>Alerts stay on your PC</b><p>Alerts are stored locally. To send metrics and logs to a monitoring system use <a href="{{root}}docs/observability.html">Observability export</a>.</p></div>
+  </article>
+</div>

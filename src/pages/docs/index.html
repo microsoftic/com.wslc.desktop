@@ -1,16 +1,43 @@
-<!-- title: Documentation | desc: WSL Desktop documentation: getting started, requirements, containers, themes, AI, observability and updates. -->
-<div class="page-head"><div class="wrap"><h1>Documentation</h1></div></div>
+<!-- title: Documentation | desc: Complete WSL Desktop documentation: install, use every feature step by step, secure and optimize containers, build and deploy projects, and uninstall. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>WSL Desktop documentation</h1><p class="sub">Everything from installing to uninstalling, with every feature explained step by step.</p></div></div>
 <div class="wrap doc">
   {{> docsnav}}
   <article>
-    <p>WSL Desktop is a Windows-only Electron app. It talks to <code>wslc</code>, <code>wsl</code> and <code>kubectl</code> on your PC, and never sends your container data anywhere unless you enable AI or observability export.</p>
-    <div class="cards">
-      <div class="card"><h3><a href="getting-started.html">Getting started</a></h3><p>Install, first-run check and the modes.</p></div>
-      <div class="card"><h3><a href="containers.html">Containers, WSL, K8s</a></h3><p>What each area offers.</p></div>
-      <div class="card"><h3><a href="ai.html">AI assistant</a></h3><p>Providers, guardrails and history.</p></div>
-      <div class="card"><h3><a href="observability.html">Observability</a></h3><p>Export metrics, logs and traces.</p></div>
-      <div class="card"><h3><a href="updates.html">Updates</a></h3><p>Channels and how updates are delivered.</p></div>
-      <div class="card"><h3><a href="requirements.html">Requirements</a></h3><p>What your PC needs, per version.</p></div>
+    <p class="lead">WSL Desktop is a Windows app that manages WSL containers (<code>wslc</code>), WSL distributions and Kubernetes from one place, with security scanning, an optimizer, automatic build and deploy for your code, and an AI assistant. It talks to <code>wslc</code>, <code>wsl</code> and <code>kubectl</code> on your PC and sends nothing anywhere unless you turn on AI or observability export.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/home.jpg" alt="WSL Desktop home overview" width="1440" height="900" data-lightbox><figcaption>The Home overview: host gauges, counts and the containers running now.</figcaption></figure>
+
+    <h2>Where to start</h2>
+    <div class="doc-cards">
+      <a href="{{root}}docs/installation.html"><b>1. Install</b><span>Check your PC, run the installer, first start.</span></a>
+      <a href="{{root}}docs/getting-started.html"><b>2. Take the tour</b><span>The four modes, the sidebar, and your first container.</span></a>
+      <a href="{{root}}docs/containers.html"><b>3. Run containers</b><span>Start, inspect, log, open a terminal, browse files.</span></a>
+      <a href="{{root}}docs/projects.html"><b>4. Build your code</b><span>Add a folder and let it build and deploy itself.</span></a>
+      <a href="{{root}}docs/security.html"><b>5. Scan and protect</b><span>Graded reports and runtime protection.</span></a>
+      <a href="{{root}}docs/uninstall.html"><b>Uninstall</b><span>Remove the app and, optionally, what it set up.</span></a>
     </div>
+
+    <h2>What is in the app</h2>
+    <table class="ref">
+      <tr><th>Area</th><th>What you can do</th><th>Guide</th></tr>
+      <tr><td>Containers</td><td>Run, stop, restart, kill, delete; live logs; in-page terminal; file manager; live statistics</td><td><a href="{{root}}docs/containers.html">Containers</a></td></tr>
+      <tr><td>Images and builds</td><td>Pull, push, tag, save, load, import, inspect; build from a Dockerfile with live logs</td><td><a href="{{root}}docs/images.html">Images</a>, <a href="{{root}}docs/builds.html">Builds</a></td></tr>
+      <tr><td>Compose, volumes, networks</td><td>Deploy compose files; browse volume files; network tools and a per-container firewall</td><td><a href="{{root}}docs/compose.html">Compose</a>, <a href="{{root}}docs/volumes.html">Volumes</a>, <a href="{{root}}docs/networks.html">Networks</a></td></tr>
+      <tr><td>Registry</td><td>A private local registry and saved online registries</td><td><a href="{{root}}docs/registry.html">Registry</a></td></tr>
+      <tr><td>Monitoring</td><td>Home dashboard, resource usage, events, system information, engine control, alerts</td><td><a href="{{root}}docs/monitoring.html">Monitoring</a></td></tr>
+      <tr><td>Security</td><td>Trivy, ClamAV and Microsoft Defender scans, graded reports, runtime protection</td><td><a href="{{root}}docs/security.html">Security scanning</a></td></tr>
+      <tr><td>Optimizer</td><td>Memory limit for the container VM, recommendations, automatic clean-ups</td><td><a href="{{root}}docs/optimizer.html">Optimizer</a></td></tr>
+      <tr><td>Projects</td><td>Detect your stack, build after you stop editing, deploy, health check, roll back</td><td><a href="{{root}}docs/projects.html">Projects</a></td></tr>
+      <tr><td>Kubernetes and WSL</td><td>One-click local k3s cluster, kubectl views; distribution management and snapshots</td><td><a href="{{root}}docs/kubernetes.html">Kubernetes</a>, <a href="{{root}}docs/wsl.html">WSL</a></td></tr>
+      <tr><td>AI and export</td><td>Microsoft-only AI assistant with guardrails; metrics, logs and traces export</td><td><a href="{{root}}docs/ai.html">AI</a>, <a href="{{root}}docs/observability.html">Observability</a></td></tr>
+    </table>
+
+    <h2>Conventions in these docs</h2>
+    <ul>
+      <li><b>Bold</b> text is a button, tab or menu entry you can see in the app.</li>
+      <li><code>Code</code> is something you type or a file name.</li>
+      <li>Click any screenshot to enlarge it.</li>
+      <li>Use the search box above the sidebar to find a page by topic.</li>
+    </ul>
+    <div class="callout note"><b>Which version?</b><p>These docs describe the latest version. Features added in a release are listed in the <a href="{{root}}changelog.html">changelog</a>; requirements per version are on the <a href="{{root}}downloads.html">Download</a> page.</p></div>
   </article>
 </div>

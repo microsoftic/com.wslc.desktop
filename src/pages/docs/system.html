@@ -1,0 +1,38 @@
+<!-- title: System, events and service | desc: System information, live WSLC events and the engine service page (start, pause, resume, restart, stop) in WSL Desktop. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>System, events and service</h1><p class="sub">Information about the runtime and control of the engine.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <h2>System</h2>
+    <figure class="shot"><img src="{{root}}assets/img/docs/system.jpg" alt="System page" width="1440" height="900" data-lightbox><figcaption>System: live host charts and runtime cards.</figcaption></figure>
+    <p>Live host gauges and charts (CPU, memory, network) plus cards for the runtime: WSL version and kernel, WSLC version and path, the Windows build, Direct3D and DXCore, the WSLC session manager and the WSLC settings file.</p>
+    <ul>
+      <li><b>Open settings file</b> opens <code>%LOCALAPPDATA%\wslc\settings.yaml</code>, where WSLC keeps VM memory, CPU count and storage settings. The <a href="{{root}}docs/optimizer.html">Optimizer</a> can edit the memory and CPU values for you.</li>
+      <li><b>Install / repair WSL &amp; WSLC</b> re-runs the setup that installs WSL and the container runtime when something is missing or broken.</li>
+    </ul>
+
+    <h2>Events</h2>
+    
+    <ol class="steps">
+      <li><b>Start</b><p>Choose <b>Start</b> at the top right to stream live events (containers starting and stopping, images pulled, networks and volumes created).</p></li>
+      <li><b>Read</b><p>New events appear at the bottom as they happen.</p></li>
+      <li><b>Stop or Clear</b><p><b>Stop</b> ends the stream; <b>Clear</b> empties the screen.</p></li>
+    </ol>
+
+    <h2>Service</h2>
+    <figure class="shot"><img src="{{root}}assets/img/docs/service.jpg" alt="Service page" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Service: control the WSLC engine and the WSL virtual machine.</figcaption></figure>
+    <h3>WSLC engine</h3>
+    <p>Shows the engine status, the number of running containers and the active session.</p>
+    <table class="ref">
+      <tr><th>Button</th><th>What it does</th></tr>
+      <tr><td>Start</td><td>Starts the engine (it also starts by itself the first time you use a container)</td></tr>
+      <tr><td>Pause</td><td>WSLC has no native pause: this stops the running containers and remembers which ones were running</td></tr>
+      <tr><td>Resume</td><td>Starts exactly the containers that Pause stopped</td></tr>
+      <tr><td>Restart</td><td>After a confirmation, stops the running containers and starts them again</td></tr>
+      <tr><td>Stop</td><td>After a confirmation, stops all running containers; the engine then sleeps</td></tr>
+    </table>
+    <div class="callout note"><b>The engine sleeps when nothing runs</b><p>About 30 seconds after the last container stops, the WSLC session (a lightweight VM) is released and its memory returns to Windows. WSL Desktop does not wake it for its background checks.</p></div>
+    <h3>WSL virtual machine</h3>
+    <p><b>Shut down WSL</b> is the same as <code>wsl --shutdown</code>. Use it to free memory or to apply changes made in <a href="{{root}}docs/wsl.html">VM settings</a>. It stops every distribution, so it asks for confirmation.</p>
+  </article>
+</div>

@@ -1,15 +1,43 @@
-<!-- title: Updates | desc: How WSL Desktop updates itself: channels, the public release feed and verification. -->
-<div class="page-head"><div class="wrap"><h1>Updates</h1></div></div>
+<!-- title: Updates and versions | desc: How WSL Desktop updates itself, the stable, gamma, alpha and beta channels, the About page and the version history. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Updates and versions</h1><p class="sub">Stay current, or try what is coming next.</p></div></div>
 <div class="wrap doc">
   {{> docsnav}}
   <article>
-    <h2>Channels</h2>
-    <table><tr><th>Channel</th><th>Source</th><th>For</th></tr>
-    <tr><td>Stable</td><td>Public releases of this repository</td><td>Everyone (default)</td></tr>
-    <tr><td>Beta / Alpha</td><td>Distributed separately to testers</td><td>Early access</td></tr></table>
-    <h2>How it works</h2>
-    <ol><li>The app checks the stable feed shortly after start (switchable in About &rarr; Updates).</li><li>If a newer version exists it shows the notes; you choose to download.</li><li>The installer is verified against the release's signed update metadata, then installed on quit or on demand.</li></ol>
-    <p>No account or token is needed for stable updates.</p>
-    <h2>Releases</h2><p>Each stable release is a Git tag <code>vX.Y.Z</code> with the installers (x64 and ARM64), blockmaps, the updater manifest <code>latest.yml</code> and <code>SHA256SUMS.txt</code>. See <a href="{{root}}changelog.html">changelog</a>.</p>
+    <p class="lead">WSL Desktop updates itself from the public releases of this site's repository. No account or token is needed. You always see the release notes before you download.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/about.jpg" alt="About page with update manager" width="1440" height="900" data-lightbox><figcaption>About: version, channel, the update manager and the version history.</figcaption></figure>
+
+    <h2>Release channels</h2>
+    <table class="ref">
+      <tr><th>Channel</th><th>Built from</th><th>Version looks like</th><th>For</th></tr>
+      <tr><td>Stable</td><td><code>main</code></td><td><code>1.2.0</code></td><td>Everyone (default)</td></tr>
+      <tr><td>Gamma</td><td><code>qa</code></td><td><code>1.2.0-gamma.1</code></td><td>Release candidates, the closest to the next stable</td></tr>
+      <tr><td>Alpha</td><td><code>test</code></td><td><code>1.2.0-alpha.1</code></td><td>Early testing</td></tr>
+      <tr><td>Beta</td><td><code>dev</code></td><td><code>1.2.0-beta.1</code></td><td>The newest development builds</td></tr>
+    </table>
+    <p>Pre-releases (gamma, alpha, beta) are under development: they can change without notice and are not for production. They are listed separately on the <a href="{{root}}downloads.html">Download</a> page and in the <a href="{{root}}changelog.html">changelog</a>. Versions follow semantic versioning: a breaking change raises the major number, a new feature the minor number and a fix the patch number.</p>
+
+    <h2>Check for updates</h2>
+    <ol class="steps">
+      <li><b>Open About</b><p>At the bottom of the sidebar. <b>Version</b> shows the app version and its channel; <b>Build</b> shows the commit and time it was built.</p></li>
+      <li><b>Choose Check for updates</b><p>The status reads <i>You are up to date</i>, or <i>Update available: vX.Y.Z</i> with the notes.</p></li>
+      <li><b>Download</b><p>Choose <b>Download vX.Y.Z</b>; a progress bar shows the download. The installer is verified against the release's update metadata.</p></li>
+      <li><b>Restart &amp; install</b><p>When ready, choose <b>Restart &amp; install</b>. The app closes, updates and starts again. If you wait, it installs when you quit.</p></li>
+    </ol>
+    <div class="callout note"><b>Automatic checks</b><p>With <b>Check for updates automatically</b> on (default), the app checks shortly after it starts and then every six hours. It never installs without you choosing.</p></div>
+    <p>Updates work in the installed app only; a development build reports <i>Updates are only available in the installed app</i>.</p>
+
+    <h2>Switch channel</h2>
+    <p>Use <b>Update channel</b> in the Updates section: <b>Stable</b>, <b>Gamma (from qa)</b>, <b>Alpha (from test)</b> or <b>Beta (from dev)</b>. The next check looks in that channel. The app never offers an older or equal version, so moving from a pre-release back to stable waits until stable passes your version, or you can install the stable build by hand from the Download page.</p>
+
+    <h2>Version history and older versions</h2>
+    <p>The <b>Version history</b> section lists every release published on the website. Filter by channel and choose <b>Download</b> for any version, or open <b>Release notes</b> and <b>All downloads</b> on the site. On the website the Download page has a version picker with the requirements for each version.</p>
+
+    <h2>Verify a download</h2>
+<pre><code>Get-FileHash .\WSL-Desktop-Setup-X.Y.Z.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\WSL-Desktop-Setup-X.Y.Z.exe</code></pre>
+    <p>Compare the hash with <code>SHA256SUMS.txt</code> on the release. Every release also contains the update manifest (<code>latest.yml</code> for stable, <code>beta.yml</code>, <code>alpha.yml</code> or <code>gamma.yml</code>) and block maps for fast differential updates.</p>
+
+    <h2>Roll back</h2>
+    <p>Download an older version from the version history and install it over the current one. Your settings and data are kept.</p>
   </article>
 </div>

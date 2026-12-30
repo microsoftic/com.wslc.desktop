@@ -1,17 +1,64 @@
-<!-- title: AI assistant | desc: Providers, privacy, guardrails and chat history of the WSL Desktop AI assistant. -->
-<div class="page-head"><div class="wrap"><h1>AI assistant</h1></div></div>
+<!-- title: AI assistant | desc: Use the Microsoft-only AI assistant in WSL Desktop: providers, signing in, what it can see, running suggested commands safely, guardrails and chat history. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>AI assistant</h1><p class="sub">Ask your environment, with confirmation before anything runs.</p></div></div>
 <div class="wrap doc">
   {{> docsnav}}
   <article>
-    <h2>Providers</h2>
-    <table><tr><th>Provider</th><th>Notes</th></tr>
-    <tr><td>Microsoft Copilot (M365)</td><td>Needs a Microsoft 365 Copilot licence and tenant consent</td></tr>
-    <tr><td>GitHub Copilot</td><td>GitHub Models; sign in with GitHub or auto-connect</td></tr>
-    <tr><td>Azure OpenAI / Foundry</td><td>Deployment URL and key</td></tr>
-    <tr><td>Foundry Local</td><td>On-device, nothing leaves the PC</td></tr></table>
-    <p>Users may also opt in to a custom OpenAI-compatible endpoint.</p>
-    <h2>Privacy</h2><p>With cloud providers a snapshot of your environment (page text, containers, stats, logs when asked) is sent to the provider. Use Foundry Local for sensitive environments. Keys are encrypted with Windows DPAPI.</p>
-    <h2>Safety</h2><p>Suggested <code>wslc</code>, <code>kubectl</code> and <code>wsl</code> commands always need your confirmation. Guardrails support read-only mode, allowed tools, blocked patterns and secret redaction.</p>
-    <h2>Chat history</h2><p>Conversations are saved locally (last 50). Use <b>History</b> to reopen, continue or delete them and <b>New</b> for a fresh chat.</p>
+    <p class="lead">The assistant knows what is on your PC (containers, stats, images, Kubernetes, WSL and the page you are on), explains problems, suggests optimisations and proposes commands that you run with one click. It uses Microsoft AI products only.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/ai.jpg" alt="AI assistant page" width="1440" height="900" data-lightbox><figcaption>The AI assistant with quick actions, provider selector and monitoring switch.</figcaption></figure>
+
+    <h2>Open it</h2>
+    <ul>
+      <li><b>AI Assistant</b> in the sidebar of every mode.</li>
+      <li>The round sparkle button at the bottom right of any page opens the AI drawer beside the page.</li>
+      <li><b>Ask AI</b> in a page header asks about the current page; logs, builds and inspect dialogs have <b>Explain with AI</b>; alerts have <b>Ask AI</b>.</li>
+    </ul>
+
+    <h2>Choose a provider and sign in</h2>
+    <table class="ref">
+      <tr><th>Provider</th><th>How to connect</th></tr>
+      <tr><td>Microsoft Copilot (default)</td><td>Connects through GitHub Copilot / GitHub Models (the <b>Connect Microsoft</b> and <b>Use GitHub Copilot</b> buttons on the assistant page do this). On first start the app tries <b>auto-connect</b> from <code>GITHUB_TOKEN</code>, <code>gh auth token</code>, Git Credential Manager or the Copilot CLI. Or choose <b>Sign in with GitHub</b>: a code is copied for you to approve in the browser, like VS Code, and the models your Copilot plan includes are loaded and the best one is chosen</td></tr>
+      <tr><td>GitHub Copilot CLI</td><td><b>Sign in to Copilot (CLI)</b> runs <code>copilot login</code>. Needs the Copilot CLI; no token is stored</td></tr>
+      <tr><td>Microsoft Azure OpenAI / Foundry</td><td>Paste the deployment's chat-completions URL and API key</td></tr>
+      <tr><td>Microsoft Foundry Local</td><td>Runs on your PC and needs no sign-in. <b>Install Foundry Local</b> (via winget); the model (<code>phi-3.5-mini</code> by default) downloads on first use. Nothing leaves your PC</td></tr>
+    </table>
+    <ol class="steps">
+      <li><b>Open Settings &rarr; AI assistant</b><p>Or choose <b>AI settings</b> on the assistant page.</p></li>
+      <li><b>Pick the provider</b><p>The form shows the fields it needs.</p></li>
+      <li><b>Connect</b><p>Follow the button for that provider; the status line shows <b>connected</b> and the model.</p></li>
+      <li><b>Pick a model</b><p>Models are listed automatically and kept in sync with your account. Choose another from the drop-down any time.</p></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/settings-more.jpg" alt="AI and guardrail settings" width="1440" height="900" loading="lazy" data-lightbox><figcaption>AI provider, guardrails and system prompt in Settings.</figcaption></figure>
+    <div class="callout note"><b>Microsoft products only</b><p>No third-party AI service is used. The only non-Microsoft option is an opt-in <b>Custom</b> OpenAI-compatible endpoint that you provide yourself.</p></div>
+
+    <h2>Ask a question</h2>
+    <ol class="steps">
+      <li><b>Type or pick a quick action</b><p>Quick actions include <b>Health check</b>, <b>Optimise resources</b>, <b>Clean up</b>, <b>Security review</b> and <b>WSL tuning</b>.</p></li>
+      <li><b>Read the answer</b><p>Replies are formatted with headings, lists and code.</p></li>
+      <li><b>Run suggested commands</b><p>A reply can contain <code>wslc</code>, <code>kubectl</code> or <code>wsl</code> command blocks. Each line has a <b>Run</b> button and <b>always asks for confirmation</b>; the output is added to the conversation.</p></li>
+      <li><b>Keep going</b><p>Ask follow-ups. <b>Stop</b> cancels a long answer; <b>New chat</b> starts clean.</p></li>
+    </ol>
+
+    <h2>What the assistant sees</h2>
+    <p>A snapshot of the current page (title and visible text), containers, live statistics, images, volume and network names, Kubernetes pods and warnings, compose projects, recent builds, WSL distributions and host usage. When you ask from a container page it also receives that container's recent logs and inspect data.</p>
+    <div class="callout warn"><b>Privacy</b><p>With Microsoft Copilot or Azure the snapshot is sent to that provider. Use Foundry Local for sensitive environments. Turn on <b>Redact secrets and tokens</b> in the guardrails, and your keys stay encrypted with Windows DPAPI on this PC.</p></div>
+
+    <h2>Guardrails and system prompt</h2>
+    <p>In <b>Settings &rarr; AI guardrails &amp; system prompt</b>:</p>
+    <table class="ref">
+      <tr><th>Setting</th><th>Effect</th></tr>
+      <tr><td>Custom system prompt</td><td>Your instructions, for example "answer in short bullet points". <b>Add to the built-in prompt</b> or <b>Replace</b> it</td></tr>
+      <tr><td>Read-only mode</td><td>The assistant may only run inspection commands</td></tr>
+      <tr><td>Ask me before running any AI command</td><td>Confirmation before every run</td></tr>
+      <tr><td>Redact secrets and tokens</td><td>Removes them from the context sent to the model</td></tr>
+      <tr><td>Allowed tools</td><td>Choose among <code>wslc</code>, <code>kubectl</code> and <code>wsl</code></td></tr>
+      <tr><td>Max context size</td><td>Caps the snapshot, 2 000 to 60 000 characters</td></tr>
+      <tr><td>Blocked command patterns</td><td>One per line (text or regular expression); matching commands are refused. <b>Reset blocked list</b> restores the defaults (destructive commands such as <code>rm -rf /</code>, <code>system prune</code> and namespace deletion)</td></tr>
+    </table>
+
+    <h2>History</h2>
+    <p>Conversations are saved automatically, per chat, on this PC (the last 50). <b>History</b> lists them: click one to reopen and continue it, use the cross to delete one, or <b>Delete all</b>. <b>New chat</b> starts a fresh one.</p>
+
+    <h2>AI monitoring</h2>
+    <p>The <b>AI monitoring</b> checkbox runs a silent health check on the alert interval (set in <b>Settings &rarr; Alerts &amp; monitoring</b>) and raises an <a href="{{root}}docs/alerts.html">alert</a> only when it finds a problem. It never adds messages to your chat, and it reads cached lists while no containers run, so it does not wake the container VM.</p>
   </article>
 </div>

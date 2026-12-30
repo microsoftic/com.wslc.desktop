@@ -1,0 +1,36 @@
+<!-- title: Registry | desc: Use a private local registry and log in to Docker Hub, GitHub, Azure, AWS, Google, Quay or your own registry from WSL Desktop. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Registry</h1><p class="sub">Store images privately and sign in to online registries.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">The Registry page has two parts: a private registry that runs on this PC, and a list of online registries you sign in to so you can pull and push private images.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/registry.jpg" alt="Registry page" width="1440" height="900" data-lightbox><figcaption>The local registry and online registries.</figcaption></figure>
+
+    <h2>The local registry</h2>
+    <p>A private, Docker-compatible registry (<code>registry:2</code>) at <code>localhost:5000</code>. Its data persists in the <code>wslc-registry-data</code> volume.</p>
+    <ol class="steps">
+      <li><b>Create it</b><p>Choose <b>Create local registry</b>. The app pulls <code>registry:2</code> and starts it on port 5000. Later the page offers <b>Start</b>, <b>Stop</b> and <b>Remove</b> (images are kept in the volume).</p></li>
+      <li><b>Push an image</b><p>Choose <b>Push an image</b>, pick an image and optionally a name in the registry. The app tags it <code>localhost:5000/name:tag</code> and pushes it.</p></li>
+      <li><b>Use it</b><p>The page lists repositories and tags; <b>Pull</b> fetches one. From a terminal use the full name, for example <code>wslc run localhost:5000/api:1.2</code>.</p></li>
+    </ol>
+
+    <h2>Online registries</h2>
+    <ol class="steps">
+      <li><b>Add registry</b><p>Choose <b>Add registry</b> and pick the provider. The server is filled in for Docker Hub, GitHub, Quay and Microsoft; enter it for Azure, AWS, Google and custom registries.</p></li>
+      <li><b>Log in</b><p>Choose <b>Log in</b> on its row and enter the user name and password or access token. The credential is stored by WSLC in the Windows credential store.</p></li>
+      <li><b>Pull and push</b><p>Private images now work in <b>Pull image</b>, <b>Run container</b> and <b>Push</b>.</p></li>
+      <li><b>Log out or remove</b><p><b>Log out</b> signs out; <b>Remove</b> deletes the entry from the list.</p></li>
+    </ol>
+    <table class="ref">
+      <tr><th>Provider</th><th>User name</th><th>Password</th></tr>
+      <tr><td>Docker Hub</td><td>Your Docker Hub user</td><td>An access token from hub.docker.com</td></tr>
+      <tr><td>GitHub (ghcr.io)</td><td>GitHub user</td><td>A personal access token with <code>read:packages</code> / <code>write:packages</code></td></tr>
+      <tr><td>Azure Container Registry</td><td>Registry name or token name</td><td>Registry password or token; server like <code>myregistry.azurecr.io</code></td></tr>
+      <tr><td>Amazon ECR</td><td><code>AWS</code></td><td>Output of <code>aws ecr get-login-password</code></td></tr>
+      <tr><td>Google Artifact Registry</td><td><code>_json_key</code></td><td>The service account key JSON</td></tr>
+      <tr><td>Quay.io</td><td>Quay user</td><td>Encrypted password or robot token</td></tr>
+      <tr><td>Microsoft Artifact Registry</td><td colspan="2">Public, pull only. No login needed</td></tr>
+    </table>
+    <div class="callout tip"><b>Use tokens, not passwords</b><p>Prefer tokens with the smallest permission that works, and rotate them. Anything you type here is handed to <code>wslc login</code>.</p></div>
+  </article>
+</div>

@@ -1,0 +1,92 @@
+<!-- title: Security scanning | desc: Scan images, containers, volumes and WSL distributions with Trivy, ClamAV and Microsoft Defender, read graded reports, and protect running containers. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Security scanning</h1><p class="sub">Know what is inside your images and containers, and watch them while they run.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">WSL Desktop combines three scanners and turns their results into one graded report per target. Scanners run as WSLC containers, so there is nothing to install.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/security.jpg" alt="Security overview" width="1440" height="900" data-lightbox><figcaption>The Security page: posture grade, Microsoft Defender, runtime protection and recent reports.</figcaption></figure>
+
+    <h2>What does what</h2>
+    <table class="ref">
+      <tr><th>Scanner</th><th>Looks for</th><th>Used on</th></tr>
+      <tr><td>Trivy</td><td>Known vulnerabilities (CVEs) in operating system and language packages, and secrets baked into files</td><td>Images, and the image of a container</td></tr>
+      <tr><td>Microsoft Defender</td><td>Malware in the exported files on Windows</td><td>Images, containers, folders, and new files in running containers</td></tr>
+      <tr><td>ClamAV</td><td>Malware signatures</td><td>Containers, volumes, WSL distributions</td></tr>
+      <tr><td>Configuration checks</td><td>Runs as root, secrets in environment variables, risky exposed ports, no health check, unpinned tag, large or old images, no labels</td><td>Images</td></tr>
+    </table>
+    <p>Microsoft Defender cannot look inside Linux file systems, so the app exports the files and scans them on Windows, and for running containers it uses the runtime protection described below.</p>
+
+    <h2>Scan something</h2>
+    <h3>From a list</h3>
+    <p>Choose <b>Scan</b> on a row of Images, Containers or Volumes, or <b>Run full scan</b> on an image's Security tab, or <b>Scan this container</b> on a container's Protection tab.</p>
+    <h3>From the Security page</h3>
+    <ol class="steps">
+      <li><b>Open Security</b><p>Containers mode &rarr; <b>Security</b> (also in the WSL mode).</p></li>
+      <li><b>Pick the type</b><p>In <b>Scan something</b> choose Image, Container, Volume or WSL distro.</p></li>
+      <li><b>Pick the target and Scan</b><p>A progress card shows the current step and any queue. Scans run one at a time so memory stays small.</p></li>
+      <li><b>Open the report</b><p>When done, the target shows a grade; click it, or find it under <b>All reports</b>.</p></li>
+    </ol>
+    <p>The first scan downloads the scanner images and databases, so it takes longer. <b>Scan a folder</b> (top right) scans any Windows folder with Defender.</p>
+
+    <h2>Automatic scans</h2>
+    <ul>
+      <li>An image you <b>build on this PC</b> is scanned automatically within about 30 seconds (see <a href="{{root}}docs/builds.html">Builds</a> and <a href="{{root}}docs/projects.html">Projects</a>).</li>
+      <li>An image you <b>pull from a registry</b> is not scanned automatically: that would start the VM and use memory. Its row links to the publisher's page and report, and you can scan it on this PC with one click.</li>
+      <li>Turn automatic scans off in <b>Protection settings</b>.</li>
+    </ul>
+
+    <h2>Read a report</h2>
+    <p>Every scan is saved as a report. Click a grade anywhere to open it.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/scan-report.jpg" alt="Scan report" width="1440" height="900" loading="lazy" data-lightbox><figcaption>A scan report with grade, scanner verdicts, counts and what was checked.</figcaption></figure>
+    <table class="ref">
+      <tr><th>Part</th><th>Meaning</th></tr>
+      <tr><td>Grade and score</td><td>A to F and a score out of 100. A is 90 or more, B 75, C 60, D 40, F below. The score is 100 minus the findings (see below)</td></tr>
+      <tr><td>Verdict chips</td><td>Defender, ClamAV and Trivy results at a glance</td></tr>
+      <tr><td>Counts</td><td>Critical, high, medium and low vulnerabilities, how many have a fix, secrets and configuration issues</td></tr>
+      <tr><td>What was checked</td><td>Each step with timing and a note, so you can see exactly what ran</td></tr>
+      <tr><td>Threats and malware</td><td>Files reported by Defender or ClamAV</td></tr>
+      <tr><td>Secrets, configuration findings</td><td>Each with a severity and how to fix it</td></tr>
+      <tr><td>Most affected packages</td><td>Packages with the most vulnerabilities and whether a fixed version exists</td></tr>
+      <tr><td>Vulnerabilities</td><td>A table with severity, CVE link, package, installed and fixed versions. Filter by severity, text, or <b>Fix available only</b></td></tr>
+    </table>
+    <p>Buttons: <b>Scan again</b>, <b>Export JSON</b> (a copy for tickets and audits) and <b>Delete</b>.</p>
+    <h3>How the score is computed</h3>
+    <p>Start at 100. Subtract 25 per critical vulnerability (up to 60), 8 per high (up to 25), 2 per medium (up to 10), 0.5 per low (up to 5), 10 per secret (up to 20) and 0.5 to 10 per configuration finding. A threat found by Defender or ClamAV caps the score at 15.</p>
+    <div class="callout tip"><b>Fix the cheapest points first</b><p>Look at <b>Have a fix</b> and <b>Most affected packages</b>: updating the base image or a few packages usually removes most findings.</p></div>
+
+    <h2>The Security overview</h2>
+    <ul>
+      <li><b>Posture grade</b>: the average of the latest report of every scanned target, with totals and a severity bar.</li>
+      <li><b>Microsoft Defender</b>: real-time protection state, signature version and age (<b>Update signatures</b> refreshes them), and recent detections.</li>
+      <li><b>Needs attention</b>: the five worst targets; click to open.</li>
+      <li><b>All reports</b>: every scan with its time, grade and duration. <b>Clear reports</b> deletes them all.</li>
+    </ul>
+
+    <h2>Runtime protection</h2>
+    <p>Defender cannot see inside Linux containers, so WSL Desktop watches them for it.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/container-protect.jpg" alt="Runtime protection for one container" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Runtime protection on a container's Protection tab.</figcaption></figure>
+    <ol class="steps">
+      <li><b>Every 30 seconds</b><p>For each running container the app lists files that are new or changed since the last check.</p></li>
+      <li><b>Copy out</b><p>Those files are copied to a protected temporary folder on Windows.</p></li>
+      <li><b>Scan with Defender</b><p>Microsoft Defender scans the folder. Defender's real-time protection also blocks a malicious file the moment it lands, which counts as a threat.</p></li>
+      <li><b>Report and clean up</b><p>Threats raise an alert and a report; the copies are deleted. Optionally the file is also deleted from the container.</p></li>
+    </ol>
+    <p>Each container card shows files scanned, threats, blocks and recent events. <b>Check last hour</b> scans files changed in the last hour right now.</p>
+    <div class="callout warn"><b>Limits</b><p>Images without a shell (such as <code>scratch</code>) cannot be listed from inside and are shown as unsupported. Files larger than 30 MB, logs and temporary files are skipped.</p></div>
+
+    <h2>Protection settings</h2>
+    <table class="ref">
+      <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+      <tr><td>Scan images built on this PC automatically</td><td>On</td><td>Scans local builds shortly after they appear</td></tr>
+      <tr><td>Runtime protection for running containers</td><td>On</td><td>The 30-second file watch described above</td></tr>
+      <tr><td>Delete files Defender flags from the container</td><td>Off</td><td>Threats are removed from the container, not only reported</td></tr>
+      <tr><td>Raise an alert for critical findings and threats</td><td>On</td><td>Alerts in the bell and pop-ups</td></tr>
+    </table>
+
+    <h2>Memory and disk used</h2>
+    <p>Trivy is limited to 2.5 GB and ClamAV to 2 GB so the container VM stays small, and a scan needs about 3 GB of free disk for the export, which is deleted afterwards. A very large image may fail with an out-of-memory message; scan a smaller one or free memory.</p>
+
+    <h2>Where reports are stored</h2>
+    <p>On your PC in <code>%LOCALAPPDATA%\WSLC-Desktop\scans</code>. Nothing is uploaded. Uninstalling with <b>Settings and data</b> removes them.</p>
+  </article>
+</div>

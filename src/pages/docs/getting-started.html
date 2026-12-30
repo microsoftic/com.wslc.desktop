@@ -1,12 +1,54 @@
-<!-- title: Getting started | desc: Install WSL Desktop, run the first-run check and learn the four modes. -->
-<div class="page-head"><div class="wrap"><h1>Getting started</h1></div></div>
+<!-- title: First run and tour | desc: What happens the first time you start WSL Desktop, the four modes, the sidebar and header, and how to run your first container. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>First run and tour</h1><p class="sub">Your first five minutes with WSL Desktop.</p></div></div>
 <div class="wrap doc">
   {{> docsnav}}
   <article>
-    <h2>Requirements</h2><ul><li>Windows 10 22H2 or Windows 11, x64 or ARM64</li><li>Virtualization enabled, 8 GB RAM recommended</li><li>WSL and WSLC (installed by the first-run check if missing)</li></ul>
-    <h2>Install</h2><p>Follow the <a href="{{root}}install.html">installation guide</a>.</p>
+    <h2>The first-run check</h2>
+    <p>The first time you open the app it checks what is installed and offers to fix anything missing. Each row shows a status and, when needed, a button.</p>
+    <table class="ref">
+      <tr><th>Check</th><th>What it means</th></tr>
+      <tr><td>Windows</td><td>Windows 10 (build 19044 or newer) or Windows 11, with the architecture shown.</td></tr>
+      <tr><td>Hardware virtualization</td><td>Must be enabled in BIOS/UEFI (Intel VT-x or AMD-V). If it cannot be detected you can continue when WSL works.</td></tr>
+      <tr><td>Memory and disk</td><td>4 GB RAM and 10 GB free on the system drive are recommended.</td></tr>
+      <tr><td>WSL and WSLC</td><td>Both must be present. <b>Install / repair</b> enables WSL and installs the WSLC runtime.</td></tr>
+      <tr><td>kubectl <small>(optional)</small></td><td>Only needed for the Kubernetes mode. <b>Install kubectl</b> downloads it.</td></tr>
+      <tr><td>Microsoft 365 Copilot <small>(optional)</small></td><td>Only for the AI assistant. <b>Connect</b> signs in with your Microsoft work account.</td></tr>
+    </table>
+    <p>Each row shows <b>ready</b>, <b>action needed</b> or <b>not set up</b> (for optional items). Fix what you need, choose <b>Re-check</b>, then <b>Get started</b> (it says <b>Continue anyway</b> while WSL or WSLC is still missing). You can run the check again any time from <b>Settings &rarr; General &rarr; Run the first-time setup check again</b>.</p>
+
     <h2>The four modes</h2>
-    <table><tr><th>Mode</th><th>Use it for</th></tr><tr><td>Home</td><td>Overview of everything and live usage</td></tr><tr><td>Containers</td><td>WSLC containers, images, builds, compose, volumes, networks, registry, security</td></tr><tr><td>Kubernetes</td><td>kubectl views and the local k3s cluster</td></tr><tr><td>WSL</td><td>Distributions, terminals, <code>.wslconfig</code></td></tr></table>
-    <h2>Sessions</h2><p>WSLC has separate user and administrator sessions. The app uses your user session; if started elevated, a dropdown lets you switch.</p>
+    <p>The switch at the top of the sidebar changes what the sidebar below it shows.</p>
+    <table class="ref">
+      <tr><th>Mode</th><th>Sidebar pages</th></tr>
+      <tr><td>Home</td><td>Overview, AI Assistant</td></tr>
+      <tr><td>Containers</td><td>Containers, Projects, Images, Builds, Compose, Volumes, Networks, Resource usage, Events, Registry, System, Security, Optimizer, Service, AI Assistant</td></tr>
+      <tr><td>Kubernetes</td><td>Pods, Deployments, Services, Nodes, Namespaces, Cluster, Usage, AI Assistant</td></tr>
+      <tr><td>WSL</td><td>Distributions, Install, Snapshots, VM settings, System, Security, Service, AI Assistant</td></tr>
+    </table>
+    <p><b>Settings</b> and <b>About</b> are always at the bottom. The &#9776; button collapses the sidebar to icons.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/containers.jpg" alt="Containers page with the sidebar" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The Containers mode: the page list on the left, the page title and actions at the top.</figcaption></figure>
+
+    <h2>The header and footer</h2>
+    <ul>
+      <li><b>Page title and actions</b> on the left of the header: the buttons that act on the current page (for example <b>Run container</b>).</li>
+      <li><b>Bell</b>: the alert centre. See <a href="{{root}}docs/alerts.html">Alerts</a>.</li>
+      <li><b>Ask AI</b>: opens the assistant with the current page as context. See <a href="{{root}}docs/ai.html">AI assistant</a>.</li>
+      <li><b>Footer</b>: live host CPU and memory, the WSL VM memory and a summary of running containers.</li>
+      <li>The round <b>sparkle</b> button bottom right opens the AI drawer from any page.</li>
+    </ul>
+
+    <h2>Run your first container</h2>
+    <ol class="steps">
+      <li><b>Open Containers</b><p>Choose the <b>Containers</b> mode, then <b>Containers</b> in the sidebar.</p></li>
+      <li><b>Choose Run container</b><p>The button is at the top right. A dialog opens in the centre.</p></li>
+      <li><b>Fill in the image</b><p>Type an image such as <code>nginx:alpine</code>. Add a port like <code>8080:80</code> to reach it from Windows at <code>http://localhost:8080</code>. Everything else is optional.</p></li>
+      <li><b>Run</b><p>A progress panel docks at the bottom: it pulls the image if needed and starts the container. When it finishes, the container appears in the list as <b>running</b>.</p></li>
+      <li><b>Open it</b><p>Click the container name to see its overview, logs, terminal and files. The ports in the list are links.</p></li>
+    </ol>
+    <div class="callout tip"><b>Dialogs and panels</b><p>Short questions (confirm a delete, fill a form) open a dialog in the centre and the rest of the app is locked until you answer; press <kbd>Esc</kbd> to cancel. Long operations show a progress panel at the bottom that does not block the page.</p></div>
+
+    <h2>Sessions (administrator mode)</h2>
+    <p>WSLC keeps one session for your user and another for elevated (administrator) programs, so containers started in one are invisible in the other. The app uses your user session. If you start the app elevated, a <b>session picker</b> appears in the header so you can switch; your choice is remembered.</p>
+    <p>Continue with <a href="{{root}}docs/containers.html">Containers</a>.</p>
   </article>
 </div>

@@ -1,0 +1,36 @@
+<!-- title: Compose | desc: Deploy docker-compose.yml files on WSL Desktop: services, networks, volumes, build, environment files, ports, health checks and depends_on. Up, restart, logs and down. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Compose</h1><p class="sub">Run multi-container applications from a compose file.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">WSL Desktop reads <code>docker-compose.yml</code> files and translates them into WSLC commands, so existing compose projects run without a Docker installation.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/compose.jpg" alt="Compose projects page" width="1440" height="900" data-lightbox><figcaption>The Compose page lists deployed projects.</figcaption></figure>
+
+    <h2>What is supported</h2>
+    <div class="tag-list"><span>services</span><span>networks</span><span>volumes</span><span>build</span><span>env_file / environment</span><span>ports</span><span>healthcheck</span><span>depends_on</span><span>restart</span><span>command / entrypoint</span><span>working_dir / user / hostname</span></div>
+    <p>Dependencies are respected: a service that <code>depends_on</code> another with a health check waits until it is healthy.</p>
+
+    <h2>Deploy a compose file</h2>
+    <ol class="steps">
+      <li><b>Choose Deploy compose file</b><p>Top right of the Compose page.</p></li>
+      <li><b>Select the file</b><p><b>Browse</b> to your <code>docker-compose.yml</code>.</p></li>
+      <li><b>Project name</b><p>Leave blank to use the folder name. Containers are named <code>project-service-1</code> (a service with several replicas gets 2, 3, ...).</p></li>
+      <li><b>Options</b><p><b>Build images</b> builds services that have a <code>build</code> section; <b>Pull latest images</b> refreshes the others first.</p></li>
+      <li><b>Deploy</b><p>A progress dialog shows each step. The project then appears in the list.</p></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/compose-deploy.jpg" alt="Deploy compose file dialog" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The Deploy compose file dialog.</figcaption></figure>
+
+    <h2>Manage a project</h2>
+    <p>Click a project to open its page: the services and their state, a YAML editor, and the resolved file.</p>
+    <table class="ref">
+      <tr><th>Action</th><th>What it does</th></tr>
+      <tr><td>Up</td><td>Create and start the services (again) from the current file</td></tr>
+      <tr><td>Restart</td><td>Remove the project's containers and create them again from the file (volumes are kept)</td></tr>
+      <tr><td>Logs</td><td>Live logs of all services, merged</td></tr>
+      <tr><td>Down</td><td>Opens a dialog with <b>Stop &amp; remove</b>: stops and removes the containers and networks. Tick <b>Also remove volumes</b> only if you want to delete the data (it cannot be undone)</td></tr>
+      <tr><td>Editor</td><td>Change the YAML, validate it and save, then run <b>Up</b> to apply</td></tr>
+    </table>
+    <div class="callout warn"><b>Removing volumes deletes data</b><p><b>Down</b> keeps named volumes unless you tick the option. With it, databases and uploads stored in those volumes are gone.</p></div>
+    <p>Compose projects are labelled, so their containers also show up on the <a href="{{root}}docs/containers.html">Containers</a> page.</p>
+  </article>
+</div>

@@ -1,0 +1,37 @@
+<!-- title: Builds | desc: Build images from a Dockerfile in WSL Desktop with live logs, step timing, resource samples and an optional container started after the build. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Builds</h1><p class="sub">Build an image from a Dockerfile and watch it happen.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">The Builds page keeps a history of every image build with its status, duration and logs. Each build has its own page with live output, steps and resource use.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/builds.jpg" alt="Builds page" width="1440" height="900" data-lightbox><figcaption>The Builds page lists every build.</figcaption></figure>
+
+    <h2>Start a build</h2>
+    <ol class="steps">
+      <li><b>Choose New build</b><p>On the Builds page (or <b>Build</b> on the Images page).</p></li>
+      <li><b>Pick the build context</b><p>Choose <b>Browse</b> and select the folder that contains your code and Dockerfile.</p></li>
+      <li><b>Dockerfile (optional)</b><p>Leave empty to use <code>Dockerfile</code> in the context folder, or browse to another file.</p></li>
+      <li><b>Name the image</b><p>Enter <b>Image name / tag</b>, for example <code>myapp:dev</code>.</p></li>
+      <li><b>Optional settings</b><p>See the table below, then choose <b>Build</b>.</p></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/build-new.jpg" alt="New build dialog" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The New build dialog.</figcaption></figure>
+    <table class="ref">
+      <tr><th>Field</th><th>Use it to</th></tr>
+      <tr><td>Target stage</td><td>Build only up to a named stage of a multi-stage Dockerfile</td></tr>
+      <tr><td>Build args</td><td>One <code>KEY=VALUE</code> per line, available as <code>ARG</code> in the Dockerfile</td></tr>
+      <tr><td>No cache</td><td>Rebuild every layer from scratch</td></tr>
+      <tr><td>Always pull base image</td><td>Get the newest base image before building</td></tr>
+      <tr><td>Run a container when the build completes</td><td>Start a container from the new image; give <b>ports</b> as <code>host:container</code> pairs</td></tr>
+    </table>
+
+    <h2>The build page</h2>
+    <p>Click a build in the list. You see the live build log, the steps with their timing, the total build time, and CPU and WSL VM memory sampled every two seconds while it ran (so other activity on the PC is included). A finished build also offers a security report for the new image.</p>
+    <ul>
+      <li>Search the log with the box above it; the log can be downloaded.</li>
+      <li><b>Rebuild</b> repeats the build with the same settings; the page also lists containers running from the image.</li>
+      <li><b>Clear history</b> on the Builds page removes the list (not the images).</li>
+    </ul>
+    <div class="callout tip"><b>Builds you do not need to start</b><p>For your own source code, <a href="{{root}}docs/projects.html">Projects</a> watches the folder and builds and deploys for you after you stop editing.</p></div>
+    <div class="callout note"><b>Local images are scanned automatically</b><p>An image you build on this PC is scanned by the <a href="{{root}}docs/security.html">security engine</a> shortly after it appears.</p></div>
+  </article>
+</div>

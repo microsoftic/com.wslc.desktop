@@ -1,0 +1,37 @@
+<!-- title: Kubernetes | desc: Set up a local k3s cluster with one click and manage pods, deployments, services, nodes and namespaces, with live usage, in WSL Desktop. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Kubernetes</h1><p class="sub">A local cluster in one click, and kubectl without the typing.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">The Kubernetes mode gives you pods, deployments, services, nodes, namespaces, cluster contexts and live usage. If you have no cluster yet, one click builds a single-node k3s cluster for you.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/kubernetes-setup.jpg" alt="Kubernetes setup page" width="1440" height="900" data-lightbox><figcaption>Kubernetes setup: kubectl and a local cluster, with one button.</figcaption></figure>
+
+    <h2>Set up Kubernetes</h2>
+    <ol class="steps">
+      <li><b>Open Kubernetes</b><p>Choose the <b>Kubernetes</b> mode. If kubectl or a cluster is missing, the setup page appears.</p></li>
+      <li><b>Choose Set up Kubernetes (kubectl + local cluster)</b><p>One click does both steps below. You can also run them separately with <b>Install kubectl</b> and <b>Set up with WSLC</b>.</p></li>
+      <li><b>kubectl is installed</b><p>The official <code>kubectl</code> is downloaded to <code>%LOCALAPPDATA%\WSLC-Desktop\bin</code> if you do not already have it.</p></li>
+      <li><b>The cluster is created</b><p>WSLC pulls the k3s image, turns it into a lightweight WSL distribution named <code>wslc-k8s</code> and starts a single-node cluster in it (a visible log shows every step).</p></li>
+      <li><b>Done</b><p>The pages fill with your cluster. <b>Re-check</b> refreshes the status. The cluster starts automatically whenever you open a Kubernetes page.</p></li>
+    </ol>
+    <div class="callout note"><b>Why a distribution and not a container?</b><p>WSLC has no privileged mode, which k3s needs, so the cluster runs in a small WSL distribution built from the same image.</p></div>
+    <p>You can also use any other cluster: kubectl reads <code>~/.kube/config</code>, and the <b>Cluster</b> page lets you switch contexts. The local cluster's own kubeconfig is kept in <code>%LOCALAPPDATA%\WSLC-Desktop\kubeconfig</code>.</p>
+
+    <h2>The pages</h2>
+    <table class="ref">
+      <tr><th>Page</th><th>What you can do</th></tr>
+      <tr><td>Pods</td><td>List with namespace, status, restarts and age. <b>Logs</b> (live, searchable), <b>Describe</b>, <b>Shell</b> (an interactive <code>kubectl exec</code>) and <b>Delete</b></td></tr>
+      <tr><td>Deployments</td><td>Replicas and status. <b>Scale</b> (enter the replica count), <b>Restart</b> (rollout restart), <b>Describe</b>, <b>Delete</b></td></tr>
+      <tr><td>Services</td><td>Type, cluster IP and ports. <b>Describe</b>, <b>Delete</b></td></tr>
+      <tr><td>Nodes</td><td>Status and versions; <b>Describe</b></td></tr>
+      <tr><td>Namespaces</td><td>List; <b>Delete</b> removes the namespace and everything in it (after a confirmation)</td></tr>
+      <tr><td>Cluster</td><td>Contexts (choose which cluster you talk to) and cluster information</td></tr>
+      <tr><td>Usage</td><td>Live graphical cluster, node, namespace and pod CPU and memory from the kubelet</td></tr>
+    </table>
+    <p>Pages with lists have a <b>Search</b> box and a namespace filter. <b>Apply YAML</b> at the top right applies a manifest: paste or load it and choose <b>Apply</b>.</p>
+    <p>Deleting always asks first. Pods in <code>CrashLoopBackOff</code>, <code>ImagePullBackOff</code> and similar states raise an <a href="{{root}}docs/alerts.html">alert</a>.</p>
+
+    <h2>Remove the cluster</h2>
+    <p>Uninstalling WSL Desktop can remove <code>wslc-k8s</code> and its kubeconfig when you tick <b>Local Kubernetes</b>; see <a href="{{root}}docs/uninstall.html">Uninstall</a>. You can also delete the <code>wslc-k8s</code> distribution on the <a href="{{root}}docs/wsl.html">WSL</a> pages.</p>
+  </article>
+</div>

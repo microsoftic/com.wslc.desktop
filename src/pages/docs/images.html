@@ -1,0 +1,63 @@
+<!-- title: Images | desc: Pull, build, tag, push, save, load, import, scan and delete container images in WSL Desktop, and read the image detail page. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Images</h1><p class="sub">Get images, inspect them and move them around.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">Images are the templates containers start from. The Images page lists what is on this PC and lets you pull, build, load, import, tag, push, save, scan and delete them.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/images.jpg" alt="Images list" width="1440" height="900" data-lightbox><figcaption>Images with size, use, security status and actions.</figcaption></figure>
+
+    <h2>The images list</h2>
+    <table class="ref">
+      <tr><th>Column</th><th>Meaning</th></tr>
+      <tr><td>Repository, Tag</td><td>Click the repository to open the image page. Untagged images show as <i>&lt;untagged&gt;</i></td></tr>
+      <tr><td>Image ID, Created, Size</td><td>Short ID, age and size on disk</td></tr>
+      <tr><td>In use</td><td>How many containers use the image</td></tr>
+      <tr><td>Security</td><td>Scan grade, or a link to the publisher page for images pulled from a registry. See <a href="{{root}}docs/security.html">Security scanning</a></td></tr>
+      <tr><td>Actions</td><td><b>Run</b>, <b>Details</b>, <b>Tag</b>, <b>Push</b>, <b>Save</b>, <b>Scan</b>, <b>Delete</b></td></tr>
+    </table>
+
+    <h2>Pull an image</h2>
+    <ol class="steps">
+      <li><b>Choose Pull image</b><p>Top right of the Images page.</p></li>
+      <li><b>Type the name</b><p>Use <code>name:tag</code>, for example <code>ubuntu:24.04</code>. Without a tag, <code>latest</code> is used. Private images need a login first, see <a href="{{root}}docs/registry.html">Registry</a>.</p></li>
+      <li><b>Pull</b><p>The output streams in the dialog. When it finishes the list refreshes.</p></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/pull-image.jpg" alt="Pull image dialog" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Pull image.</figcaption></figure>
+
+    <h2>Build an image</h2>
+    <p>The <b>Build</b> button opens the same form as <a href="{{root}}docs/builds.html">Builds</a>. To build and deploy your own code automatically, use <a href="{{root}}docs/projects.html">Projects</a>.</p>
+
+    <h2>Load, import and save</h2>
+    <table class="ref">
+      <tr><th>Action</th><th>Use it to</th></tr>
+      <tr><td>Load</td><td>Restore images from a tar archive made by <b>Save</b> (<code>wslc load</code>)</td></tr>
+      <tr><td>Import</td><td>Create an image from a root file system tarball: choose the <b>Tar file</b> and give an <b>Image name</b></td></tr>
+      <tr><td>Save</td><td>Write an image to a tar archive you can copy to another PC or keep as a backup</td></tr>
+    </table>
+
+    <h2>Tag and push</h2>
+    <ol class="steps">
+      <li><b>Tag</b><p>Choose <b>Tag</b> on an image and type a new name such as <code>myteam/api:1.2</code>. An image can have several tags.</p></li>
+      <li><b>Push</b><p>Choose <b>Push</b> to upload a tagged image to its registry. The output streams in a panel. You must be logged in to that registry, or use the <a href="{{root}}docs/registry.html">local registry</a> with a name like <code>localhost:5000/api:1.2</code>.</p></li>
+    </ol>
+
+    <h2>The image page</h2>
+    <p>Click a repository name. The header offers <b>&larr; Images</b>, <b>Run</b>, <b>Tag</b>, <b>Push</b>, <b>Save</b> and <b>Delete</b>. Five tabs:</p>
+    <div class="shots">
+      <figure class="shot"><img src="{{root}}assets/img/docs/image-overview.jpg" alt="Image overview" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Overview</figcaption></figure>
+      <figure class="shot"><img src="{{root}}assets/img/docs/image-layers.jpg" alt="Image layers" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Layers</figcaption></figure>
+    </div>
+    <table class="ref">
+      <tr><th>Tab</th><th>Shows</th></tr>
+      <tr><td>Overview</td><td>Tags, ID, digest, created, size, platform, author, plus a quick security view</td></tr>
+      <tr><td>Configuration</td><td>Entrypoint, command, working directory, user, exposed ports, volumes, health check, environment and labels</td></tr>
+      <tr><td>Layers</td><td>Every layer of the image</td></tr>
+      <tr><td>Security</td><td>Configuration checks and the latest scan. <b>Run full scan</b> starts one. <b>Open full report</b> shows details</td></tr>
+      <tr><td>Containers</td><td>Containers that use this image, with state and ports</td></tr>
+    </table>
+    <figure class="shot"><img src="{{root}}assets/img/docs/image-security.jpg" alt="Image security tab" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The Security tab with configuration checks and the scan button.</figcaption></figure>
+
+    <h2>Delete and prune</h2>
+    <p><b>Delete</b> removes one image after a confirmation. Delete the containers that use it first. <b>Prune</b> removes every unused image, not just untagged ones, after a confirmation. The <a href="{{root}}docs/optimizer.html">Optimizer</a> can remove untagged images automatically.</p>
+  </article>
+</div>

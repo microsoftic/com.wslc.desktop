@@ -1,0 +1,53 @@
+<!-- title: Uninstall | desc: Remove WSL Desktop and, if you want, the components it set up: settings, local Kubernetes, helper containers, WSLC and WSL. Includes silent uninstall. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Uninstall</h1><p class="sub">Remove the app, and choose what else to clean up.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">By default uninstalling removes only the WSL Desktop program. Your containers, images, volumes and WSL distributions stay where they are. The uninstaller offers extra, optional clean-up for things the app set up.</p>
+
+    <h2>Uninstall step by step</h2>
+    <ol class="steps">
+      <li><b>Close WSL Desktop</b><p>Close the WSL Desktop window so no files are in use.</p></li>
+      <li><b>Start the uninstaller</b><p>Open <b>Windows Settings &rarr; Apps &rarr; Installed apps</b>, find <b>WSL Desktop</b> and choose <b>Uninstall</b>. Approve the administrator prompt.</p></li>
+      <li><b>Choose what to remove</b><p>After the welcome page an options page lets you also remove the items in the next section. Everything is <b>off</b> by default.</p></li>
+      <li><b>Confirm risky options</b><p>Removing WSLC or WSL asks for a second confirmation because it deletes all distributions, containers, images and volumes on the PC.</p></li>
+      <li><b>Finish</b><p>The uninstaller removes the app and runs the clean-up you selected. If WSL or WSLC was removed, restart Windows.</p></li>
+    </ol>
+
+    <h2>The optional clean-up</h2>
+    <table class="ref">
+      <tr><th>Option</th><th>What it removes</th></tr>
+      <tr><td>Settings and data</td><td><code>%LOCALAPPDATA%\WSLC-Desktop</code>: your settings, themes, chat history, saved keys, scan reports, project list, and the downloaded <code>kubectl</code></td></tr>
+      <tr><td>Local Kubernetes</td><td>The <code>wslc-k8s</code> WSL distribution (k3s) and its kubeconfig</td></tr>
+      <tr><td>Helper containers and volumes</td><td><code>wslc-registry</code>, <code>wslc-k8s-rootfs</code>, <code>wslc-registry-data</code>, <code>wslc-trivy-cache</code>, <code>wslc-clamav-db</code> (the local registry and the security scanner caches)</td></tr>
+      <tr><td>WSLC runtime</td><td>The WSLC container runtime. Offered only if WSL Desktop installed it.</td></tr>
+      <tr><td>WSL itself</td><td>The Windows Subsystem for Linux features. Offered only if WSL Desktop enabled them.</td></tr>
+    </table>
+    <div class="callout danger"><b>Removing WSLC or WSL deletes your data</b><p>All containers, images, volumes and WSL distributions on this PC are deleted and cannot be recovered. Export what you need first (<b>Images &rarr; Save</b>, <b>WSL &rarr; Snapshots</b>).</p></div>
+    <p>WSLC and WSL are offered only when the setup flag files in <code>%ProgramData%\WSLC-Desktop</code> show that WSL Desktop installed them, so components you had before are never touched.</p>
+
+    <h2>What stays behind</h2>
+    <ul>
+      <li>Your containers, images, volumes and distributions (unless you removed WSLC or WSL).</li>
+      <li>Files you created in your projects, including <code>wslc.config</code> and the <code>.wslc</code> folder inside each project.</li>
+      <li>Anything the removed components left in your own folders, for example snapshots in <code>%USERPROFILE%\WSL-Snapshots</code>.</li>
+    </ul>
+
+    <h2>Silent uninstall</h2>
+    <p>For scripts, run the uninstaller from the install folder with <code>/S</code>. It removes only the app unless you add flags:</p>
+<pre><code>"C:\Program Files\WSL Desktop\Uninstall WSL Desktop.exe" /S
+"C:\Program Files\WSL Desktop\Uninstall WSL Desktop.exe" /S --remove-data --remove-k8s --remove-helpers</code></pre>
+    <table class="ref">
+      <tr><th>Flag</th><th>Removes</th></tr>
+      <tr><td><code>--remove-data</code></td><td>Settings and data</td></tr>
+      <tr><td><code>--remove-k8s</code></td><td>Local Kubernetes cluster and kubeconfig</td></tr>
+      <tr><td><code>--remove-helpers</code></td><td>Helper containers and volumes</td></tr>
+      <tr><td><code>--remove-wslc</code></td><td>The WSLC runtime</td></tr>
+      <tr><td><code>--remove-wsl</code></td><td>WSL</td></tr>
+    </table>
+    <p>Logs: <code>%TEMP%\wslc-desktop-setup.log</code> and <code>%TEMP%\wslc-desktop-uninstall.log</code>.</p>
+
+    <h2>Reinstall later</h2>
+    <p>Install the same or a newer version over a clean system any time. Keep your settings by not choosing <b>Settings and data</b>; they are picked up again.</p>
+  </article>
+</div>

@@ -38,13 +38,29 @@
 <section class="band alt"><div class="wrap">
   <div class="reveal"><span class="eyebrow">And more</span><h2>The details that make it feel finished</h2></div>
   <div class="feat-list">
-    <div class="feat tilt"><h3>Alert centre</h3><p>Rule-based alerts for CPU, memory, disk, unhealthy containers and failing pods, with optional AI health analysis.</p></div>
-    <div class="feat tilt"><h3>Registries</h3><p>A private local registry plus Docker Hub, GHCR, ACR, ECR, GCR, Quay or custom.</p></div>
-    <div class="feat tilt"><h3>First-run check</h3><p>Verifies Windows, virtualization, WSL, WSLC and kubectl with one-click fixes.</p></div>
+    <div class="feat tilt"><h3><a href="{{root}}docs/alerts.html">Alert centre</a></h3><p>Rule-based alerts for CPU, memory, disk, unhealthy containers, failing pods, security findings and build failures, with optional AI health analysis.</p></div>
+    <div class="feat tilt"><h3><a href="{{root}}docs/registry.html">Registries</a></h3><p>A private local registry plus Docker Hub, GHCR, ACR, ECR, GCR, Quay or custom.</p></div>
+    <div class="feat tilt"><h3><a href="{{root}}docs/installation.html">Safe installer</a></h3><p>Checks requirements first, installs WSL and WSLC only when missing, and offers clean removal of everything it set up.</p></div>
     <div class="feat tilt"><h3>Sessions</h3><p>Works with the WSLC user session by default and lets you switch when elevated.</p></div>
-    <div class="feat tilt"><h3>Auto-update</h3><p>Stable, beta and alpha channels with updates from the official feed.</p></div>
+    <div class="feat tilt"><h3><a href="{{root}}docs/updates.html">Auto-update</a></h3><p>Stable, gamma, alpha and beta channels, an update manager and a full version history inside the app.</p></div>
     <div class="feat tilt"><h3>Privacy first</h3><p>Nothing leaves your PC unless you enable AI or observability export.</p></div>
   </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal"><span class="eyebrow">Learn every feature</span><h2>Step-by-step guides for everything</h2><p class="sub">From installation to uninstalling, each function is explained with screenshots and numbered steps.</p></div>
+  <div class="cards">
+    <a class="card tilt" href="{{root}}docs/installation.html"><h3>Install and first run</h3><p>Requirements, installer, setup of WSL and WSLC.</p></a>
+    <a class="card tilt" href="{{root}}docs/containers.html"><h3>Containers, images, builds</h3><p>Run, logs, terminal, files, pull, push, build.</p></a>
+    <a class="card tilt" href="{{root}}docs/compose.html"><h3>Compose, volumes, networks</h3><p>Multi-container apps, data and network tools.</p></a>
+    <a class="card tilt" href="{{root}}docs/projects.html"><h3>Projects and wslc.config</h3><p>Automatic build, deploy and health checks.</p></a>
+    <a class="card tilt" href="{{root}}docs/security.html"><h3>Security scanning</h3><p>Graded reports and runtime protection.</p></a>
+    <a class="card tilt" href="{{root}}docs/optimizer.html"><h3>Optimizer</h3><p>Keep the container VM small.</p></a>
+    <a class="card tilt" href="{{root}}docs/kubernetes.html"><h3>Kubernetes</h3><p>Local k3s and kubectl views.</p></a>
+    <a class="card tilt" href="{{root}}docs/wsl.html"><h3>WSL distributions</h3><p>Install, snapshot, clone, VM settings.</p></a>
+    <a class="card tilt" href="{{root}}docs/uninstall.html"><h3>Uninstall</h3><p>Remove the app and what it set up.</p></a>
+  </div>
+  <p class="center reveal"><a class="btn primary" href="{{root}}docs/index.html">Open the documentation</a></p>
 </div></section>
 
 {{> cta}}

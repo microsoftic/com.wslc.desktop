@@ -1,0 +1,79 @@
+<!-- title: WSL distributions | desc: Install, manage, snapshot, clone, resize and configure WSL distributions, edit .wslconfig and update WSL from WSL Desktop. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>WSL distributions</h1><p class="sub">Linux distributions, installed, snapshotted and tuned from one place.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">The WSL mode manages the Linux distributions of the Windows Subsystem for Linux: install online distributions, open real terminals, take snapshots, clone, resize and move disks, and edit the global VM settings.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/wsl-distros.jpg" alt="WSL distributions page" width="1440" height="900" data-lightbox><figcaption>Distributions with state, version and disk size.</figcaption></figure>
+
+    <h2>Install a distribution</h2>
+    <ol class="steps">
+      <li><b>Open Install</b><p>WSL mode &rarr; <b>Install</b> (or <b>Install distribution</b> on the Distributions page).</p></li>
+      <li><b>Pick one</b><p>The list shows the online distributions: Ubuntu releases, Debian, openSUSE, Kali, AlmaLinux, Rocky and more. Choose <b>Install</b> next to it.</p></li>
+      <li><b>Set it up</b><p>A dialog asks for the options for that distribution; confirm. A progress panel shows the download and install.</p></li>
+      <li><b>Open a terminal</b><p>The first start creates your Linux user in the terminal if the distribution asks for one.</p></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/wsl-install.jpg" alt="Install a distribution" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The online distribution list.</figcaption></figure>
+    <p><b>Import from file</b> (top right of Install) and <b>New / import</b> (Distributions) create a distribution from a <code>.tar</code>, <code>.vhdx</code> or <code>.wsl</code> file.</p>
+
+    <h2>The distributions list</h2>
+    <p>Each row shows name, state, WSL version, default marker and disk size. Buttons: <b>Start</b>, <b>Stop</b>, <b>Terminal</b> and <b>Manage</b>. <b>Shut down all</b> (top right) stops every distribution and the WSL VM after a confirmation.</p>
+
+    <h2>Terminal</h2>
+    <p><b>Terminal</b> opens a real shell page inside the app with a user selector. From there you can also open <b>Windows Terminal</b> and launch Linux GUI applications through WSLg.</p>
+
+    <h2>Manage a distribution</h2>
+    <p>Choose <b>Manage</b> on a row. The dialog offers these actions:</p>
+    <table class="ref">
+      <tr><th>Action</th><th>What it does</th></tr>
+      <tr><td>Open terminal</td><td>Opens the terminal page for this distribution</td></tr>
+      <tr><td>Run command&hellip;</td><td>Runs one command (through <code>sh -c</code>), optionally as another user, and shows the output</td></tr>
+      <tr><td>Open files in Explorer</td><td>Opens <code>\\wsl.localhost\name</code> in Windows Explorer</td></tr>
+      <tr><td>Set as default</td><td>Makes it the distribution used by plain <code>wsl</code> commands</td></tr>
+      <tr><td>Take snapshot&hellip;</td><td>Exports a full copy with a label such as <code>before-upgrade</code> (see below)</td></tr>
+      <tr><td>Clone&hellip;</td><td>Creates a copy under a new name in the install folder you choose</td></tr>
+      <tr><td>Export to file&hellip;</td><td>Saves the distribution to a <code>.tar</code> file</td></tr>
+      <tr><td>Convert WSL version&hellip;</td><td>Switches between WSL 1 and WSL 2</td></tr>
+      <tr><td>Resize disk&hellip;</td><td>Sets a new maximum disk size such as <code>200GB</code></td></tr>
+      <tr><td>Enable sparse disk</td><td>Lets the virtual disk shrink when files are deleted</td></tr>
+      <tr><td>Move to another folder&hellip;</td><td>Relocates the disk, for example to another drive</td></tr>
+      <tr><td>Set default user&hellip;</td><td>Chooses the user the distribution starts as</td></tr>
+      <tr><td>Delete (unregister)</td><td>Permanently deletes the distribution and its disk after a confirmation</td></tr>
+    </table>
+    <div class="callout danger"><b>Delete cannot be undone</b><p>Take a snapshot or export first if you might need the data.</p></div>
+
+    <h2>Snapshots</h2>
+    <figure class="shot"><img src="{{root}}assets/img/docs/wsl-snapshots.jpg" alt="Snapshots page" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Snapshots and backups.</figcaption></figure>
+    <p>A snapshot is a full export of a distribution, like a virtual machine snapshot. They are stored in <code>%USERPROFILE%\WSL-Snapshots</code>.</p>
+    <ol class="steps">
+      <li><b>Take a snapshot</b><p><b>Manage &rarr; Take snapshot</b>, enter a label.</p></li>
+      <li><b>See them</b><p>WSL mode &rarr; <b>Snapshots</b> lists every snapshot with its date and size; <b>Open folder</b> shows the files.</p></li>
+      <li><b>Restore</b><p>Choose <b>Restore</b> on a snapshot, enter a new name and an install folder. It becomes a <b>new</b> distribution; the original is not touched.</p></li>
+    </ol>
+
+    <h2>VM settings (.wslconfig)</h2>
+    <figure class="shot"><img src="{{root}}assets/img/docs/wsl-vm.jpg" alt="VM settings page" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Global settings for the WSL 2 virtual machine.</figcaption></figure>
+    <p>These settings in <code>%USERPROFILE%\.wslconfig</code> apply to all WSL 2 distributions. Blank fields are left unset. Change what you need, choose <b>Save</b>, then <b>Restart WSL to apply</b>.</p>
+    <table class="ref">
+      <tr><th>Setting</th><th>Use it to</th></tr>
+      <tr><td>Memory limit, Processors, Swap size, Swap file path</td><td>Cap resources of the WSL VM</td></tr>
+      <tr><td>VM idle timeout (ms)</td><td>How long an idle VM stays running</td></tr>
+      <tr><td>Networking mode</td><td><code>NAT</code>, <code>mirrored</code>, <code>bridged</code> or <code>none</code></td></tr>
+      <tr><td>Nested virtualization, GUI applications (WSLg)</td><td>Allow VMs inside WSL; allow Linux GUI apps</td></tr>
+      <tr><td>Localhost forwarding, DNS tunneling, Auto proxy, Hyper-V firewall, Host address loopback</td><td>Network behaviour</td></tr>
+      <tr><td>Page reporting, Auto memory reclaim, Sparse VHD for new distros</td><td>Give memory and disk back to Windows (<code>gradual</code> or <code>dropcache</code> reclaim)</td></tr>
+      <tr><td>Custom kernel path, Kernel command line</td><td>Use your own kernel or options</td></tr>
+      <tr><td>Raw file</td><td>Edit the <code>.wslconfig</code> text directly</td></tr>
+    </table>
+    <div class="callout note"><b>Not the same as the WSLC VM limit</b><p>The WSLC container VM has its own memory setting. Change that on the <a href="{{root}}docs/optimizer.html">Optimizer</a> page.</p></div>
+
+    <h2>System: update WSL</h2>
+    <figure class="shot"><img src="{{root}}assets/img/docs/wsl-system.jpg" alt="WSL system page" width="1440" height="900" loading="lazy" data-lightbox><figcaption>WSL versions and maintenance.</figcaption></figure>
+    <ul>
+      <li>Shows the WSL, kernel, WSLg, Direct3D and Windows versions and the running distributions.</li>
+      <li><b>Update WSL</b> and <b>Update (pre-release)</b> update the WSL package.</li>
+      <li><b>Mount disk&hellip;</b> attaches a physical or virtual disk to WSL (and unmounts it).</li>
+      <li><b>Default version&hellip;</b> sets WSL 1 or 2 for new distributions.</li>
+    </ul>
+  </article>
+</div>

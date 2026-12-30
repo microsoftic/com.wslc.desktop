@@ -55,3 +55,7 @@ For a custom domain such as `wsldesktop.dev`, set the variable `CUSTOM_DOMAIN` (
 
 ## Security
 See [SECURITY.md](SECURITY.md).
+
+## Documentation
+
+The docs live in src/pages/docs/ (one HTML page per topic, grouped in src/partials/docsnav.html) with screenshots in src/assets/img/docs/. docs.css and docs.js provide the grouped sidebar, search, on-page contents, previous/next links and copy buttons. Screenshots are real captures of the app; when a screen changes, retake it at 1440x900 and mask any user name or email.

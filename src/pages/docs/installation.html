@@ -1,0 +1,47 @@
+<!-- title: Installation | desc: Install WSL Desktop on Windows step by step: check requirements, run the installer, let it set up WSL and WSLC, and start the app. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Installation</h1><p class="sub">From download to your first running container.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">The installer checks your PC first, installs WSL Desktop, and sets up WSL and WSLC only if they are missing. It never removes or changes what you already have.</p>
+
+    <h2>Before you install</h2>
+    <ul>
+      <li>Windows 11, or Windows 10 22H2 or newer, 64-bit (x64 or ARM64).</li>
+      <li>Virtualization turned on in BIOS/UEFI, at least 4 GB of memory (8 GB recommended) and 5 GB of free disk.</li>
+      <li>An account that can approve the Windows administrator prompt (UAC) for the installer.</li>
+    </ul>
+    <p>See <a href="{{root}}docs/requirements.html">Requirements</a> for the full list and how to check each one.</p>
+
+    <h2>Install step by step</h2>
+    <ol class="steps">
+      <li><b>Download the installer</b><p>Open the <a href="{{root}}downloads.html">Download</a> page and choose <b>Download</b>. The file is called <code>WSL-Desktop-Setup-X.Y.Z.exe</code> and works on x64 and ARM64. Pre-release builds (beta, alpha, gamma) are listed separately under development.</p></li>
+      <li><b>Verify it (recommended)</b><p>Download <b>Checksums</b> (<code>SHA256SUMS.txt</code>) and compare:</p><pre><code>Get-FileHash .\WSL-Desktop-Setup-1.0.0.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\WSL-Desktop-Setup-1.0.0.exe</code></pre><p>The hash must equal the line in <code>SHA256SUMS.txt</code>. A signed build shows <code>Valid</code>; unsigned builds make Windows SmartScreen show a warning.</p></li>
+      <li><b>Run the installer</b><p>Double-click it and approve the administrator prompt. If SmartScreen appears, choose <b>More info</b> then <b>Run anyway</b> only for a file whose checksum you verified.</p></li>
+      <li><b>The requirements check</b><p>Setup verifies the Windows build, 64-bit, memory, free disk and virtualization first. If something is missing it lists what, and closes without installing anything. Low memory (under 8 GB) is only a warning.</p></li>
+      <li><b>Choose the folder and install</b><p>The app is installed for all users, by default in <code>C:\Program Files\WSL Desktop</code>; you can change the folder on the wizard page. Shortcuts are created in the Start menu and on the desktop.</p></li>
+      <li><b>WSL and WSLC setup</b><p>After copying files, setup enables WSL and installs the WSLC runtime <b>only when they are not already there</b>. It records what it installed so the uninstaller never removes what you had before. If WSL was just enabled you are asked to restart Windows.</p></li>
+      <li><b>Start WSL Desktop</b><p>Leave <b>Run WSL Desktop</b> ticked on the last page, or launch it from the Start menu. The first-run check opens: see <a href="{{root}}docs/getting-started.html">First run and tour</a>.</p></li>
+    </ol>
+    <div class="callout warn"><b>Restart when asked</b><p>Enabling WSL for the first time needs a Windows restart before containers can run. Start WSL Desktop again afterwards.</p></div>
+
+    <h2>Silent or scripted install</h2>
+    <p>The installer is an NSIS package. Run it elevated with <code>/S</code> for no windows:</p>
+<pre><code>.\WSL-Desktop-Setup-1.0.0.exe /S</code></pre>
+    <p>A silent install still runs the requirements check and WSL/WSLC setup. Logs are written to <code>%TEMP%\wslc-desktop-setup.log</code>.</p>
+
+    <h2>Install a pre-release build</h2>
+    <p>Beta (from <code>dev</code>), alpha (from <code>test</code>) and gamma (from <code>qa</code>) builds are on the Download page under <b>Under development</b>. They install the same way and can be switched in <b>About &rarr; Updates</b> later. They are for testing, not production.</p>
+
+    <h2>Where things go</h2>
+    <table class="ref">
+      <tr><th>What</th><th>Location</th></tr>
+      <tr><td>Program files</td><td><code>C:\Program Files\WSL Desktop</code></td></tr>
+      <tr><td>Settings, history, reports</td><td><code>%LOCALAPPDATA%\WSLC-Desktop</code></td></tr>
+      <tr><td>Setup flags</td><td><code>%ProgramData%\WSLC-Desktop</code></td></tr>
+      <tr><td>Containers and images</td><td>Inside WSLC (not touched by app updates)</td></tr>
+    </table>
+    <p>Next: <a href="{{root}}docs/getting-started.html">take the tour</a>.</p>
+  </article>
+</div>

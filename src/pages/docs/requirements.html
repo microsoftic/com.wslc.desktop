@@ -8,11 +8,13 @@
       <tr><th>Requirement</th><th>Details</th></tr>
       <tr><td>Windows</td><td>Windows 11, or Windows 10 22H2 or newer</td></tr>
       <tr><td>Architecture</td><td>x64 or ARM64 (one installer covers both)</td></tr>
-      <tr><td>Memory</td><td>8 GB RAM recommended</td></tr>
-      <tr><td>Disk</td><td>About 2 GB free for the app, plus space for images and volumes</td></tr>
+      <tr><td>Memory</td><td>8 GB RAM recommended (4 GB minimum). Security scans and Projects builds use extra memory while they run</td></tr>
+      <tr><td>Disk</td><td>5 GB free to install (the installer checks), about 2 GB for the app, plus space for images and volumes and about 3 GB free while scanning images</td></tr>
       <tr><td>Virtualization</td><td>Enabled in BIOS/UEFI</td></tr>
-      <tr><td>WSL and WSLC</td><td>Installed by the first-run check if missing</td></tr>
+      <tr><td>WSL and WSLC</td><td>Installed by the installer if missing (and by the first-run check)</td></tr>
       <tr><td>Permissions</td><td>Administrator only for the installer; the app runs as a normal user</td></tr>
+      <tr><td>Microsoft Defender</td><td>Optional: needed only for Defender scans and runtime protection</td></tr>
+      <tr><td>Internet</td><td>Needed to pull images, download scanners and updates; not needed to use existing containers</td></tr>
     </table>
     <h2>Check your PC</h2>
 <pre><code>winver                 # Windows version

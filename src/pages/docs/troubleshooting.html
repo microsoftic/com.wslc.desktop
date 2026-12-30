@@ -1,0 +1,82 @@
+<!-- title: Troubleshooting | desc: Fix common WSL Desktop problems: WSL or WSLC missing, virtualization, containers not visible, ports, memory use, scans, projects, updates and where the logs are. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Troubleshooting</h1><p class="sub">Common problems, what causes them and how to fix them.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <h2>Installation and first run</h2>
+    <h3>The installer says my PC does not meet the requirements</h3>
+    <p>It lists what is missing. Fix those items (see <a href="{{root}}docs/requirements.html">Requirements</a>) and run the installer again. Nothing was installed.</p>
+    <h3>Virtualization is disabled</h3>
+    <p>Turn on Intel VT-x or AMD-V (also called SVM) in BIOS/UEFI and make sure <b>Virtual Machine Platform</b> is enabled in <b>Windows Features</b>. Check with <code>systeminfo</code> (look for "Virtualization Enabled In Firmware").</p>
+    <h3>WSL or WSLC is shown as missing</h3>
+    <p>Choose <b>Install / repair</b> in the first-run check, in <b>Settings &rarr; Components and setup</b> or on the <b>System</b> page. If WSL was just enabled, restart Windows. Then run <code>wsl --status</code> and <code>wslc --version</code> in a terminal to confirm.</p>
+    <h3>Windows SmartScreen blocks the installer</h3>
+    <p>Unsigned builds trigger it. Verify the SHA-256 checksum (see <a href="{{root}}docs/installation.html">Installation</a>), then choose <b>More info</b> &rarr; <b>Run anyway</b>.</p>
+
+    <h2>Containers</h2>
+    <h3>"WSLC is installed but not responding"</h3>
+    <p>Open <b>Service</b> and choose <b>Start</b> or <b>Restart</b>. If it keeps failing use <b>Shut down WSL</b>, wait a few seconds and try again.</p>
+    <h3>My containers are not listed</h3>
+    <ul>
+      <li>WSLC has separate sessions for normal and administrator programs. Containers created in an elevated terminal are invisible to a normal app and the other way round. Use the same kind of terminal, or switch with the session picker in the header (it appears when the app runs elevated).</li>
+      <li>While no container is running, the lists come from a cache and show containers as stopped; they refresh as soon as the engine wakes up.</li>
+    </ul>
+    <h3>A container exits immediately</h3>
+    <p>Open it, check the <b>Logs</b> tab for the error and the <b>Overview</b> for its exit status. Common causes: a wrong command, a missing environment variable, or a port already in use.</p>
+    <h3>The port is already in use</h3>
+    <p>Another program or container uses that host port. Choose a different host port (<code>8081:80</code>) or stop the other one. <code>netstat -ano | findstr :8080</code> shows who uses it.</p>
+    <h3>The Exec terminal says no shell</h3>
+    <p>Minimal images (such as <code>scratch</code>) have no shell. Use an image with <code>sh</code> or <code>bash</code>, or debug with the logs.</p>
+    <h3>Pull fails with "unauthorized"</h3>
+    <p>The image is private or the registry needs a login. Add the registry and log in on the <a href="{{root}}docs/registry.html">Registry</a> page.</p>
+
+    <h2>Memory and speed</h2>
+    <h3>WSL uses a lot of memory</h3>
+    <ol>
+      <li>Open the <a href="{{root}}docs/optimizer.html">Optimizer</a>. Check which containers use memory and stop the ones you do not need.</li>
+      <li>When no container runs, the WSLC VM is released after about 30 seconds. A tool on your PC that runs containers regularly (a CI job, an IDE task, a scanner) keeps it awake.</li>
+      <li>Set a memory limit for the VM and for long-running containers.</li>
+      <li>For WSL distributions, set <b>Memory limit</b> and <b>Auto memory reclaim</b> in <a href="{{root}}docs/wsl.html">VM settings</a> and restart WSL.</li>
+    </ol>
+    <h3>After lowering the VM memory limit a container was killed</h3>
+    <p>The container needs more than the limit. Raise the limit on the Optimizer page and restart the container.</p>
+
+    <h2>Security scanning</h2>
+    <h3>The scan fails or says out of memory</h3>
+    <p>Scans need about 3 GB of free disk and run Trivy in 2.5 GB and ClamAV in 2 GB. Close other containers or free disk space. The first scan downloads the scanners and needs internet access.</p>
+    <h3>Defender shows "Not available"</h3>
+    <p>Microsoft Defender must be installed and running. Third-party antivirus products can replace it; runtime protection then cannot scan. The status refreshes every 30 seconds.</p>
+    <h3>Runtime protection says unsupported</h3>
+    <p>The image has no shell, so files cannot be listed from inside it.</p>
+    <h3>An image I pulled is "not scanned"</h3>
+    <p>Pulled images are not scanned automatically; choose <b>Scan</b> or <b>Run full scan</b>. Images you build locally are scanned for you.</p>
+
+    <h2>Projects</h2>
+    <h3>Nothing builds after I save a file</h3>
+    <p>The build starts after the quiet time. Check the countdown on the card, that the file is not under an ignored folder (<code>node_modules</code>, <code>dist</code>, &hellip;) or outside <code>build.watch</code>, and that <code>build.auto</code> is not <code>false</code>.</p>
+    <h3>Config error</h3>
+    <p>The card shows the problem with the key name: invalid JSON, a bad image name, a port that is not <code>8080:80</code>, or a health URL that is not on localhost.</p>
+    <h3>Build failed</h3>
+    <p>Open <b>Build log</b>. The old container keeps running until a build succeeds.</p>
+    <h3>Unhealthy and rolled back</h3>
+    <p>The new version did not pass its health check, so the previous image was started. Check the log of the container and the <code>health</code> settings (a longer <code>startPeriod</code> helps slow starters).</p>
+
+    <h2>Updates</h2>
+    <h3>"Update check failed"</h3>
+    <p>The app could not reach GitHub. Check your network or proxy and try again. Updates are not available in a development build.</p>
+
+    <h2>Logs and data</h2>
+    <table class="ref">
+      <tr><th>What</th><th>Where</th></tr>
+      <tr><td>Setup log</td><td><code>%TEMP%\wslc-desktop-setup.log</code></td></tr>
+      <tr><td>Uninstall log</td><td><code>%TEMP%\wslc-desktop-uninstall.log</code></td></tr>
+      <tr><td>App data (settings, reports, history)</td><td><code>%LOCALAPPDATA%\WSLC-Desktop</code> (<b>Settings &rarr; General &rarr; Open data folder</b>)</td></tr>
+      <tr><td>WSLC settings</td><td><code>%LOCALAPPDATA%\wslc\settings.yaml</code></td></tr>
+      <tr><td>WSL settings</td><td><code>%USERPROFILE%\.wslconfig</code></td></tr>
+      <tr><td>Project files created by the app</td><td><code>.wslc</code> inside each project</td></tr>
+    </table>
+
+    <h2>Still stuck?</h2>
+    <p>Ask the AI assistant: choose <b>Ask AI</b> on the page with the problem, it sees the page and your environment. Or visit <a href="{{root}}support.html">Support</a> and the <a href="{{root}}faq.html">FAQ</a>.</p>
+  </article>
+</div>

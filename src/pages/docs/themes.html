@@ -1,19 +1,62 @@
-<!-- title: Themes | desc: Change the look of WSL Desktop with eight themes, six icon packs and custom backgrounds. -->
-<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Themes and appearance</h1></div></div>
+<!-- title: Settings and themes | desc: Every section of the WSL Desktop Settings page: eight themes, background, icon packs, AI, alerts, components and general options. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Settings and themes</h1><p class="sub">Make the app look and behave the way you want.</p></div></div>
 <div class="wrap doc">
   {{> docsnav}}
   <article>
-    <p>Open <b>Settings &rarr; Appearance</b> to choose a theme. This website offers the same eight themes through the theme button in the header.</p>
-    <table>
+    <p class="lead">Open <b>Settings</b> at the bottom of the sidebar. The page is one scrolling list of sections; changes apply at once.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/settings.jpg" alt="Settings page with themes" width="1440" height="900" data-lightbox><figcaption>Settings: appearance, background, icons and the AI section.</figcaption></figure>
+
+    <h2>Appearance</h2>
+    <p>Click a theme card to switch. This website offers the same eight themes through the theme button in its header.</p>
+    <table class="ref">
       <tr><th>Theme</th><th>Style</th></tr>
       <tr><td>iOS Glass Dark / Light</td><td>Translucent glass panels over a colourful wallpaper (default)</td></tr>
       <tr><td>Docker Dark / Light</td><td>Flat, familiar container-tool look</td></tr>
       <tr><td>Material Dark / Light</td><td>Material Design colours and compact corners</td></tr>
       <tr><td>Windows 11 Dark / Light</td><td>Fluent look with the Windows accent</td></tr>
     </table>
-    <h2>Icon packs</h2><p>Colour tiles, Coloured lines, Outline, Duotone, Solid and Classic. Each theme ships with a matching pack and you can change it independently.</p>
-    <h2>Background</h2><p><b>Settings &rarr; Background</b> lets you pick a gradient, a solid colour or your own picture (stored locally) with blur and dim sliders.</p>
-    <h2>Layout</h2><p>The sidebar collapses to icons, the layout adapts from narrow windows to wide monitors, and the AI panel shrinks the page instead of covering it.</p>
-    <p><a class="btn" href="{{root}}features/themes.html">See the themes</a></p>
+    <p>All colours come from the theme, so every page, chart and dialog follows it.</p>
+
+    <h2>Background</h2>
+    <ol class="steps">
+      <li><b>Choose a type</b><p><b>Theme default</b>, <b>Gradient</b> (pick a preset), <b>Solid colour</b> or <b>My picture</b>.</p></li>
+      <li><b>For a picture</b><p>Choose <b>Choose picture&hellip;</b> and select an image. It is stored locally and never uploaded; <b>Remove</b> clears it.</p></li>
+      <li><b>Tune it</b><p>Sliders set <b>Blur</b> (0 to 24 px) and <b>Dim</b> (0 to 70%) so text stays readable.</p></li>
+    </ol>
+    <p>Backgrounds look best with the iOS Glass themes, where panels are translucent.</p>
+
+    <h2>Icons</h2>
+    <p>Pick a pack: <b>Colour tiles</b>, <b>Coloured lines</b>, <b>Outline</b>, <b>Duotone</b>, <b>Solid</b> or <b>Classic glyphs</b>. It is independent of the theme.</p>
+
+    <h2>AI assistant, guardrails and observability</h2>
+    <p>Three sections configure the assistant and the optional export. They are described in <a href="{{root}}docs/ai.html">AI assistant</a> and <a href="{{root}}docs/observability.html">Observability export</a>.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/settings-more.jpg" alt="Settings, lower part" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Account, status and guardrails further down the page.</figcaption></figure>
+
+    <h2>Account</h2>
+    <p>Optional Microsoft (Entra ID) sign-in. It shows your plan. Every feature of the app works without signing in.</p>
+
+    <h2>Alerts and monitoring</h2>
+    <p>Turn monitoring on or off, choose the interval and thresholds, and decide whether alerts pop up and whether the AI health check runs. See <a href="{{root}}docs/alerts.html">Alerts</a>.</p>
+
+    <h2>Components and setup</h2>
+    <p>The status of what the app needs, each with a fix button when something is missing:</p>
+    <table class="ref">
+      <tr><th>Component</th><th>Button</th></tr>
+      <tr><td>WSL</td><td>Install / repair</td></tr>
+      <tr><td>WSLC (container runtime)</td><td>Install / repair</td></tr>
+      <tr><td>kubectl</td><td>Install kubectl</td></tr>
+      <tr><td>Local Kubernetes (k3s, set up with WSLC)</td><td>Set up with WSLC</td></tr>
+      <tr><td>Microsoft 365 Copilot (AI)</td><td>Connect</td></tr>
+      <tr><td>Compose (built in)</td><td>Always available</td></tr>
+    </table>
+
+    <h2>General</h2>
+    <table class="ref">
+      <tr><th>Setting</th><th>Effect</th></tr>
+      <tr><td>Start in</td><td>The mode shown when the app opens: Home, Containers, Kubernetes or WSL</td></tr>
+      <tr><td>Run the first-time setup check again</td><td>Shows the first-run check on the next load</td></tr>
+      <tr><td>Open data folder</td><td>Opens <code>%LOCALAPPDATA%\WSLC-Desktop</code> where settings, reports and history live</td></tr>
+    </table>
+    <div class="callout tip"><b>Reset the app</b><p>Close the app and delete the contents of the data folder to return to a fresh state. Containers and images are not affected.</p></div>
   </article>
 </div>

@@ -1,0 +1,63 @@
+<!-- title: Optimizer | desc: Keep the WSLC container VM small: set a memory and CPU limit, read recommendations and let safe clean-ups run automatically. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Optimizer</h1><p class="sub">Containers that stay light on your PC.</p></div></div>
+<div class="wrap doc">
+  {{> docsnav}}
+  <article>
+    <p class="lead">All WSLC containers share one lightweight VM. Left alone, that VM may take up to half of your PC's memory. The Optimizer shows what is used, lets you cap it and applies safe clean-ups.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/optimizer.jpg" alt="Optimizer page" width="1440" height="900" data-lightbox><figcaption>The Optimizer: efficiency grade, VM memory limit, recommendations and live usage.</figcaption></figure>
+
+    <h2>How the VM uses memory</h2>
+    <ul>
+      <li>The WSLC VM starts when you first use a container and is released about <b>30 seconds</b> after the last container stops. With no containers it uses no memory.</li>
+      <li>While containers run, the VM can grow up to its limit (half of your PC by default) because Linux keeps files in cache. The app also asks WSL to return unused memory (see below).</li>
+      <li>The limit and CPU count are read when the VM <b>starts</b>, so a change applies the next time the session starts: stop all containers, wait 30 seconds, then run one.</li>
+    </ul>
+
+    <h2>Set the memory limit</h2>
+    <ol class="steps">
+      <li><b>Open Optimizer</b><p>Containers mode &rarr; <b>Optimizer</b>.</p></li>
+      <li><b>Read the recommendation</b><p>The card shows what your containers peaked at over the last two weeks and a recommended limit (1.5 times the peak, never below 1 GB).</p></li>
+      <li><b>Choose Memory and CPUs</b><p>Pick a value such as <code>4GB</code> and a CPU count, or <i>Default</i>.</p></li>
+      <li><b>Save</b><p>The values are written to <code>%LOCALAPPDATA%\wslc\settings.yaml</code> (a backup copy is kept). Restart the session as described above.</p></li>
+    </ol>
+    <div class="callout warn"><b>Do not set it too low</b><p>A container that needs more memory than the VM has is killed. If a container stops unexpectedly after you lower the limit, raise it again. Your own workloads decide the number; for example SonarQube needs about 3 GB.</p></div>
+    <p><b>Set the limit automatically</b> (on by default): when no container is running, the app sets the limit to the recommendation so the VM stays as small as your work allows. Turn it off if you prefer a fixed value.</p>
+
+    <h2>Recommendations</h2>
+    <table class="ref">
+      <tr><th>Recommendation</th><th>When it appears</th><th>Action</th></tr>
+      <tr><td>The container VM is almost full</td><td>Containers use over 85% of what the VM may use</td><td>Raise the memory cap</td></tr>
+      <tr><td>The VM may use far more than needed</td><td>The VM limit is much higher than your peak</td><td>Limit to the recommended value</td></tr>
+      <tr><td>No memory limit</td><td>A container uses over 512 MB and has no limit of its own</td><td>Run it with a limit such as <code>-m 1G</code></td></tr>
+      <tr><td>Near its memory limit</td><td>A container uses over 85% of its own limit</td><td>Raise the limit or reduce load</td></tr>
+      <tr><td>High CPU use</td><td>A container uses more than one core</td><td>Limit with <code>--cpus</code> or investigate</td></tr>
+      <tr><td>Idle container holding memory</td><td>Under 1% CPU for 10 minutes and over 150 MB used</td><td><b>Stop container</b></td></tr>
+      <tr><td>Untagged images</td><td>Images with no name</td><td><b>Remove untagged images</b></td></tr>
+      <tr><td>Stopped containers</td><td>More than three stopped containers</td><td><b>Remove stopped containers</b></td></tr>
+      <tr><td>Memory is not returned to Windows</td><td><code>autoMemoryReclaim</code> and a sparse disk are not set</td><td><b>Enable</b> in <code>.wslconfig</code></td></tr>
+    </table>
+    <p>The <b>efficiency grade</b> at the top falls as recommendations add up. Stopping a container and removing stopped containers ask for confirmation; removing untagged images, the VM cap and the <code>.wslconfig</code> edit are applied directly (the last two take effect later).</p>
+
+    <h2>Automatic optimization</h2>
+    <p>Every five minutes the Optimizer applies the options you have on. It only touches things that are safe to repeat.</p>
+    <table class="ref">
+      <tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+      <tr><td>Optimise automatically</td><td>On</td><td>Master switch</td></tr>
+      <tr><td>Remove untagged images</td><td>On</td><td>Removes images nothing uses; tagged images, volumes and containers are never touched</td></tr>
+      <tr><td>Return unused memory and disk to Windows</td><td>On</td><td>Adds <code>autoMemoryReclaim=gradual</code> and <code>sparseVhd=true</code> to <code>.wslconfig</code> once (a backup is kept); applies after WSL restarts</td></tr>
+      <tr><td>Stop containers that stay idle</td><td>Off</td><td>Stops a container idle for the number of minutes you set. Off because idle services such as databases are meant to wait</td></tr>
+    </table>
+    <p>The <b>Activity</b> table lists every change, when it happened and whether it was automatic.</p>
+
+    <h2>Live usage</h2>
+    <p>Charts of container memory and CPU, and a table with CPU, memory, share of limit, processes and an <i>idle</i> or <i>active</i> state per container.</p>
+
+    <h2>Tips for small footprint</h2>
+    <ul>
+      <li>Give every long-running container a memory limit.</li>
+      <li>Prefer slim base images (<code>-alpine</code>, <code>-slim</code>).</li>
+      <li>Stop containers you are not using; the VM then disappears completely.</li>
+      <li>Keep security scans occasional; they run in the VM and use memory while they run.</li>
+    </ul>
+  </article>
+</div>

@@ -1,13 +1,95 @@
-<!-- title: Containers, WSL and Kubernetes | desc: Guide to container, image, build, compose, network, registry, WSL and Kubernetes features. -->
-<div class="page-head"><div class="wrap"><h1>Containers, WSL and Kubernetes</h1></div></div>
+<!-- title: Containers | desc: Run, manage and inspect WSL containers: the run dialog, container pages, live logs, in-page terminal, file manager, statistics and protection. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Docs</span><h1>Containers</h1><p class="sub">Run, watch and work inside your containers.</p></div></div>
 <div class="wrap doc">
   {{> docsnav}}
   <article>
-    <h2>Containers</h2><p>Open a container for Overview, Stats, Logs, Inspect, Exec (a real terminal) and Files. Prune, delete, start and stop open a docked progress panel with timing and output.</p>
-    <h2>Images, builds and compose</h2><p>Images have Overview, Configuration, Layers, Containers and Security tabs. Each build has its own page with live logs and resource samples. Compose projects open with services, a YAML editor and the resolved file.</p>
-    <h2>Networks</h2><p>WSLC cannot edit a network in place, so Edit recreates it and reconnects containers. Tools run in a short-lived container. Firewall rules need <code>NET_ADMIN</code>.</p>
-    <h2>Security scanning</h2><p>Defender plus Trivy (images) and ClamAV (containers, volumes, distros) run as WSLC containers; exports are deleted after each scan.</p>
-    <h2>Kubernetes</h2><p>Set up Kubernetes downloads kubectl and creates a local k3s cluster in a WSL distribution (WSLC has no privileged mode, so k3s cannot run in a container).</p>
-    <h2>WSL</h2><p>Install, import, clone, snapshot, restore, resize, move, convert, set default user and edit <code>.wslconfig</code>; launch GUI apps through WSLg.</p>
+    <p class="lead">The Containers page lists every container with its state, ports, status and security grade. Open a container to see its details, logs, terminal, files and live statistics.</p>
+    <figure class="shot"><img src="{{root}}assets/img/docs/containers.jpg" alt="Containers list" width="1440" height="900" data-lightbox><figcaption>Containers: state, health, clickable ports, status, security grade and row actions.</figcaption></figure>
+
+    <h2>The containers list</h2>
+    <ul>
+      <li><b>Search</b> filters by name, image, ID or state.</li>
+      <li><b>State</b> shows running, exited or paused, plus the health result when the image defines a health check.</li>
+      <li><b>Ports</b> such as <code>127.0.0.1:8088&rarr;80/tcp</code> are links: click to open the page in your browser.</li>
+      <li><b>Security</b> shows the latest scan grade, or <i>not scanned</i>. Click a grade to open the report.</li>
+      <li>Row buttons: <b>Stop</b>, <b>Restart</b>, <b>Kill</b> (or <b>Start</b> for a stopped container), <b>Details</b>, <b>Scan</b>, <b>Delete</b>.</li>
+      <li>Page buttons: <b>Prune stopped</b> removes every stopped container (after a confirmation) and <b>Run container</b> opens the run dialog.</li>
+    </ul>
+
+    <h2>Run a container</h2>
+    <ol class="steps">
+      <li><b>Choose Run container</b><p>At the top right of the Containers page.</p></li>
+      <li><b>Enter the image</b><p>For example <code>nginx:alpine</code> or <code>mcr.microsoft.com/dotnet/aspnet:9.0</code>. If the image is not on this PC it is pulled first.</p></li>
+      <li><b>Optional settings</b><p>Fill only what you need (table below).</p></li>
+      <li><b>Run</b><p>A progress panel shows each step with timing and output. The new container appears in the list.</p></li>
+    </ol>
+    <figure class="shot"><img src="{{root}}assets/img/docs/run-container.jpg" alt="Run a container dialog" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The Run a container dialog.</figcaption></figure>
+    <table class="ref">
+      <tr><th>Field</th><th>What to enter</th></tr>
+      <tr><td>Image</td><td>Image name and tag, for example <code>redis:7</code></td></tr>
+      <tr><td>Name</td><td>A name for the container; leave empty for a random one</td></tr>
+      <tr><td>Ports</td><td>Comma separated <code>host:container</code> pairs, for example <code>8080:80, 5432:5432</code></td></tr>
+      <tr><td>Network</td><td>A network to attach to (see <a href="{{root}}docs/networks.html">Networks</a>)</td></tr>
+      <tr><td>Environment variables</td><td>One <code>KEY=VALUE</code> per line</td></tr>
+      <tr><td>Volumes / bind mounts</td><td>One per line, for example <code>C:\data:/var/lib/app</code> (Windows folder) or <code>mydata:/data</code> (named volume)</td></tr>
+      <tr><td>CPUs and Memory</td><td>Limits such as <code>1.5</code> and <code>512M</code>. Setting a memory limit is strongly recommended, see <a href="{{root}}docs/optimizer.html">Optimizer</a></td></tr>
+      <tr><td>Working directory, User, Hostname</td><td>Override what the image defines</td></tr>
+      <tr><td>Restart policy</td><td>For example <code>unless-stopped</code> to start it again after a restart</td></tr>
+      <tr><td>Command and arguments</td><td>Replace the image command</td></tr>
+      <tr><td>Remove when it exits</td><td>Equivalent to <code>--rm</code>: the container is deleted when it stops</td></tr>
+      <tr><td>Always pull image first</td><td>Get the newest image before running</td></tr>
+    </table>
+
+    <h2>Start, stop, restart, kill and delete</h2>
+    <p>These actions open a docked progress panel and refresh the list when done. <b>Stop</b> asks the process to exit cleanly; <b>Kill</b> ends it immediately; <b>Delete</b> asks for confirmation and force-removes a running container together with its anonymous volumes. Named volumes are never deleted with a container.</p>
+
+    <h2>The container page</h2>
+    <p>Click a container name, or <b>Details</b>. The header has <b>&larr; Containers</b>, <b>Stop / Restart / Kill</b> (or <b>Start</b>), <b>Ask AI</b> and <b>Delete</b>. Seven tabs sit under the summary line.</p>
+
+    <h3>Overview</h3>
+    <figure class="shot"><img src="{{root}}assets/img/docs/container-overview.jpg" alt="Container overview tab" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Overview: identity, state, ports and mounts, with live usage on the right.</figcaption></figure>
+    <p>Name, ID, image, state, health, command, creation time, ports, networks, mounts and platform, plus live CPU, memory, network and block I/O. <b>Analyse health</b> and <b>Optimise</b> ask the AI assistant about this container.</p>
+
+    <h3>Logs</h3>
+    <figure class="shot"><img src="{{root}}assets/img/docs/container-logs.jpg" alt="Container logs tab" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The live log viewer.</figcaption></figure>
+    <ol class="steps">
+      <li><b>Watch live</b><p>New lines stream in. <b>Auto-scroll</b> keeps the end in view; <b>Pause</b> freezes the display while you read (nothing is lost).</p></li>
+      <li><b>Search</b><p>Type in the search box (<kbd>Ctrl</kbd>+<kbd>F</kbd>). <b>Aa</b> makes it case sensitive, the regex option uses a regular expression, and <b>Only matches</b> hides other lines.</p></li>
+      <li><b>Filter by level</b><p>Toggle <b>Error</b>, <b>Warn</b>, <b>Info</b> and <b>Debug</b>; choose a time range and how many lines to load (<b>Tail 500</b> by default).</p></li>
+      <li><b>Take the logs with you</b><p><b>Timestamps</b> and <b>Wrap</b> change the display; <b>Copy</b> and <b>Download</b> export what you see; <b>Explain</b> asks the AI to explain the visible lines.</p></li>
+    </ol>
+
+    <h3>Inspect</h3>
+    <p>The full container configuration as JSON, as returned by <code>wslc inspect</code>. It can contain environment variables, so be careful when sharing it.</p>
+
+    <h3>Exec: a real terminal</h3>
+    <figure class="shot"><img src="{{root}}assets/img/docs/container-exec.jpg" alt="Container terminal tab" width="1440" height="900" loading="lazy" data-lightbox><figcaption>An interactive shell inside the container.</figcaption></figure>
+    <ol class="steps">
+      <li><b>Open the Exec tab</b><p>The app detects the users in <code>/etc/passwd</code> and the shells installed in the image.</p></li>
+      <li><b>Choose a user and shell</b><p>For example <code>root</code> and <code>bash</code>. Changing them reconnects the terminal.</p></li>
+      <li><b>Type commands</b><p>It is a full terminal: editors such as <code>vim</code>, <code>top</code> and tab completion work. Copy and paste with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> / <kbd>V</kbd> or right-click.</p></li>
+      <li><b>Reconnect or Clear</b><p><b>Reconnect</b> opens a fresh shell; <b>Clear</b> wipes the screen.</p></li>
+    </ol>
+    <div class="callout note"><b>No shell in the image?</b><p>Minimal images such as <code>scratch</code> have no shell, so the terminal (and file-based features such as runtime protection) are not available for them.</p></div>
+
+    <h3>Stats</h3>
+    <figure class="shot"><img src="{{root}}assets/img/docs/container-stats.jpg" alt="Container stats tab" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Live CPU, memory, network and disk I/O.</figcaption></figure>
+    <p>Gauges for CPU, memory and processes, charts for CPU, memory, network and disk I/O over the last minutes, and a <b>Container system</b> section: uptime, load average, processes and threads, running and zombie processes. Open processes, connections and file systems are listed below the charts.</p>
+
+    <h3>Files</h3>
+    <figure class="shot"><img src="{{root}}assets/img/docs/container-files.jpg" alt="Container files tab" width="1440" height="900" loading="lazy" data-lightbox><figcaption>The file manager for the container filesystem.</figcaption></figure>
+    <ol class="steps">
+      <li><b>Browse</b><p>Click folders to open them and use the path bar to go up.</p></li>
+      <li><b>View or edit a text file</b><p>Click it, edit in the right pane and save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p></li>
+      <li><b>Upload and download</b><p><b>Upload files</b> and <b>Upload folder</b> copy from Windows into the current folder; the file viewer has a download button that copies a file or folder to a Windows folder.</p></li>
+      <li><b>Create and delete</b><p><b>New file</b> and <b>New folder</b> create entries; delete asks for confirmation. <b>Refresh</b> reloads the listing.</p></li>
+    </ol>
+
+    <h3>Protection</h3>
+    <figure class="shot"><img src="{{root}}assets/img/docs/container-protect.jpg" alt="Container protection tab" width="1440" height="900" loading="lazy" data-lightbox><figcaption>Full scan and runtime protection for one container.</figcaption></figure>
+    <p><b>Scan this container</b> runs a full scan and shows the grade. Below it, runtime protection reports the files scanned, threats and Defender blocks for this container. See <a href="{{root}}docs/security.html">Security scanning</a>.</p>
+
+    <h2>Work from the command line too</h2>
+    <p>The app uses the <code>wslc</code> command line, so containers you create in a terminal show up here and the other way round (in the same session). Nothing is hidden in an app-specific store.</p>
   </article>
 </div>
