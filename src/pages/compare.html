@@ -1,27 +1,49 @@
-<!-- title: Compare | desc: WSL Desktop compared with Docker Desktop, Podman Desktop, Rancher Desktop and the wslc command line: platforms, licensing, engine, Kubernetes, security and more. -->
-<div class="page-head"><div class="wrap"><span class="eyebrow">Compare</span><h1>Which container tool fits you?</h1><p class="sub">An honest side by side, including the places where another tool is the better choice.</p></div></div>
+<!-- title: Compare on Windows | desc: How WSL Desktop, Docker Desktop, Podman Desktop and Rancher Desktop differ on a Windows PC: what gets installed, requirements, admin rights, memory, security and licensing. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Compare on Windows</span><h1>What changes on your Windows PC</h1><p class="sub">Only Windows is compared here: what each tool installs, what it needs, how it uses memory and what you get day to day.</p></div></div>
 
 <section class="band"><div class="wrap">
-  <div class="cmp-scroll"><table>
-    <tr><th></th><th>WSL Desktop</th><th>Docker Desktop</th><th>Podman Desktop</th><th>Rancher Desktop</th></tr>
-    <tr><td>Runs on</td><td>Windows</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td><td>Windows, macOS, Linux</td></tr>
-    <tr><td>Container runtime</td><td>WSLC, built into WSL</td><td>Docker Engine</td><td>Podman</td><td>Moby (dockerd) or containerd</td></tr>
-    <tr><td>Cost</td><td>Free download</td><td>Free for personal use, education, open source and small businesses; paid for larger organisations and government</td><td>Free</td><td>Free</td></tr>
-    <tr><td>Source code</td><td>Private</td><td>Proprietary app built on open-source parts</td><td>Open source (Apache 2.0)</td><td>Open source (Apache 2.0)</td></tr>
-    <tr><td>Kubernetes</td><td>One-click local k3s</td><td>Included</td><td>Through providers such as Kind or Minikube</td><td>Built-in k3s, selectable version</td></tr>
-    <tr><td>Docker Engine API for other tools</td><td>No</td><td>Yes</td><td>Compatible API available</td><td>With the Moby engine</td></tr>
-    <tr><td>Image scanning</td><td>Trivy, ClamAV and Microsoft Defender</td><td>Docker Scout</td><td>Through extensions</td><td>Trivy</td></tr>
-    <tr><td>Manage WSL distributions</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
-  </table></div>
-  <p class="cmp-note">Checked December 2026 against each vendor's public documentation. Products change often, so confirm anything that matters to you on the vendor's site.</p>
+  <div class="reveal"><h2>Why choose WSL Desktop on Windows</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>The runtime comes with WSL</h3><p>Containers run on WSLC, Microsoft's container feature in WSL. There is no separate container engine or container machine to set up.</p></div>
+    <div class="feat tilt reveal"><h3>Memory goes back to Windows</h3><p>The WSLC session VM shuts down after 30 idle seconds by default, and the app's background checks do not wake it. You can also cap its memory and CPUs.</p></div>
+    <div class="feat tilt reveal"><h3>Microsoft Defender on containers</h3><p>Images, containers and new files in running containers are scanned with Defender, alongside Trivy and ClamAV, with graded reports.</p></div>
+    <div class="feat tilt reveal"><h3>WSL and containers together</h3><p>Distributions, snapshots, containers and a local cluster are managed in one window.</p></div>
+    <div class="feat tilt reveal"><h3>Code to running container</h3><p>Point it at a Windows folder: it builds after you stop editing, deploys, health checks and rolls back.</p></div>
+    <div class="feat tilt reveal"><h3>Local by default</h3><p>Published ports bind to <code>127.0.0.1</code> unless you choose otherwise, so containers are not exposed to your network by accident.</p></div>
+  </div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <div class="reveal"><h2>One-to-one comparisons</h2></div>
+  <h2>Side by side on Windows</h2>
+  <div class="cmp-scroll"><table class="cmp-us">
+    <tr><th>On Windows</th><th>WSL Desktop</th><th>Docker Desktop</th><th>Podman Desktop</th><th>Rancher Desktop</th></tr>
+    <tr><td>How Linux containers run</td><td>WSLC session, part of WSL</td><td>Docker Engine on WSL 2, Hyper-V or Docker VMM</td><td>Podman machine, a VM on WSL 2 or Hyper-V</td><td>Its own WSL distributions</td></tr>
+    <tr><td>Setup steps</td><td>One installer; it adds WSL and WSLC if missing</td><td>One installer</td><td>Install the app, then Podman, then create a machine</td><td>Install WSL first, then the app</td></tr>
+    <tr><td>Windows versions</td><td>Windows 11, or 10 22H2</td><td>Windows 11 23H2+, or 10 22H2</td><td>Windows 11, or 10 build 19043+</td><td>Windows 11 or Server 2025</td></tr>
+    <tr><td>Vendor memory guidance</td><td>8 GB recommended, 4 GB minimum</td><td>8 GB system RAM required</td><td>6 GB for the Podman machine</td><td>8 GB and 4 CPUs recommended</td></tr>
+    <tr><td>Administrator rights</td><td>Installer only</td><td>Not needed for a per-user install on WSL 2</td><td>Needed to enable WSL or Hyper-V</td><td>Needed for its privileged service</td></tr>
+    <tr><td>Microsoft Defender scanning of containers</td><td>Built in</td><td>Not listed</td><td>Not listed</td><td>Not listed</td></tr>
+    <tr><td>Manage WSL distributions and snapshots</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><td>Cost for company use</td><td>Free download</td><td>Paid above 250 employees or $10 million revenue</td><td>Free</td><td>Free</td></tr>
+  </table></div>
+  <p class="cmp-note">"Not listed" means we found it in none of the vendor pages we read. Checked December 2026; confirm anything that matters on the vendor's site.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where the others are stronger on Windows</h2>
+  <ul class="ticks">
+    <li><b>Docker Desktop:</b> Windows containers, the Docker Engine API that many tools expect, the full Compose specification and enterprise support.</li>
+    <li><b>Podman Desktop:</b> open source, with an extension catalogue and pods.</li>
+    <li><b>Rancher Desktop:</b> a choice of Kubernetes versions and Windows Server 2025 support.</li>
+  </ul>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal"><h2>One-to-one on Windows</h2></div>
   <div class="feat-list">
-    <a class="feat tilt reveal" href="{{root}}compare/docker-desktop.html"><h3>vs Docker Desktop</h3><p>Ecosystem and compatibility against a Windows-native, WSL-first app.</p></a>
-    <a class="feat tilt reveal" href="{{root}}compare/podman-desktop.html"><h3>vs Podman Desktop</h3><p>Open source and daemonless against built-in WSL containers.</p></a>
-    <a class="feat tilt reveal" href="{{root}}compare/rancher-desktop.html"><h3>vs Rancher Desktop</h3><p>Kubernetes first against containers, WSL and security together.</p></a>
+    <a class="feat tilt reveal" href="{{root}}compare/docker-desktop.html"><h3>vs Docker Desktop</h3><p>Backends, install modes, licensing and security on Windows.</p></a>
+    <a class="feat tilt reveal" href="{{root}}compare/podman-desktop.html"><h3>vs Podman Desktop</h3><p>A Podman machine against the runtime built into WSL.</p></a>
+    <a class="feat tilt reveal" href="{{root}}compare/rancher-desktop.html"><h3>vs Rancher Desktop</h3><p>Setup, Windows versions, Kubernetes and scanning.</p></a>
     <a class="feat tilt reveal" href="{{root}}compare/wslc-cli.html"><h3>vs the wslc CLI</h3><p>What the app adds on top of the command line.</p></a>
   </div>
   <p class="cmp-note">Docker, Podman, Rancher and other product names are trademarks of their owners. WSL Desktop is an independent product and is not affiliated with or endorsed by them.</p>
