@@ -1,36 +1,40 @@
-<!-- title: WSL Desktop vs Rancher Desktop | desc: How WSL Desktop differs from Rancher Desktop: Kubernetes versions, container engines, platforms, scanning and WSL management. -->
-<div class="page-head"><div class="wrap"><span class="eyebrow">Compare</span><h1>WSL Desktop vs Rancher Desktop</h1><p class="sub">Rancher Desktop puts Kubernetes first. WSL Desktop puts day-to-day containers, WSL and security together.</p></div></div>
+<!-- title: WSL Desktop vs Rancher Desktop on Windows | desc: On Windows: setup, supported versions, WSL distributions, Kubernetes, scanning and moving across from Rancher Desktop. -->
+<div class="page-head"><div class="wrap"><span class="eyebrow">Compare on Windows</span><h1>WSL Desktop vs Rancher Desktop</h1><p class="sub">Rancher Desktop puts Kubernetes first and runs in its own WSL distributions. WSL Desktop puts daily container work first.</p></div></div>
 
-<section class="band"><div class="wrap split">
-  <div class="reveal"><h2>Choose Rancher Desktop if</h2><ul class="ticks">
-    <li>You need to pick and switch Kubernetes versions.</li>
-    <li>You want containerd with nerdctl, or the Moby engine.</li>
-    <li>You need macOS or Linux too.</li>
-    <li>Open source is a requirement.</li></ul></div>
-  <div class="reveal"><h2>Choose WSL Desktop if</h2><ul class="ticks">
-    <li>Containers are your main work and Kubernetes is occasional.</li>
-    <li>You want live dashboards, a file manager and a terminal for containers.</li>
-    <li>You want more than one scanner and protection while containers run.</li>
-    <li>You want WSL distributions managed in the same app.</li></ul></div>
+<section class="band"><div class="wrap">
+  <div class="reveal"><h2>What you gain with WSL Desktop</h2></div>
+  <div class="feat-list">
+    <div class="feat tilt reveal"><h3>Works on Windows 10</h3><p>Windows 10 22H2 is supported; Rancher Desktop lists Windows 11 and Server 2025.</p></div>
+    <div class="feat tilt reveal"><h3>Sets up WSL for you</h3><p>The installer adds WSL and WSLC if they are missing.</p></div>
+    <div class="feat tilt reveal"><h3>Kubernetes only when you want it</h3><p>The local cluster is a separate, one-click step, so it is not running for plain container work.</p></div>
+    <div class="feat tilt reveal"><h3>Deeper security</h3><p>Three scanners, graded reports and protection while containers run.</p></div>
+  </div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <h2>Side by side</h2>
-  <div class="cmp-scroll"><table>
-    <tr><th></th><th>WSL Desktop</th><th>Rancher Desktop</th></tr>
-    <tr><td>Platforms</td><td>Windows (x64 and ARM64)</td><td>Windows, macOS, Linux</td></tr>
-    <tr><td>Runtime</td><td>WSLC</td><td>Moby (dockerd) or containerd (nerdctl)</td></tr>
-    <tr><td>Licence</td><td>Free download, source not public</td><td>Free and open source (Apache 2.0)</td></tr>
+  <h2>On Windows, side by side</h2>
+  <div class="cmp-scroll"><table class="cmp-us">
+    <tr><th>On Windows</th><th>WSL Desktop</th><th>Rancher Desktop</th></tr>
+    <tr><td>Where containers run</td><td>WSLC session, part of WSL</td><td>Its own WSL distributions, Moby or containerd</td></tr>
+    <tr><td>Before installing</td><td>Nothing</td><td>WSL, and a persistent internet connection</td></tr>
+    <tr><td>Windows versions</td><td>Windows 11, or 10 22H2</td><td>Windows 11 or Server 2025</td></tr>
+    <tr><td>Administrator rights</td><td>Installer only</td><td>Needed for the privileged service that exposes ports beyond <code>127.0.0.1</code></td></tr>
+    <tr><td>Memory guidance</td><td>8 GB recommended, 4 GB minimum</td><td>8 GB and 4 CPUs recommended</td></tr>
     <tr><td>Kubernetes</td><td>One-click local k3s</td><td>Built-in k3s with version choice and reset</td></tr>
-    <tr><td>Images</td><td>Pull, push, tag, save, load, build, scan</td><td>Pull, push, build, delete, scan</td></tr>
     <tr><td>Security scanning</td><td>Trivy, ClamAV, Microsoft Defender, runtime file guard</td><td>Trivy image scan</td></tr>
-    <tr><td>WSL distribution management</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Manage your WSL distributions</td><td>Yes, with snapshots</td><td>No</td></tr>
   </table></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Moving across</h2>
-  <p>Kubernetes manifests apply to either cluster with <code>kubectl</code>. Container files work in both, and images in registries are pulled again.</p>
-  <p class="cmp-note">Checked December 2026. Sources: <a href="https://docs.rancherdesktop.io/" rel="noopener">Rancher Desktop documentation</a>, <a href="https://docs.rancherdesktop.io/ui/images/" rel="noopener">images and scanning</a>. Product names belong to their owners; WSL Desktop is not affiliated with them. <a href="{{root}}compare.html">All comparisons</a></p>
+  <h2>Stay on Rancher Desktop when</h2>
+  <ul class="ticks">
+    <li>You need to choose and switch Kubernetes versions.</li>
+    <li>You want containerd with nerdctl, or you run Windows Server 2025.</li>
+    <li>Open source is a requirement.</li>
+  </ul>
+  <h2>Moving across on the same PC</h2>
+  <p>Manifests apply to either cluster with <code>kubectl</code>. Uninstalling Rancher Desktop leaves its data and WSL distributions behind; <a href="https://docs.rancherdesktop.io/getting-started/installation" rel="noopener">its guide</a> shows how to remove them.</p>
+  <p class="cmp-note">Checked December 2026. Sources: <a href="https://docs.rancherdesktop.io/getting-started/installation" rel="noopener">Rancher Desktop installation</a>, <a href="https://docs.rancherdesktop.io/ui/images/" rel="noopener">images and scanning</a>. Product names belong to their owners; WSL Desktop is not affiliated with them. <a href="{{root}}compare.html">All comparisons</a></p>
 </div></section>
 {{> cta}}
