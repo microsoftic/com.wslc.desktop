@@ -28,6 +28,8 @@ body.has-cursor .cursor-glow,body.has-cursor .cursor-ring{opacity:1}
 .cmp-scroll{overflow-x:auto}
 .cmp-scroll table{min-width:640px}
 .cmp-scroll td:first-child{font-weight:600}
+.cmp-us td:nth-child(2),.cmp-us th:nth-child(2){background:rgba(var(--ar),.16);color:var(--fg)}
+.cmp-us th:nth-child(2){box-shadow:inset 0 3px 0 var(--a)}
 .cmp-note{color:var(--mute);font-size:.88rem}
 .band ul.ticks{padding-left:1.2rem;line-height:1.8}
 @media(max-width:1000px){.foot-grid{grid-template-columns:repeat(2,1fr)}.foot-brand{grid-column:1/-1}}
